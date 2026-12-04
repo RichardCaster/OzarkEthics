@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder illustration: a ballot dropped into a ballot box">
+  <title>Placeholder illustration: a ballot dropped into a ballot box</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15283f"/><stop offset="1" stop-color="#cfb48a"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </radialGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#0b1c2d" stroke-width="1.4" opacity=".35"/></pattern>
+    <pattern id="hatchg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#c4a574" stroke-width="1" opacity=".35"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <path d="M0 360 C90 320 160 300 250 318 C340 336 400 290 490 280 C590 268 660 305 800 292 V600 H0Z" fill="#41566b" opacity=".75"/>
+    <path d="M0 410 C120 372 210 380 300 396 C390 412 470 360 580 356 C680 352 740 380 800 372 V600 H0Z" fill="#26394d"/>
+    <path d="M0 410 C120 372 210 380 300 396 C390 412 470 360 580 356 C680 352 740 380 800 372 V600 H0Z" fill="url(#hatch)"/>
+  
+  <path d="M0 470 C200 452 600 452 800 470 V600 H0Z" fill="#1b251d"/>
+  <path d="M290 300 H510 V460 H290Z" fill="#e8dcc8"/>
+  <path d="M290 300 H510 V460 H290Z" fill="url(#hatch)" opacity=".4"/>
+  <path d="M270 286 H530 V306 H270Z" fill="#0b1c2d"/>
+  <rect x="360" y="292" width="80" height="8" fill="#0a0a0a"/>
+  <path d="M372 296 L380 200 H434 L428 296Z" fill="#f7eee3" stroke="#826030" stroke-width="2"/>
+  <path d="M392 230 l26 0 M392 246 l22 0 M392 262 l26 0" stroke="#b9a684" stroke-width="3"/>
+  <path d="M398 226 l6 8 12 -16" stroke="#0b1c2d" stroke-width="4" fill="none"/>
+  <path d="M400 340 l11 23 25 3 -18 17 5 25 -23 -12 -23 12 5 -25 -18 -17 25 -3Z" fill="#9c3d2e"/>
+  <path transform="translate(116.4 373.4) scale(2.8)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/><path transform="translate(614.0 366.5) scale(3.0)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/><path transform="translate(676.8 397.55) scale(2.1)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/>
+
+  <rect width="800" height="600" fill="url(#vig)"/>
+  <rect x="14" y="14" width="772" height="572" fill="none" stroke="#c4a574" stroke-width="2" opacity=".85"/>
+  <rect x="22" y="22" width="756" height="556" fill="none" stroke="#c4a574" stroke-width=".8" opacity=".6"/>
+  <text x="400" y="562" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#f4e8da" opacity=".72">PLACEHOLDER IMAGE</text>
+</svg>

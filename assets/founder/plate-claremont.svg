@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder illustration: a classical column between laurel branches">
+  <title>Placeholder illustration: a classical column between laurel branches</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10223a"/><stop offset="1" stop-color="#8f7c62"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </radialGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#0b1c2d" stroke-width="1.4" opacity=".35"/></pattern>
+    <pattern id="hatchg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#c4a574" stroke-width="1" opacity=".35"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <path d="M0 360 C90 320 160 300 250 318 C340 336 400 290 490 280 C590 268 660 305 800 292 V600 H0Z" fill="#41566b" opacity=".75"/>
+    <path d="M0 410 C120 372 210 380 300 396 C390 412 470 360 580 356 C680 352 740 380 800 372 V600 H0Z" fill="#26394d"/>
+    <path d="M0 410 C120 372 210 380 300 396 C390 412 470 360 580 356 C680 352 740 380 800 372 V600 H0Z" fill="url(#hatch)"/>
+  
+  <path d="M0 470 C200 452 600 452 800 470 V600 H0Z" fill="#1b251d"/>
+  <g transform="translate(400 0)" fill="#f4e8da">
+    <rect x="-120" y="140" width="240" height="22" fill="#c4a574"/>
+    <rect x="-100" y="162" width="200" height="14"/>
+    <rect x="-80" y="176" width="160" height="270"/>
+    <g stroke="#c9b493" stroke-width="5"><line x1="-62" y1="182" x2="-62" y2="440"/><line x1="-38" y1="182" x2="-38" y2="440"/><line x1="-14" y1="182" x2="-14" y2="440"/><line x1="10" y1="182" x2="10" y2="440"/><line x1="34" y1="182" x2="34" y2="440"/><line x1="58" y1="182" x2="58" y2="440"/></g>
+    <rect x="-100" y="446" width="200" height="14"/>
+    <rect x="-125" y="460" width="250" height="20" fill="#c4a574"/>
+  </g>
+  <g fill="none" stroke="#c4a574" stroke-width="5" stroke-linecap="round">
+    <path d="M230 420 C200 340 220 260 280 210"/><path d="M570 420 C600 340 580 260 520 210"/>
+  </g>
+  <g fill="#c4a574"><ellipse cx="222" cy="380" rx="16" ry="7" transform="rotate(-60 222 380)"/><ellipse cx="214" cy="330" rx="16" ry="7" transform="rotate(-75 214 330)"/><ellipse cx="226" cy="280" rx="16" ry="7" transform="rotate(-100 226 280)"/><ellipse cx="250" cy="240" rx="16" ry="7" transform="rotate(-125 250 240)"/><ellipse cx="578" cy="380" rx="16" ry="7" transform="rotate(60 578 380)"/><ellipse cx="586" cy="330" rx="16" ry="7" transform="rotate(75 586 330)"/><ellipse cx="574" cy="280" rx="16" ry="7" transform="rotate(100 574 280)"/><ellipse cx="550" cy="240" rx="16" ry="7" transform="rotate(125 550 240)"/></g>
+
+  <rect width="800" height="600" fill="url(#vig)"/>
+  <rect x="14" y="14" width="772" height="572" fill="none" stroke="#c4a574" stroke-width="2" opacity=".85"/>
+  <rect x="22" y="22" width="756" height="556" fill="none" stroke="#c4a574" stroke-width=".8" opacity=".6"/>
+  <text x="400" y="562" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#f4e8da" opacity=".72">PLACEHOLDER IMAGE</text>
+</svg>
