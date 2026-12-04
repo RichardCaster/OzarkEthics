@@ -88,7 +88,7 @@
         </div>
       </div>
 
-      <a class="enter-cue" href="#timeline-title">
+      <a class="enter-cue" href="#timeline-start">
         <span class="enter-text">Enter the timeline</span>
         <span class="enter-line" aria-hidden="true"></span>
         <span class="enter-dot" aria-hidden="true"></span>
@@ -97,10 +97,18 @@
 
     <!-- ═══════════════ HALL II · THE TIMELINE ═══════════════ -->
     <section class="gallery" aria-labelledby="timeline-title">
-      <div class="gallery-head">
-        <p class="hall-kicker">Hall II</p>
-        <h2 id="timeline-title">A Life in Milestones</h2>
-        <p>Follow the line back in time, from the founding of the journal to where it all began.</p>
+      <!-- Opening of the timeline: edit the quote and heading here.
+           Milestones follow in chronological order (oldest first). -->
+      <div class="timeline-prologue" id="timeline-start">
+        <blockquote class="epigraph">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>Liberty is far too precious of a thing to be left to the history books. It needs to be held up in front of men’s faces and fought for.</p>
+          <footer>
+            <span class="epigraph-rule" aria-hidden="true"></span>
+            <cite>— Richard Caster</cite>
+          </footer>
+        </blockquote>
+        <h2 id="timeline-title">A lifetime of public service</h2>
       </div>
 
       <div class="timeline-wrap">
@@ -116,7 +124,7 @@
             ┌─────────────────────────────────────────────────────────────┐
             │ HOW TO ADD A MILESTONE                                       │
             │ Copy one <li class="milestone"> … </li> block below, paste    │
-            │ it where it belongs (newest first, oldest last), and change:  │
+            │ it where it belongs (oldest first, newest last), and change:  │
             │   data-year      → the year shown in the sticky indicator     │
             │   .year-big      → the year (add class "is-tbd" if unknown)   │
             │   img src / alt  → photo in assets/founder/ (4:3 works best)  │
@@ -127,148 +135,1117 @@
             └─────────────────────────────────────────────────────────────┘
           -->
 
-          <!-- MILESTONE 1: The Beginning (2026). CONFIRM WITH RICHARD: story text. Add a sentence on why he started the journal, if he likes. Photo: send one to replace the placeholder. -->
-          <li class="milestone" data-year="2026">
-            <div class="milestone-year"><span class="year-big">2026</span></div>
+
+          <!-- MILESTONE 1: Teenage Republicans (2002). At 12, elected President of the Baxter County Teenage Republicans. Photo needed. -->
+          <li class="milestone" data-year="2002">
+            <div class="milestone-year"><span class="year-big">2002</span></div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit">
               <figure class="plate">
-                <img src="assets/founder/plate-ozark-ethics.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: an open book beneath a pine above an Ozark valley">
+                <img src="assets/founder/plate-teenage-republicans.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: a gavel resting on a wooden lectern">
                 <figcaption><span class="plate-no">Plate I</span> Photograph to come</figcaption>
               </figure>
               <div class="story">
-                <p class="story-tags"><span class="topic">The Journal</span></p>
-                <h3>The Beginning</h3>
-                <p>Richard founded Ozark Ethics in Mountain Home, Arkansas: a journal of Aristotelian ethics from the Ozarks, published at ozarkethics.com.</p>
+                <p class="story-tags"><span class="topic">Public Life</span></p>
+                <h3>Teenage Republicans</h3>
+                <p>At 12 years old, Richard was elected President of the Baxter County Teenage Republicans.</p>
               </div>
             </article>
           </li>
 
-          <!-- MILESTONE 2: Claremont Institute Lincoln Fellow (2022). CONFIRM WITH RICHARD: wording ("named a Lincoln Fellow"), and add what the fellowship meant to him. Photo needed. -->
-          <li class="milestone" data-year="2022">
-            <div class="milestone-year"><span class="year-big">2022</span></div>
+          <!-- MILESTONE 2: The Leadership Institute (2008). Awarded the Patrick Calhoun Leadership Scholarship; a week in Washington, D.C., studying under Morton Blackwell. Photo needed. -->
+          <li class="milestone" data-year="2008">
+            <div class="milestone-year"><span class="year-big">2008</span></div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit">
               <figure class="plate">
-                <img src="assets/founder/plate-claremont.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: a classical column between laurel branches">
+                <img src="assets/founder/plate-leadership-institute.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: the Capitol and a scholarship scroll">
                 <figcaption><span class="plate-no">Plate II</span> Photograph to come</figcaption>
               </figure>
               <div class="story">
-                <p class="story-tags"><span class="topic">The American Founding</span></p>
-                <h3>Claremont Institute Lincoln Fellow</h3>
-                <p>Richard was named a Lincoln Fellow of the Claremont Institute.</p>
-              </div>
-            </article>
-          </li>
-
-          <!-- MILESTONE 3: Marriage (2017). CONFIRM WITH RICHARD: story text. He may add where they married or a line about Amy. Photo needed. -->
-          <li class="milestone" data-year="2017">
-            <div class="milestone-year"><span class="year-big">2017</span></div>
-            <span class="node" aria-hidden="true"></span>
-            <article class="exhibit">
-              <figure class="plate">
-                <img src="assets/founder/plate-marriage.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: two rings before a chapel window">
-                <figcaption><span class="plate-no">Plate III</span> Photograph to come</figcaption>
-              </figure>
-              <div class="story">
-                <p class="story-tags"><span class="topic">Family</span></p>
-                <h3>Marriage</h3>
-                <p>Richard married Amy.</p>
-              </div>
-            </article>
-          </li>
-
-          <!-- MILESTONE 4: Graduated from Hillsdale College (2016). CONFIRM WITH RICHARD: story text. Degree or field of study is optional; not added because not provided. Photo needed. -->
-          <li class="milestone" data-year="2016">
-            <div class="milestone-year"><span class="year-big">2016</span></div>
-            <span class="node" aria-hidden="true"></span>
-            <article class="exhibit">
-              <figure class="plate">
-                <img src="assets/founder/plate-hillsdale.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: a college hall with a bell tower">
-                <figcaption><span class="plate-no">Plate IV</span> Photograph to come</figcaption>
-              </figure>
-              <div class="story">
                 <p class="story-tags"><span class="topic">Education</span></p>
-                <h3>Graduated from Hillsdale College</h3>
-                <p>Richard graduated from Hillsdale College.</p>
+                <h3>The Leadership Institute</h3>
+                <p>Richard was awarded the Patrick Calhoun Leadership Scholarship and sent to Washington, D.C. for a week to study under Morton Blackwell at the Leadership Institute.</p>
               </div>
             </article>
           </li>
 
-          <!-- MILESTONE 5: Speaking at the Republican Convention (2012). CONFIRM WITH RICHARD: which convention (state or national, and where), and a line on what he spoke about. Photo needed. -->
-          <li class="milestone" data-year="2012">
-            <div class="milestone-year"><span class="year-big">2012</span></div>
+          <!-- CONTEXT INTERLUDE: unnumbered wall text. Not a milestone. Builds toward the 2009 Tea Party chapter. Use only the facts Richard provided. -->
+          <li class="timeline-context">
+            <div class="wall-text">
+              <p>Arkansas was a Democrat-controlled blue state.</p>
+              <p>Richard's home county was completely controlled by Democrats.</p>
+              <p>Both U.S. Senators were Democrats: Blanche Lincoln and Mark Pryor.</p>
+            </div>
+          </li>
+
+          <!-- MILESTONE 3: The Ozark Tea Party — April 15, 2009. Richard organized and founded it. Hero photo: tea-party-2009.jpg. Companion photos (when present): tea-party-2009-crowd.jpg, tea-party-2009-flags.jpg. -->
+          <li class="milestone is-chapter" id="ozark-tea-party" data-year="2009">
+            <div class="milestone-year">
+              <p class="chapter-date"><span class="chapter-md">April 15,</span> <span class="year-big">2009</span></p>
+              <h3 class="chapter-title">Rallying the People</h3>
+              <p class="chapter-sub">The Ozark Tea Party</p>
+            </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit">
-              <figure class="plate">
-                <img src="assets/founder/plate-convention.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: an empty podium under stage lights with bunting">
-                <figcaption><span class="plate-no">Plate V</span> Photograph to come</figcaption>
+              <figure class="plate plate-hero">
+                <div class="plate-mat">
+                  <img src="assets/founder/tea-party-2009.jpg" width="528" height="352" loading="eager" alt="Richard Caster speaking to the crowd at the first Ozark Tea Party, Mountain Home town square, April 15, 2009">
+                </div>
+                <figcaption><span class="plate-no">Plate III</span> The first Ozark Tea Party — Mountain Home, April 15, 2009.</figcaption>
+              </figure>
+              <div class="chapter-stat">
+                <div class="stat-callout">
+                  <p class="stat-num">2,000+</p>
+                  <p class="stat-label">patriots</p>
+                  <p class="stat-line">one town square</p>
+                  <p class="stat-line">a town of 12,000</p>
+                </div>
+                <figure class="plate plate-photo plate-crowd">
+                  <div class="plate-mat">
+                    <img src="assets/founder/tea-party-2009-crowd.jpg" width="528" height="352" loading="lazy" alt="A wide view of the packed town square, with flags at left and a building at right, at the first Ozark Tea Party, Mountain Home, April 15, 2009">
+                  </div>
+                </figure>
+              </div>
+              <figure class="plate plate-photo plate-flags">
+                <div class="plate-mat">
+                  <img src="assets/founder/tea-party-2009-flags.jpg" width="528" height="352" loading="lazy" alt="The crowd at the first Ozark Tea Party holds American flags beneath street lamps in the Mountain Home town square, April 15, 2009">
+                </div>
               </figure>
               <div class="story">
-                <p class="story-tags"><span class="topic">Public Life</span></p>
-                <h3>Speaking at the Republican Convention</h3>
-                <p>Richard spoke at the Republican Convention.</p>
+                <p class="story-tags"><span class="topic">Civic Action</span></p>
+                <p>On April 15, 2009, more than 2,000 American patriots filled the town square of Mountain Home, Arkansas — a town of about 12,000. It was the first tremor of a political earthquake that would reshape Arkansas, and Richard led the charge.</p>
+              </div>
+              <div class="chapter-travel">
+                <div class="travel-diptych">
+                  <figure class="plate plate-travel">
+                    <div class="plate-mat">
+                      <img src="assets/founder/tea-party-traveling.jpg" width="480" height="404" loading="lazy" alt="Richard Caster speaking at a podium while traveling Arkansas with the Ozark Tea Party">
+                    </div>
+                  </figure>
+                  <figure class="plate plate-capitol">
+                    <div class="plate-mat">
+                      <img src="assets/founder/tea-party-capitol-steps.jpg" width="604" height="402" loading="lazy" alt="Richard Caster addresses a Tea Party Express rally on the steps of the Arkansas State Capitol">
+                    </div>
+                    <figcaption>Arkansas State Capitol, Tea Party Express rally.</figcaption>
+                  </figure>
+                </div>
+                <div class="story story-continued">
+                  <p>Soon the Ozark Tea Party grew into one of the largest political organizations in the State of Arkansas. Richard began traveling the state, calling the people to remember the principles and ideals of the American founding.</p>
+                </div>
+                <figure class="plate plate-yaf">
+                  <div class="plate-mat">
+                    <img src="assets/founder/yaf-summit-2009.jpg" width="720" height="488" loading="lazy" alt="Richard Caster speaks at the floor microphone at the Young America's Foundation Youth Leadership Summit, 2009">
+                  </div>
+                  <figcaption>Young America's Foundation Youth Leadership Summit, 2009.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+
+          <!-- MILESTONE 4: The Blessings of Liberty (July 2009). Hosting began on Mountain Talk 97.1 FM (“Responsible Conservative Radio”); a ten-year career in conservative talk radio. Photos: blessings-of-liberty.jpg, blessings-of-liberty-mountain-talk.jpg. -->
+          <li class="milestone" id="blessings-of-liberty" data-year="July 2009">
+            <div class="milestone-year"><span class="year-big is-era">July 2009</span></div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-radio">
+              <div class="radio-diptych">
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/blessings-of-liberty.jpg" width="550" height="366" loading="lazy" alt="Richard Caster in the radio studio, host of The Blessings of Liberty">
+                  </div>
+                  <figcaption><span class="plate-no">Plate IV</span></figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-mountain-talk">
+                  <div class="plate-mat">
+                    <img src="assets/founder/blessings-of-liberty-mountain-talk.jpg" width="432" height="363" loading="lazy" alt="Richard Caster in the Mountain Talk 97.1 FM studio, host of The Blessings of Liberty">
+                  </div>
+                </figure>
+              </div>
+              <div class="story">
+                <p class="story-tags"><span class="topic">On the Air</span></p>
+                <h3>The Blessings of Liberty</h3>
+                <p>Richard soon began hosting “The Blessings of Liberty” on Mountain Talk 97.1 FM, “Responsible Conservative Radio,” and his ten-year career in conservative talk radio began in full swing.</p>
               </div>
             </article>
           </li>
 
-          <!-- MILESTONE 6: Running for Office (2010). CONFIRM WITH RICHARD: which office, and anything he wants said about the campaign. Photo needed. -->
-          <li class="milestone" data-year="2010">
+          <!-- MILESTONE 6: Spring 2010 (title may be supplied later). Merged with the earlier "Running for Office" item. The title "The Tea Party Wave" now belongs to the November 2010 milestone. Known so far: by March 2010 the Ozark Tea Party had become one of the largest and most influential political organizations in the South; that same month he announced his candidacy for Justice of the Peace, District 2, on the Baxter County Quorum Court. Also: more than 5,000 attended the April 15, 2010 Ozark Tea Party at the Baxter County Fairgrounds. More story may follow. Photos: tea-party-wave-2010.jpg, tea-party-wave-billboard.jpg; badge: jp-district-2-logo.png. -->
+          <li class="milestone" id="tea-party-wave" data-year="2010">
             <div class="milestone-year"><span class="year-big">2010</span></div>
             <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-wave">
+              <div class="wave-diptych">
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/tea-party-wave-2010.jpg" width="720" height="540" loading="lazy" alt="Supporters at an outdoor rally hold a Richard Caster for JP District 2 campaign sign, 2010">
+                  </div>
+                  <figcaption><span class="plate-no">Plate V</span> Justice of the Peace, District 2, 2010.</figcaption>
+                </figure>
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/tea-party-wave-billboard.jpg" width="502" height="256" loading="lazy" alt="Richard Caster campaign billboard: Vote May 18th, JP District 2, Honesty, Integrity, Hard Work">
+                  </div>
+                  <figcaption>Vote May 18th, JP District 2.</figcaption>
+                </figure>
+              </div>
+              <div class="wave-ephemera">
+                <figure class="campaign-badge">
+                  <img src="assets/founder/jp-district-2-logo.png" width="604" height="358" loading="lazy" alt="Richard Caster for JP District 2 campaign logo, 2010">
+                </figure>
+                <div class="story">
+                  <p class="story-tags"><span class="topic">Public Life</span></p>
+                  <h3>Spring 2010</h3>
+                  <p>By March 2010, the Ozark Tea Party had become one of the largest and most influential political organizations in the South. That same month, Richard announced his candidacy for Justice of the Peace, District 2, on the Baxter County Quorum Court.</p>
+                </div>
+              </div>
+            </article>
+            <div class="wave-stat-row">
+              <div class="stat-callout wave-stat">
+                <p class="stat-num">5,000+</p>
+                <p class="stat-label">people</p>
+                <p class="stat-line">Baxter County Fairgrounds</p>
+                <p class="stat-line">April 15, 2010</p>
+              </div>
+              <figure class="plate plate-photo plate-fairgrounds">
+                <div class="plate-mat">
+                  <img src="assets/founder/tea-party-fairgrounds-2010.jpg" width="532" height="278" loading="lazy" alt="Richard Caster addresses more than 5,000 people at the Ozark Tea Party at the Baxter County Fairgrounds, April 15, 2010">
+                </div>
+                <figcaption>The Ozark Tea Party — Baxter County Fairgrounds, April 15, 2010.</figcaption>
+              </figure>
+              <figure class="plate plate-photo plate-ron">
+                <div class="plate-mat">
+                  <img src="assets/founder/tea-party-fairgrounds-2010-crowd4.jpg" width="720" height="540" loading="lazy" alt="Ron Caster, Richard’s father, smiles from the crowd at the Ozark Tea Party, Baxter County Fairgrounds, April 15, 2010">
+                </div>
+                <figcaption>Ron Caster, Richard’s father, supporting his son from the crowd.</figcaption>
+              </figure>
+              <div class="rally-strip">
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/tea-party-fairgrounds-2010-crowd.jpg" width="720" height="540" loading="lazy" alt="A wide seated crowd with American flags and a Richard Caster JP District 2 sign at the Ozark Tea Party, Baxter County Fairgrounds, April 15, 2010">
+                  </div>
+                </figure>
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/tea-party-fairgrounds-2010-crowd3.jpg" width="720" height="540" loading="lazy" alt="Crowd with American flags and an Uncle Sam hat at the Ozark Tea Party, Baxter County Fairgrounds, April 15, 2010">
+                  </div>
+                </figure>
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/tea-party-fairgrounds-2010-crowd9.jpg" width="720" height="540" loading="lazy" alt="A sunny wide view of the crowd with American flags, an Uncle Sam hat, and a star-print shirt in the foreground at the Ozark Tea Party, Baxter County Fairgrounds, April 15, 2010">
+                  </div>
+                </figure>
+              </div>
+              <div class="story story-continued" data-rail-gap>
+                <p>More than 5,000 people attended the April 15, 2010 Ozark Tea Party at the Baxter County Fairgrounds, where Richard led the charge to carry the Tea Party Wave into the November elections.</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- MILESTONE 7: This Is Caster Country (May 18, 2010). Won JP District 2 with 75% of the vote against an opponent backed by the entire political establishment of North Central Arkansas. Rack-card photos: jp-rack-card-front-2010.jpg / jp-rack-card-back-2010.jpg (contact lines removed from the back). -->
+          <li class="milestone is-result" id="caster-country" data-year="May 18, 2010">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">May 18,</span> <span class="year-big">2010</span></p>
+              <h3 class="result-title">This Is Caster Country</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-result">
+              <div class="result-stat-row">
+                <div class="stat-callout result-stat">
+                  <p class="stat-num">75%</p>
+                  <p class="stat-label">of the vote</p>
+                </div>
+                <div class="story">
+                  <p class="story-tags"><span class="topic">Public Life</span></p>
+                  <p>On May 18, 2010, Richard won his hotly contested election for Justice of the Peace, District 2, on the Baxter County Quorum Court — 75 percent of the vote, against an opponent backed by the entire political establishment of North Central Arkansas.</p>
+                </div>
+              </div>
+              <div class="rack-diptych">
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/jp-rack-card-front-2010.jpg" width="720" height="960" loading="lazy" alt="The front of Richard Caster’s 2010 Justice of the Peace, District 2 campaign rack card, held in hand">
+                  </div>
+                  <figcaption><span class="plate-no">Plate VI</span> Campaign rack card, 2010 — front.</figcaption>
+                </figure>
+                <figure class="plate plate-photo">
+                  <div class="plate-mat">
+                    <img src="assets/founder/jp-rack-card-back-2010.jpg" width="720" height="960" loading="lazy" alt="The back of Richard Caster’s 2010 Justice of the Peace, District 2 campaign rack card, with a Baxter Bulletin quote and his I am and I will pledges">
+                  </div>
+                  <figcaption>Back.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE 8: The Keynote (July 2010). Invited to give the keynote address to the Republican Party of Arkansas State Convention. Working title; Richard may change it. Video: “Freedom and Liberty” by Richard Caster — not confirmed as the keynote recording. Quotes: Chairman Doyle Webb; Jason Tolbert, journalist. -->
+          <li class="milestone" id="the-keynote" data-year="July 2010">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2010</span></p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-keynote">
+              <div class="story">
+                <p class="story-tags"><span class="topic">Public Life</span></p>
+                <h3>The Keynote</h3>
+                <p>In July 2010, Richard was invited to give the keynote address to the Republican Party of Arkansas State Convention.</p>
+              </div>
+              <figure class="quote-plaque">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  <p>It’s time we stop, look, and listen to the future of our Party.</p>
+                  <footer>
+                    <span class="epigraph-rule" aria-hidden="true"></span>
+                    <cite>— Chairman Doyle Webb, Republican Party of Arkansas</cite>
+                  </footer>
+                </blockquote>
+              </figure>
+              <figure class="quote-clipping">
+                <blockquote>
+                  <p>Caster delivered perhaps the best speech of the convention.</p>
+                  <footer>
+                    <cite>— Jason Tolbert, journalist</cite>
+                  </footer>
+                </blockquote>
+              </figure>
+              <div class="story story-continued">
+                <p>Richard continued traveling the state heading into the election, making sure his fellow Arkansans knew the stakes of this important election.</p>
+              </div>
+              <!-- Traveling-the-state photos; years unconfirmed, placed here until Richard dates them. -->
+              <div class="travel-bridge">
+                <figure class="plate plate-photo plate-peggy">
+                  <div class="plate-mat">
+                    <img src="assets/founder/peggy-grande.jpg" width="334" height="381" loading="lazy" alt="Richard Caster and Peggy Grande, Ronald Reagan’s personal assistant, speaking together at an Ozark Tea Party in Mountain Home, Arkansas">
+                  </div>
+                  <figcaption>Richard and Peggy Grande, Ronald Reagan’s personal assistant, speaking together at an Ozark Tea Party in Mountain Home, Arkansas.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-south-ark">
+                  <div class="plate-mat">
+                    <img src="assets/founder/southern-arkansas-speaking.jpg" width="480" height="720" loading="lazy" alt="Richard Caster speaking at a podium in southern Arkansas">
+                  </div>
+                  <figcaption>Richard speaking in southern Arkansas.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-eldorado">
+                  <div class="plate-mat">
+                    <img src="assets/founder/podium-flag-2010.jpg" width="438" height="649" loading="lazy" alt="Richard Caster at a wooden podium beside an American flag, speaking to a group of Democrats in El Dorado, Arkansas">
+                  </div>
+                  <figcaption>Richard was invited to speak to a group of Democrats in El Dorado, Arkansas.</figcaption>
+                </figure>
+              </div>
+              <figure class="exhibit-screen">
+                <a class="video-facade" href="https://www.youtube.com/watch?v=mDyT39aGAiU" data-youtube="mDyT39aGAiU">
+                  <img src="assets/founder/freedom-and-liberty-thumb.jpg" width="1280" height="720" alt="Play “Freedom and Liberty” by Richard Caster">
+                  <span class="play-btn" aria-hidden="true"></span>
+                  <span class="visually-hidden">Play “Freedom and Liberty” by Richard Caster</span>
+                </a>
+                <figcaption><span class="plate-no">Plate VII</span> “Freedom and Liberty” — Richard Caster</figcaption>
+              </figure>
+              <p class="video-fallback"><a href="https://www.youtube.com/watch?v=mDyT39aGAiU">Watch “Freedom and Liberty” on YouTube</a></p>
+            </article>
+          </li>
+
+          <!-- MILESTONE 9: The Tea Party Wave (November 2010). Senator Blanche Lincoln lost her seat to John Boozman (now Sen. John Boozman). Payoff to the earlier Democrat-control interlude. Do not claim a Baxter County sweep. Map: original SVG from U.S. Census Bureau 2023 Cartographic Boundary Files (public domain), simplified. The all-red fill is symbolic of the wave, not a county-by-county election map. -->
+          <li class="milestone" id="tea-party-wave-november" data-year="November 2010">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">November</span> <span class="year-big">2010</span></p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
             <article class="exhibit">
-              <figure class="plate">
-                <img src="assets/founder/plate-office.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: a ballot dropped into a ballot box">
-                <figcaption><span class="plate-no">Plate VI</span> Photograph to come</figcaption>
+              <!-- County geometry: U.S. Census Bureau 2023 Cartographic Boundary File, 1:500,000 (public domain), simplified for this drawing. The all-red fill is a symbolic illustration of the 2010 wave, not a county-by-county election map. -->
+              <figure class="plate plate-map plate-arkansas-wave">
+                <div class="plate-mat">
+                  <svg class="ark-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 730" width="824" height="730" role="img" aria-labelledby="ark-map-title">
+                    <title id="ark-map-title">Map of Arkansas, November 2010, with Baxter County highlighted</title>
+                    <defs>
+                      <filter id="ark-wave-grain" x="-3%" y="-3%" width="106%" height="106%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" stitchTiles="stitch" result="n"/>
+                        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0.22 0" result="g"/>
+                        <feBlend in="SourceGraphic" in2="g" mode="multiply"/>
+                      </filter>
+                    </defs>
+                    <g class="ark-counties" filter="url(#ark-wave-grain)">
+                        <path class="county" data-fips="05091" data-name="Miller" style="--delay:1.20s" d="M115.7,599.9L122.3,597.5L124.7,603.0L126.4,599.5L125.3,596.5L127.9,596.0L130.0,600.2L132.8,594.6L137.1,596.3L135.2,593.5L136.8,591.8L138.0,594.5L143.3,589.0L147.9,590.4L150.1,588.4L151.0,591.3L148.7,595.8L152.9,597.7L151.6,601.4L155.4,599.1L153.3,603.0L157.6,603.5L155.9,605.5L157.1,609.7L159.5,609.2L158.5,606.0L161.5,603.5L160.6,607.0L165.1,612.8L162.6,616.9L164.0,619.9L161.1,620.3L162.6,623.1L165.9,620.8L163.3,624.4L168.3,630.4L164.6,631.4L167.3,633.2L170.2,630.2L172.5,632.2L168.5,633.6L166.8,638.8L173.5,641.2L169.3,643.5L169.7,651.0L165.0,648.8L163.7,650.4L166.9,655.0L163.7,660.1L168.2,659.9L162.1,665.1L164.0,668.1L159.3,669.3L162.8,673.3L157.6,671.4L156.9,676.4L153.4,672.2L151.0,677.0L147.9,674.8L145.6,676.0L143.1,684.5L147.2,688.0L146.7,691.7L150.0,693.3L148.6,696.2L151.8,698.8L115.8,698.9L115.7,599.9Z"/>
+                        <path class="county" data-fips="05133" data-name="Sevier" style="--delay:1.09s" d="M49.5,527.5L50.5,481.2L107.3,481.0L108.4,490.4L106.5,491.2L110.1,493.2L107.8,502.1L111.1,503.9L109.0,510.2L113.5,522.5L111.6,530.1L114.3,537.8L119.3,540.3L119.4,544.3L126.5,552.0L128.7,562.4L116.0,562.4L116.1,557.1L104.1,555.3L101.1,557.4L96.1,554.6L93.9,556.4L94.0,551.6L89.2,553.3L88.6,550.7L87.3,553.5L79.6,548.3L76.3,549.8L76.1,543.9L72.5,543.8L73.6,542.5L71.3,542.4L70.9,538.6L65.7,539.4L67.0,537.4L62.7,535.8L63.6,532.3L61.3,530.3L63.4,530.4L63.9,527.8L58.2,527.0L59.1,530.3L49.5,527.6Z"/>
+                        <path class="county" data-fips="05093" data-name="Mississippi" style="--delay:0.86s" d="M689.1,145.5L773.9,144.7L776.2,151.7L787.5,159.5L787.6,165.3L784.6,168.1L773.9,161.2L768.0,166.5L768.5,170.8L779.8,175.6L778.8,178.9L774.7,181.5L766.5,181.1L763.8,184.2L763.9,189.6L759.8,192.2L746.6,189.8L739.5,195.7L739.9,202.5L743.2,207.1L748.6,209.7L754.2,206.1L755.8,211.0L739.8,220.9L742.0,227.2L746.8,229.0L747.1,235.1L739.5,233.4L739.5,230.0L734.8,226.6L727.4,228.5L725.9,237.3L731.4,244.7L732.8,250.7L725.8,254.2L724.5,255.7L726.8,257.0L724.9,258.4L722.6,254.9L722.8,244.1L721.1,242.1L716.7,242.1L711.8,249.6L689.4,249.2L689.0,145.5Z"/>
+                        <path class="county" data-fips="05085" data-name="Lonoke" style="--delay:0.62s" d="M409.4,320.3L409.7,318.2L425.8,316.5L428.4,319.8L439.2,322.2L442.6,325.6L456.6,324.5L457.7,345.3L474.5,345.7L473.5,391.7L482.5,398.5L478.9,408.8L483.8,413.7L477.4,421.2L476.9,427.0L423.1,425.6L423.2,401.0L411.1,400.8L412.9,382.4L415.7,382.4L417.0,328.6L409.2,328.4Z"/>
+                        <path class="county" data-fips="05099" data-name="Nevada" style="--delay:1.02s" d="M201.3,613.9L203.1,549.0L204.7,549.1L205.8,523.9L211.2,526.1L218.0,524.5L223.2,528.8L223.5,532.1L229.0,535.7L228.1,538.5L230.8,545.5L238.4,549.3L241.7,548.4L247.7,553.7L253.6,550.8L259.1,558.0L257.3,618.2L241.3,617.8L241.3,620.6L201.2,619.3Z"/>
+                        <path class="county" data-fips="05013" data-name="Calhoun" style="--delay:1.09s" d="M309.2,602.2L309.5,599.9L313.3,601.3L316.4,597.7L318.6,599.0L318.8,589.9L315.5,587.3L316.8,581.8L328.1,579.6L330.8,573.6L336.2,570.2L338.4,565.5L338.7,553.3L376.7,554.7L377.8,557.9L375.6,564.3L378.9,575.6L377.3,590.3L380.3,609.5L372.8,631.8L370.3,632.4L369.9,643.9L374.3,646.9L369.7,650.6L361.9,652.3L355.5,647.8L357.5,642.9L355.9,644.0L354.4,641.5L353.2,643.8L351.4,641.5L347.4,643.2L348.5,640.7L346.6,636.3L342.0,635.2L340.9,632.0L339.1,633.0L337.7,627.6L333.4,626.3L329.5,628.7L331.0,625.9L327.6,623.7L327.7,621.5L320.0,622.2L320.3,617.2L318.3,618.4L316.6,615.4L318.4,612.7L315.4,610.4L314.6,612.5L310.9,610.9L312.7,609.0L309.7,607.4L311.8,603.6L309.2,602.3Z"/>
+                        <path class="county" data-fips="05139" data-name="Union" style="--delay:1.18s" d="M277.2,684.3L278.4,632.3L306.5,633.2L312.3,630.4L326.9,636.3L329.1,633.9L336.3,635.3L337.0,633.0L346.6,636.3L347.7,643.5L351.4,641.5L353.2,643.8L354.4,641.5L355.9,644.0L357.5,642.9L355.5,647.8L361.9,652.3L370.2,650.4L373.3,646.3L372.9,650.0L377.7,650.5L378.1,653.7L382.3,650.2L383.0,653.3L386.4,652.9L387.0,655.1L393.3,655.2L392.1,659.2L395.6,660.5L393.5,663.1L397.9,664.9L400.3,662.7L400.0,667.6L402.9,670.2L401.6,672.1L404.8,670.8L405.4,672.4L410.9,673.2L409.7,679.8L405.8,684.1L407.5,684.4L408.0,689.3L410.2,689.2L411.2,696.4L415.1,696.6L417.2,700.9L276.8,699.2Z"/>
+                        <path class="county" data-fips="05017" data-name="Chicot" style="--delay:1.21s" d="M510.2,670.8L511.2,597.7L527.1,597.7L526.9,605.9L527.6,603.3L529.6,603.3L530.9,606.0L542.9,606.3L544.8,598.1L547.0,603.9L552.6,609.6L545.1,617.5L544.6,620.8L548.9,621.8L553.5,619.8L554.8,609.8L560.3,612.9L562.5,617.3L560.3,622.5L549.1,625.4L548.7,627.7L554.2,631.6L563.1,629.4L566.7,619.1L570.6,618.1L570.6,624.7L558.8,637.4L558.8,646.8L565.1,658.1L568.5,649.8L572.5,649.4L573.8,651.4L569.7,660.2L565.2,661.6L568.1,668.6L567.4,676.9L560.9,678.5L552.4,676.1L550.0,678.5L549.9,682.6L562.1,692.0L560.9,696.1L555.8,698.7L555.1,701.6L510.2,701.3L510.2,676.2Z"/>
+                        <path class="county" data-fips="05107" data-name="Phillips" style="--delay:0.93s" d="M562.5,494.1L568.5,489.8L566.1,481.3L571.2,476.3L568.4,469.9L570.9,469.2L568.6,464.1L569.7,461.2L571.6,462.7L571.9,454.0L580.1,454.1L580.4,429.3L572.1,429.1L572.5,396.6L643.5,397.4L642.9,401.5L650.6,412.9L650.3,416.2L644.4,420.7L642.7,425.4L645.0,436.5L643.7,440.5L632.6,446.7L632.2,457.9L627.3,456.6L629.9,447.6L623.9,449.6L617.5,448.3L615.8,451.9L620.9,460.3L618.2,465.5L606.5,464.8L603.8,478.3L596.3,474.6L594.8,471.1L590.3,472.4L591.8,478.1L597.6,482.7L609.1,483.0L609.9,486.5L607.6,489.8L601.8,490.7L594.2,485.8L586.8,491.4L587.3,494.5L562.5,494.4Z"/>
+                        <path class="county" data-fips="05041" data-name="Desha" style="--delay:1.03s" d="M495.4,554.2L496.7,520.9L509.4,521.1L509.4,515.7L516.0,516.8L516.0,514.4L521.2,520.3L526.3,515.7L529.9,519.6L529.8,513.5L532.8,521.3L527.4,521.9L526.5,524.6L536.2,522.4L539.1,527.4L545.3,520.7L544.4,527.2L554.5,524.2L555.4,531.2L559.6,530.3L557.2,525.2L559.8,523.6L556.2,520.5L555.7,515.5L552.3,513.3L550.4,507.2L552.2,501.2L554.9,499.0L557.6,500.7L558.7,495.9L587.3,494.5L592.5,499.2L598.4,498.6L600.2,501.5L596.3,511.9L582.3,513.0L586.3,520.3L584.9,523.7L580.5,522.8L577.6,516.0L573.0,517.9L567.3,515.4L567.1,524.1L578.9,529.3L569.8,540.2L569.8,545.3L573.0,550.8L581.0,554.3L582.1,557.3L577.7,560.4L572.3,557.8L563.9,559.0L560.7,556.8L558.3,559.7L557.8,566.5L561.2,570.6L571.2,569.5L575.8,574.6L574.8,577.7L566.5,580.2L560.1,576.6L556.0,571.1L546.3,573.5L546.2,578.8L556.0,582.9L559.5,585.9L560.7,590.6L555.3,596.5L543.5,598.1L542.9,606.3L530.9,606.0L529.6,603.3L527.6,603.3L526.9,605.9L527.1,597.7L511.2,597.7L511.7,557.4L495.3,556.8Z"/>
+                        <path class="county" data-fips="05131" data-name="Sebastian" style="--delay:0.74s" d="M54.0,341.5L55.8,258.9L59.0,247.6L63.3,247.3L69.3,252.1L70.9,255.0L69.7,261.4L79.2,266.9L101.3,259.9L102.0,255.8L97.7,250.3L99.4,247.8L111.0,248.0L109.8,290.8L115.2,293.6L115.2,290.9L118.0,290.9L117.6,304.5L101.1,304.0L100.9,312.2L84.1,318.5L87.5,320.0L87.2,336.6L70.0,340.6L65.1,337.6L65.2,340.4L59.8,340.0L56.7,343.6L54.0,343.0Z"/>
+                        <path class="county" data-fips="05007" data-name="Benton" style="--delay:0.57s" d="M28.0,52.0L142.7,52.2L142.7,73.1L140.4,71.6L139.1,74.6L141.4,74.4L141.0,76.4L142.7,74.9L144.4,85.8L145.4,83.4L147.9,86.7L150.6,86.7L142.4,87.7L142.2,101.2L130.9,101.0L128.8,103.6L126.6,102.4L126.4,106.9L121.0,104.8L122.1,102.0L118.4,103.6L119.7,106.2L71.4,105.0L71.0,118.5L62.8,118.3L62.6,126.4L38.0,125.9L28.0,52.2Z"/>
+                        <path class="county" data-fips="05015" data-name="Carroll" style="--delay:0.46s" d="M139.1,74.5L140.4,71.6L142.7,73.1L142.7,52.2L230.3,52.5L228.9,55.2L229.1,122.3L190.9,121.4L191.0,116.0L185.7,115.9L185.8,110.3L181.7,110.2L180.6,96.7L177.1,95.1L178.7,93.2L177.5,92.3L173.9,93.8L174.6,88.5L150.6,87.9L145.4,83.4L144.4,85.8L142.7,74.9L141.0,76.4L141.4,74.4L139.1,74.6Z"/>
+                        <path class="county" data-fips="05121" data-name="Randolph" style="--delay:0.50s" d="M518.3,52.5L613.4,52.2L615.9,56.2L614.2,63.6L616.0,64.5L614.4,65.7L616.7,65.2L617.7,66.3L615.5,68.0L618.8,68.1L618.7,92.8L612.9,90.2L610.1,91.3L609.5,117.0L572.1,116.7L569.3,123.5L567.8,116.8L558.7,113.8L555.9,106.8L545.8,103.0L544.6,99.9L543.5,102.9L543.7,97.0L540.9,96.9L541.0,83.4L538.3,83.4L538.5,75.2L533.1,72.4L533.3,66.7L527.2,66.6L525.2,57.1L518.3,54.3Z"/>
+                        <path class="county" data-fips="05021" data-name="Clay" style="--delay:0.69s" d="M610.1,91.3L612.9,90.2L618.7,92.8L618.8,68.1L615.5,68.0L617.7,66.3L616.7,65.2L614.4,65.7L616.0,64.5L614.2,63.6L615.9,56.2L613.4,52.2L709.9,52.3L708.8,55.6L711.5,57.1L709.4,58.7L712.2,60.2L712.0,67.9L720.9,70.4L723.3,73.8L720.7,85.0L723.4,88.5L720.4,94.2L715.6,95.5L713.9,102.2L704.1,107.4L684.2,107.6L684.4,96.7L610.0,95.2Z"/>
+                        <path class="county" data-fips="05129" data-name="Searcy" style="--delay:0.22s" d="M282.8,181.0L283.5,123.4L300.0,123.7L299.8,131.8L364.9,133.2L364.4,169.3L364.1,184.1L331.6,183.7L331.3,197.2L282.5,196.0Z"/>
+                        <path class="county" data-fips="05103" data-name="Ouachita" style="--delay:1.07s" d="M257.3,618.3L259.1,558.0L264.6,555.9L269.7,559.2L276.2,557.9L283.8,554.3L285.9,549.5L290.9,552.6L338.7,553.3L338.4,565.5L336.2,570.2L330.8,573.6L328.1,579.6L316.8,581.8L315.5,587.3L318.8,589.9L318.6,599.0L316.4,597.7L313.3,601.3L309.5,599.9L309.2,602.2L311.8,603.6L309.7,607.4L312.7,609.0L310.9,610.9L314.6,612.5L315.4,610.4L318.4,612.7L316.6,615.4L318.3,618.4L320.3,617.2L320.0,622.2L327.7,621.5L327.6,623.7L331.0,625.9L329.5,628.7L333.4,626.3L337.4,627.5L339.1,633.0L341.3,632.8L333.0,635.7L329.1,633.9L326.9,636.3L312.3,630.4L306.5,633.2L256.9,631.7Z"/>
+                        <path class="county" data-fips="05145" data-name="White" style="--delay:0.53s" d="M409.5,318.3L410.7,263.3L450.3,264.1L450.7,249.6L453.9,246.2L458.9,246.0L459.3,231.4L491.6,232.1L491.2,248.5L527.4,249.1L525.8,251.0L527.7,251.8L527.0,254.4L524.6,250.7L524.2,254.8L519.4,257.5L521.7,261.1L518.4,258.9L515.5,261.0L517.7,263.6L513.5,262.1L515.9,264.0L512.5,266.4L515.6,268.8L513.7,275.7L517.3,274.1L517.6,281.5L521.2,284.0L522.8,281.0L523.8,282.3L521.1,286.6L522.6,289.6L520.2,289.6L522.4,290.5L520.8,293.2L522.6,295.5L518.7,290.8L517.4,294.6L514.7,294.9L513.9,296.9L516.0,297.8L509.7,300.8L514.0,302.1L515.1,305.1L511.4,305.1L512.6,311.1L515.7,310.8L511.4,311.8L511.8,314.2L510.1,311.7L509.4,314.1L491.3,313.7L491.1,326.0L487.7,326.8L482.7,325.7L480.3,321.1L473.4,319.0L458.6,322.8L457.9,325.0L446.8,326.3L428.4,319.8L425.8,316.5L409.7,318.2Z"/>
+                        <path class="county" data-fips="05011" data-name="Bradley" style="--delay:1.15s" d="M369.5,639.1L370.3,632.4L372.8,631.8L380.3,609.5L378.3,603.6L379.8,600.0L377.3,590.3L378.9,575.6L377.2,570.9L431.5,571.5L431.4,604.0L426.5,604.0L427.8,614.5L425.4,617.6L429.0,621.3L427.5,625.2L429.8,630.5L433.9,632.0L432.2,637.3L429.4,637.7L431.4,645.6L427.1,646.4L426.9,649.9L421.4,650.7L420.9,654.7L416.6,655.8L416.9,658.1L414.2,658.1L413.5,661.3L410.0,660.9L410.3,663.7L407.0,665.9L406.8,672.1L404.8,670.8L402.7,672.4L402.2,668.2L400.0,667.6L400.3,662.7L397.9,664.9L393.7,663.4L395.6,660.5L392.1,659.2L393.3,655.2L387.0,655.1L386.4,652.9L383.0,653.3L382.3,650.2L377.9,653.6L377.7,650.5L372.9,650.0L374.3,646.9L369.9,643.9L369.4,639.5Z"/>
+                        <path class="county" data-fips="05019" data-name="Clark" style="--delay:0.92s" d="M198.4,475.7L198.5,469.4L201.7,469.5L202.0,453.2L220.7,453.6L220.6,464.5L244.8,465.0L244.6,470.5L269.7,472.6L271.1,479.0L268.5,483.0L269.1,487.7L292.5,487.6L291.4,519.7L282.8,519.1L281.0,521.4L283.0,523.6L284.4,522.4L285.2,529.1L288.3,529.0L288.9,533.4L291.4,534.5L288.4,536.2L289.5,542.1L293.9,546.0L291.4,547.4L290.9,552.6L285.9,549.5L283.8,554.3L270.3,559.4L264.6,555.9L261.8,558.2L257.9,557.6L253.6,550.8L247.7,553.7L241.7,548.4L232.9,547.2L228.7,540.9L229.0,535.7L218.0,525.7L216.6,517.9L213.3,515.8L212.1,510.5L208.7,507.2L207.7,494.2L206.0,493.3L207.3,492.3L205.2,492.3L204.9,490.0L207.3,489.2L204.8,481.2L207.4,477.8L198.4,476.8Z"/>
+                        <path class="county" data-fips="05069" data-name="Jefferson" style="--delay:0.88s" d="M392.3,494.1L392.3,473.6L395.3,473.7L396.0,425.0L472.8,426.8L471.8,473.1L489.0,473.5L489.5,477.1L498.6,475.1L501.8,490.0L504.9,488.9L505.4,493.0L511.5,491.7L512.9,500.2L514.5,500.3L509.9,500.7L509.9,504.5L506.9,505.7L505.6,502.7L502.9,502.7L497.1,497.1L488.3,500.4L488.0,495.3L491.0,492.2L485.0,492.5L471.0,483.8L469.4,484.0L469.5,504.5L466.8,504.5L466.7,499.1L458.6,499.0L434.8,499.2L434.8,504.6L392.1,505.0Z"/>
+                        <path class="county" data-fips="05057" data-name="Hempstead" style="--delay:1.10s" d="M127.0,564.9L129.6,565.1L128.9,562.9L148.1,563.4L149.4,514.9L160.6,515.3L171.0,519.7L176.3,519.7L181.0,524.2L193.7,524.9L194.5,527.2L205.4,524.0L201.3,613.9L165.1,612.8L160.6,607.0L160.9,603.1L158.3,606.7L159.5,609.2L157.1,609.7L155.9,605.5L157.6,603.5L153.3,603.0L155.4,599.1L152.0,601.7L152.8,597.5L148.7,595.8L151.0,591.3L150.1,588.4L147.7,589.6L138.4,583.5L135.3,585.5L137.3,582.1L135.6,579.2L132.9,579.2L131.4,582.0L127.8,578.2L127.4,571.6L129.8,571.0L129.8,568.3L128.6,567.1L127.8,569.8L127.2,565.4Z"/>
+                        <path class="county" data-fips="05025" data-name="Cleveland" style="--delay:0.93s" d="M355.4,515.4L355.8,506.0L434.8,504.6L434.9,520.8L431.4,520.8L431.5,571.5L377.2,570.9L376.0,547.1L367.5,538.0L363.4,527.6L358.1,521.7L355.1,521.6Z"/>
+                        <path class="county" data-fips="05147" data-name="Woodruff" style="--delay:0.57s" d="M507.3,319.4L512.4,318.1L508.9,314.9L509.8,311.7L511.3,314.3L511.4,311.8L515.7,311.2L512.6,311.1L511.6,304.6L515.1,305.1L514.0,302.1L510.0,301.7L510.3,299.6L516.0,297.8L513.9,296.9L514.7,294.9L517.4,294.6L518.7,290.8L520.5,294.9L522.9,294.3L520.8,293.2L522.4,290.5L520.2,289.6L522.8,289.2L521.1,286.6L523.8,281.6L520.6,283.8L517.6,281.5L517.3,274.1L513.7,275.7L515.6,268.8L512.5,266.4L515.9,264.0L513.5,262.1L517.7,263.6L515.5,261.0L518.4,258.9L521.7,261.1L519.4,257.5L524.2,254.8L524.6,250.7L527.0,254.4L527.0,248.0L541.8,247.9L542.1,264.3L574.4,264.9L573.5,330.5L544.2,329.9L544.1,333.5L535.7,333.5L535.5,347.0L524.2,346.9L524.9,321.1L507.4,319.9Z"/>
+                        <path class="county" data-fips="05073" data-name="Lafayette" style="--delay:1.23s" d="M143.2,684.1L146.9,674.9L150.7,677.2L152.9,672.2L156.7,676.5L157.1,671.5L162.8,673.3L159.3,669.3L163.8,668.2L162.8,663.7L168.1,660.4L163.7,660.1L166.9,655.0L163.7,650.4L165.0,648.8L169.7,651.0L169.3,643.5L173.5,641.2L166.8,638.8L168.5,633.6L172.5,632.2L170.2,630.2L167.3,633.2L164.6,631.4L168.3,630.4L163.3,624.4L165.9,620.8L162.6,623.1L161.1,620.5L164.2,619.6L162.5,617.3L163.5,614.7L165.1,612.8L201.3,613.9L201.2,619.3L219.2,619.8L212.0,635.1L207.8,654.2L201.5,654.1L200.2,699.0L151.8,698.8L148.6,696.2L150.0,693.3L146.7,691.7L147.2,688.0L143.1,684.5Z"/>
+                        <path class="county" data-fips="05003" data-name="Ashley" style="--delay:1.20s" d="M405.8,684.1L411.2,675.3L410.7,672.9L406.8,672.5L408.2,663.5L410.3,663.7L410.0,660.9L413.5,661.3L414.6,657.8L416.9,658.1L416.6,655.8L420.9,654.7L421.4,650.7L427.5,649.4L427.6,645.9L431.2,646.2L429.4,637.7L432.2,637.3L433.9,632.0L429.3,628.4L510.6,630.1L510.2,701.3L417.2,700.9L415.1,696.6L411.2,696.4L410.2,689.2L408.0,689.3L407.5,684.4L405.9,684.3Z"/>
+                        <path class="county" data-fips="05095" data-name="Monroe" style="--delay:0.77s" d="M512.3,395.2L512.2,392.5L523.2,392.8L522.9,361.5L525.5,359.3L524.8,355.2L528.0,353.8L521.7,348.6L535.5,347.0L535.7,333.5L544.1,333.5L544.2,329.9L557.6,330.3L557.2,347.1L562.6,347.1L562.5,355.4L565.2,355.4L564.8,380.0L572.9,380.1L572.1,429.1L580.4,429.3L580.1,454.1L570.8,454.0L564.0,450.9L559.7,441.9L555.1,439.8L557.1,438.3L553.8,432.8L551.4,434.8L547.2,434.4L546.8,432.3L549.0,432.1L546.5,430.6L548.4,426.6L542.0,425.9L542.0,423.2L539.7,422.7L540.5,418.6L534.6,417.6L535.9,412.2L522.8,411.8L522.9,406.4L517.5,406.2L517.5,403.5L512.1,403.4Z"/>
+                        <path class="county" data-fips="05001" data-name="Arkansas" style="--delay:0.90s" d="M472.0,461.8L472.8,426.8L489.5,427.3L489.7,411.0L535.9,412.2L534.6,417.6L540.5,418.6L539.7,422.7L542.0,423.2L542.0,425.9L548.6,426.9L546.5,430.4L549.0,432.1L546.8,432.3L547.2,434.4L551.4,434.8L553.8,432.8L557.1,438.3L555.1,439.8L559.7,441.9L564.0,450.9L571.9,454.0L570.7,457.2L572.5,458.3L570.6,458.6L571.3,463.2L569.7,461.2L568.6,464.1L570.9,469.2L568.4,470.4L571.2,476.3L566.1,481.3L568.5,489.8L563.6,492.2L561.6,496.8L558.7,495.9L557.6,500.7L554.9,499.0L550.9,503.1L550.7,510.0L559.8,523.6L557.2,525.2L559.6,530.3L555.4,531.2L554.5,524.2L544.4,527.2L545.3,520.7L539.1,527.4L536.2,522.4L526.5,524.6L527.4,521.9L532.8,521.3L529.8,513.5L528.5,514.6L530.3,519.4L526.3,515.7L523.5,519.9L520.4,519.8L513.6,511.4L514.3,505.2L512.5,501.6L514.5,500.3L512.9,500.2L512.8,493.1L509.7,491.3L505.2,492.9L504.7,488.7L501.8,490.0L498.6,475.1L489.5,477.1L489.0,473.5L471.8,473.1Z"/>
+                        <path class="county" data-fips="05067" data-name="Jackson" style="--delay:0.47s" d="M491.4,241.4L491.6,232.1L524.0,232.9L524.1,211.8L531.4,211.9L526.6,204.7L526.4,198.9L527.7,196.7L529.7,197.3L529.6,193.1L532.9,188.4L537.7,186.8L537.6,183.5L542.7,182.1L540.8,180.0L545.3,179.4L542.5,175.9L548.6,172.8L546.6,172.4L548.4,170.5L547.2,166.9L548.8,168.7L550.2,165.3L575.5,166.2L574.4,264.9L542.1,264.3L541.8,247.9L491.2,248.5Z"/>
+                        <path class="county" data-fips="05029" data-name="Conway" style="--delay:0.48s" d="M268.9,310.4L278.0,308.9L278.3,306.4L286.5,299.5L297.2,298.4L297.8,244.7L354.5,246.0L353.7,279.5L349.2,283.1L350.9,286.0L346.6,289.0L348.5,290.4L347.0,295.5L351.5,298.2L350.5,305.0L348.1,309.4L344.7,307.3L335.8,315.3L330.6,316.7L328.9,315.4L332.7,312.9L331.6,309.4L324.2,316.3L318.0,317.4L268.9,316.4L271.2,313.8L268.8,310.6Z"/>
+                        <path class="county" data-fips="05075" data-name="Lawrence" style="--delay:0.49s" d="M526.0,162.1L527.1,101.9L529.8,102.0L529.9,99.4L540.9,99.6L540.9,96.9L543.7,97.0L543.5,102.9L544.6,99.9L545.8,103.0L555.9,106.8L558.7,113.8L567.8,116.8L569.3,123.5L572.1,116.7L619.0,117.1L615.4,124.7L607.7,130.4L605.3,140.6L601.8,145.6L604.7,148.3L601.1,154.7L601.8,158.7L600.0,158.9L599.9,167.0L525.9,165.2Z"/>
+                        <path class="county" data-fips="05109" data-name="Pike" style="--delay:0.93s" d="M132.0,464.9L132.2,451.5L202.0,453.2L201.7,469.5L198.5,469.4L198.4,476.8L207.4,477.8L204.8,481.2L206.8,484.2L205.4,486.2L207.3,489.2L204.9,490.0L207.7,494.2L207.3,501.8L218.5,524.0L211.2,526.1L203.7,523.2L202.4,525.5L194.5,527.2L193.7,524.9L181.0,524.2L176.3,519.7L171.0,519.7L160.6,515.3L149.4,514.9L149.7,482.4L133.7,481.9L133.9,467.7L132.0,467.7Z"/>
+                        <path class="county" data-fips="05081" data-name="Little River" style="--delay:1.15s" d="M48.2,581.0L49.5,527.6L59.1,530.3L57.9,527.3L60.0,526.7L64.2,528.2L61.3,530.3L63.6,532.3L62.9,536.0L67.1,537.6L65.4,539.3L70.5,538.5L71.3,542.4L73.6,542.5L72.5,543.8L76.1,543.9L76.0,549.6L79.6,548.3L87.3,553.5L88.6,550.7L89.2,553.3L94.0,551.6L93.9,556.4L96.1,554.6L101.1,557.4L104.1,555.3L116.1,557.1L116.0,562.4L128.9,562.9L129.6,565.1L127.0,564.9L127.8,569.8L128.6,567.1L129.8,568.3L129.8,571.0L127.4,571.6L127.8,578.2L131.4,582.0L132.9,579.2L135.6,579.2L137.3,582.1L135.3,585.5L138.4,583.5L149.1,589.4L143.3,589.0L137.8,594.6L136.8,591.8L135.2,593.5L137.1,596.3L132.8,594.6L130.0,600.2L127.9,596.0L125.3,596.5L126.4,599.5L124.7,603.0L122.3,597.5L112.9,600.2L111.1,598.7L113.8,597.0L111.5,595.6L104.0,597.0L102.7,600.0L101.7,596.3L99.2,596.8L100.7,594.4L98.4,595.4L94.3,591.9L89.2,594.5L92.7,595.8L92.4,599.3L91.0,597.0L87.8,599.7L84.2,598.9L85.3,592.8L80.3,598.7L77.9,598.6L79.5,595.6L78.2,594.2L75.1,599.9L71.9,599.7L69.8,596.9L68.0,601.5L64.1,601.3L61.0,598.5L64.3,596.7L63.9,594.0L59.4,596.7L56.7,592.6L50.3,590.4L53.2,587.8L51.7,585.2L53.9,583.0L48.2,583.9Z"/>
+                        <path class="county" data-fips="05039" data-name="Dallas" style="--delay:0.92s" d="M281.1,521.2L282.8,519.1L291.4,519.7L292.5,487.6L356.2,491.0L365.8,495.1L370.7,502.7L376.3,504.8L355.8,506.0L355.1,521.6L358.1,521.7L363.4,527.6L367.5,538.0L375.6,546.3L376.7,554.7L291.4,551.9L291.4,547.4L293.9,545.4L289.5,542.1L288.4,536.4L291.4,534.5L288.9,533.4L288.3,529.0L285.2,529.1L284.4,522.4L283.0,523.6L281.0,521.4Z"/>
+                        <path class="county" data-fips="05061" data-name="Howard" style="--delay:1.01s" d="M83.4,452.2L83.5,450.4L132.2,451.5L133.7,481.9L149.7,482.4L149.4,514.9L148.1,563.4L127.8,562.3L127.7,554.4L119.4,544.3L119.3,540.3L114.3,537.8L111.6,530.1L113.5,522.5L109.0,510.2L111.1,503.9L107.8,502.1L110.1,493.2L106.5,491.2L108.4,490.4L106.6,486.9L108.7,481.9L85.1,480.8L85.1,466.6L83.2,466.5Z"/>
+                        <path class="county" data-fips="05045" data-name="Faulkner" style="--delay:0.50s" d="M336.3,330.6L344.7,319.7L343.2,308.8L344.8,307.3L348.1,309.4L350.5,305.0L351.5,298.2L347.0,295.5L348.5,290.4L346.6,289.0L350.9,286.0L349.2,283.1L353.7,279.5L354.2,262.2L410.7,263.3L409.2,328.4L393.1,328.0L392.7,344.2L363.8,343.5L364.0,346.8L359.1,348.7L361.1,359.9L356.8,356.2L358.9,348.3L355.5,340.6L342.1,338.7L336.3,331.5Z"/>
+                        <path class="county" data-fips="05117" data-name="Prairie" style="--delay:0.66s" d="M457.8,344.5L458.0,323.0L473.4,319.0L480.3,321.1L482.7,325.7L487.7,326.8L491.1,326.0L491.3,313.7L509.4,314.1L512.4,318.1L507.9,318.3L507.8,320.2L524.9,321.1L524.2,349.1L521.4,349.3L528.0,353.8L524.8,355.2L525.5,359.3L522.9,361.5L523.2,392.8L512.2,392.5L512.1,403.4L517.5,403.5L517.5,406.2L522.9,406.4L522.8,411.8L489.7,411.0L489.5,427.3L476.9,427.0L477.4,421.2L483.8,413.7L478.9,408.8L482.5,398.5L473.5,391.7L474.5,345.7L457.7,345.3Z"/>
+                        <path class="county" data-fips="05143" data-name="Washington" style="--delay:0.60s" d="M38.0,125.9L62.6,126.4L62.8,118.3L71.0,118.5L71.4,105.0L119.7,106.2L118.4,103.6L122.1,102.0L121.0,104.8L125.9,107.0L126.6,102.4L128.8,103.6L130.9,101.0L139.5,101.2L130.9,127.9L128.0,189.3L103.4,188.6L103.3,191.3L47.1,189.6L38.4,128.2Z"/>
+                        <path class="county" data-fips="05089" data-name="Marion" style="--delay:0.12s" d="M291.9,115.4L292.6,53.6L297.3,58.5L297.4,52.3L347.0,52.2L346.4,73.0L343.9,72.9L336.9,79.1L339.1,81.2L346.9,80.1L346.1,83.6L342.1,82.6L339.9,87.5L344.2,86.6L347.7,89.1L345.0,96.0L348.3,94.9L355.8,97.3L355.0,102.4L357.7,104.5L354.6,108.9L360.2,114.3L362.7,111.7L362.4,114.5L365.6,115.9L362.7,117.1L362.6,119.8L365.3,119.8L364.9,133.2L299.8,131.8L300.0,123.7L291.8,123.6Z"/>
+                        <path class="county" data-fips="05071" data-name="Johnson" style="--delay:0.50s" d="M166.7,257.4L168.8,187.9L195.8,188.8L195.7,194.2L250.0,195.2L249.4,219.6L241.3,219.4L240.9,243.6L229.9,243.4L229.4,269.9L224.5,267.6L211.1,270.0L210.5,268.1L214.5,266.3L209.9,257.7L210.3,252.3L207.9,250.8L199.4,257.2L193.9,254.2L188.9,258.1L180.4,260.1L173.3,255.5L170.2,260.3L166.6,261.0Z"/>
+                        <path class="county" data-fips="05127" data-name="Scott" style="--delay:0.79s" d="M53.1,374.2L54.0,343.0L56.7,343.6L59.8,340.0L65.2,340.4L65.1,337.6L70.0,340.6L87.2,336.6L87.5,320.0L84.1,318.5L100.9,312.2L100.7,320.4L111.1,320.6L111.0,325.8L167.4,327.0L166.6,377.9L161.3,377.8L161.2,380.5L155.8,380.4L155.8,383.1L142.2,384.1L140.8,392.9L133.0,392.8L133.1,390.2L117.0,389.5L117.0,387.8L73.9,386.9L74.0,381.5L52.9,381.1Z"/>
+                        <path class="county" data-fips="05135" data-name="Sharp" style="--delay:0.37s" d="M472.1,149.3L472.1,144.7L476.3,144.7L474.9,141.3L476.4,140.6L477.5,106.1L474.8,106.0L474.9,97.8L494.0,98.4L494.1,82.1L511.1,82.5L511.8,52.4L518.3,52.5L519.6,55.7L525.2,57.1L527.2,66.6L533.3,66.7L533.1,72.4L538.5,75.2L538.3,83.4L541.0,83.4L540.9,96.9L540.9,99.6L529.9,99.4L529.8,102.0L527.1,101.9L525.9,165.2L509.5,164.8L509.8,156.6L472.0,155.7Z"/>
+                        <path class="county" data-fips="05063" data-name="Independence" style="--delay:0.42s" d="M447.5,180.1L450.8,169.5L465.4,155.5L509.8,156.6L509.5,164.8L550.2,165.3L548.3,166.6L549.1,168.6L547.2,166.9L548.4,170.5L546.6,172.4L548.6,172.8L542.5,175.9L545.3,179.4L540.8,180.0L542.7,182.1L537.6,183.5L537.7,186.8L532.9,188.4L529.6,193.1L529.7,197.3L527.7,196.7L526.4,198.9L526.6,204.7L531.4,211.9L524.1,211.8L524.0,232.9L459.3,231.4L459.9,198.4L452.6,199.7L452.8,191.5L448.5,187.7L447.7,181.5Z"/>
+                        <path class="county" data-fips="05149" data-name="Yell" style="--delay:0.57s" d="M166.8,361.7L167.1,305.6L173.8,305.8L173.8,303.2L194.2,303.7L194.3,301.0L197.0,301.0L197.0,298.3L201.1,297.1L201.2,293.2L205.3,290.6L232.3,291.2L232.6,272.6L238.6,279.5L247.1,282.1L251.5,287.4L255.8,298.0L262.6,296.9L262.9,302.7L260.9,304.9L264.5,308.4L270.0,307.5L270.6,301.3L273.3,299.8L284.9,297.8L290.2,299.1L285.6,300.2L278.3,306.4L278.0,308.9L268.9,310.4L271.1,314.1L267.2,316.4L267.2,319.1L264.5,319.1L261.7,324.4L258.9,324.3L258.9,327.3L256.2,327.3L256.1,329.9L253.4,329.8L253.4,332.5L247.4,335.1L247.3,337.8L241.9,340.4L241.9,343.2L239.2,343.2L239.2,345.9L236.5,345.9L236.5,348.6L233.8,348.6L231.0,353.9L228.4,353.9L228.4,356.5L231.0,356.6L231.1,372.9L214.8,373.0L214.8,378.4L166.6,377.9Z"/>
+                        <path class="county" data-fips="05111" data-name="Poinsett" style="--delay:0.65s" d="M574.5,240.2L574.8,199.0L689.4,200.6L689.4,249.2L623.8,247.1L574.5,248.4Z"/>
+                        <path class="county" data-fips="05119" data-name="Pulaski" style="--delay:0.61s" d="M312.5,353.3L312.6,347.1L328.6,347.4L328.7,342.0L344.6,342.5L344.7,339.5L353.6,339.4L358.9,348.3L357.1,356.9L361.1,359.9L359.1,348.7L364.0,346.8L363.8,343.5L392.7,344.2L393.1,328.0L417.0,328.6L415.7,382.4L412.9,382.4L411.1,400.8L423.2,401.0L423.1,425.6L390.2,424.8L390.5,408.6L374.5,408.3L374.9,400.3L359.8,400.0L360.1,391.7L351.4,391.4L351.6,388.7L343.5,388.5L343.8,375.0L327.9,374.5L328.3,358.3L312.4,357.9Z"/>
+                        <path class="county" data-fips="05137" data-name="Stone" style="--delay:0.23s" d="M363.9,194.9L364.5,149.4L380.9,149.7L381.2,133.5L397.6,133.8L397.9,120.1L398.9,125.3L406.1,123.5L410.6,132.9L415.5,134.2L418.9,138.1L412.9,142.1L415.1,149.6L411.0,153.8L411.1,157.5L416.7,158.1L421.8,155.1L425.2,160.4L432.7,156.0L443.8,166.8L449.8,167.4L450.7,173.8L447.7,183.5L448.5,187.7L452.8,191.5L452.7,195.6L452.6,199.7L363.9,197.6Z"/>
+                        <path class="county" data-fips="05125" data-name="Saline" style="--delay:0.67s" d="M263.6,367.6L263.8,357.1L301.1,357.6L308.1,360.5L312.3,360.0L314.7,362.7L314.8,357.9L328.3,358.3L327.9,374.5L343.8,375.0L343.5,388.5L351.6,388.7L351.4,391.4L360.1,391.7L359.8,400.0L374.9,400.3L374.5,408.3L390.5,408.6L390.2,424.8L366.2,424.4L366.0,432.6L337.8,431.9L332.6,437.5L332.8,440.2L323.0,439.5L323.2,428.6L314.9,428.5L315.0,423.0L306.6,423.0L306.9,412.1L304.2,412.1L304.4,406.8L293.9,406.7L294.1,398.5L278.1,398.1L279.7,373.0L263.6,373.1Z"/>
+                        <path class="county" data-fips="05115" data-name="Pope" style="--delay:0.46s" d="M229.4,268.0L229.9,243.4L240.9,243.6L241.3,219.4L249.4,219.6L250.0,195.2L304.1,196.4L303.5,228.7L298.1,228.6L297.2,298.4L273.3,299.8L270.6,301.3L270.6,307.0L265.0,308.7L260.9,304.9L262.9,302.7L262.6,296.9L255.8,298.0L251.5,287.4L247.1,282.1L238.0,279.1L229.4,269.9Z"/>
+                        <path class="county" data-fips="05053" data-name="Grant" style="--delay:0.80s" d="M324.5,472.1L325.7,439.5L333.4,439.8L332.6,437.5L337.8,431.9L366.0,432.6L366.2,424.4L390.2,424.8L396.0,425.0L395.3,473.7L392.3,473.6L392.1,505.0L376.4,505.5L370.7,502.7L365.8,495.1L356.2,491.0L352.7,491.9L352.4,489.8L324.2,488.8Z"/>
+                        <path class="county" data-fips="05023" data-name="Cleburne" style="--delay:0.39s" d="M389.2,263.0L391.0,198.3L459.9,198.4L458.9,246.0L453.9,246.2L450.7,249.6L450.3,264.1L389.2,263.1Z"/>
+                        <path class="county" data-fips="05059" data-name="Hot Spring" style="--delay:0.79s" d="M212.9,442.7L283.0,444.2L283.0,433.1L288.3,433.2L288.0,422.5L315.0,423.0L314.9,428.5L323.2,428.6L323.0,439.5L325.7,439.5L324.2,488.8L269.1,487.7L268.5,483.0L271.1,479.0L269.7,472.6L244.6,470.5L244.8,465.0L220.6,464.5L220.7,453.6L212.7,453.5Z"/>
+                        <path class="county" data-fips="05097" data-name="Montgomery" style="--delay:0.79s" d="M132.3,443.5L133.0,392.8L140.8,392.9L142.2,384.1L155.8,383.1L155.8,380.4L161.2,380.5L161.3,377.8L214.8,378.4L214.9,389.2L212.7,453.5L132.2,451.5Z"/>
+                        <path class="county" data-fips="05113" data-name="Polk" style="--delay:0.91s" d="M50.8,470.3L52.9,381.1L74.0,381.5L73.9,386.9L117.0,387.8L117.0,389.5L133.1,390.2L132.2,451.5L83.5,450.4L85.1,480.8L50.5,481.2Z"/>
+                        <path class="county" data-fips="05033" data-name="Crawford" style="--delay:0.65s" d="M47.1,189.6L103.3,191.3L103.4,188.6L138.8,189.6L135.8,194.9L127.8,194.7L127.7,200.0L125.0,199.9L124.8,207.9L111.1,207.6L110.7,223.7L118.9,224.0L116.1,230.0L117.9,236.3L113.6,242.8L116.3,244.4L110.0,248.3L99.4,247.8L97.7,250.3L102.0,255.8L101.3,259.9L80.2,266.9L69.7,261.4L70.4,253.6L63.3,247.3L57.7,248.9L56.6,257.6L47.8,195.2Z"/>
+                        <path class="county" data-fips="05077" data-name="Lee" style="--delay:0.86s" d="M564.8,379.4L565.3,347.1L670.8,348.5L670.9,362.9L666.2,363.2L664.5,360.5L667.6,355.5L666.0,352.0L662.6,350.8L659.7,352.8L659.6,357.1L663.6,364.0L660.4,369.1L664.8,378.8L660.6,382.0L653.1,380.6L657.9,373.0L654.7,367.9L650.1,369.4L650.8,376.2L649.9,379.2L646.5,380.3L645.8,384.1L651.9,387.2L660.8,385.5L662.5,389.4L659.7,394.3L651.9,400.0L648.6,397.5L650.7,390.8L648.2,387.7L646.1,387.7L646.4,392.3L643.5,397.4L572.5,396.6L572.9,380.1L564.8,380.0Z"/>
+                        <path class="county" data-fips="05031" data-name="Craighead" style="--delay:0.61s" d="M574.9,196.3L575.5,166.2L599.9,167.0L600.0,158.9L601.8,158.7L603.1,150.8L674.0,151.4L675.5,145.6L689.0,145.5L689.4,200.6L574.8,199.0Z"/>
+                        <path class="county" data-fips="05101" data-name="Newton" style="--delay:0.39s" d="M195.1,166.9L197.8,167.0L198.0,158.8L200.7,158.9L200.8,153.5L206.2,150.9L207.0,129.8L201.7,129.7L201.8,121.6L283.5,123.4L283.2,179.6L282.5,196.0L217.2,194.9L195.7,194.2L196.1,177.7L194.7,177.6Z"/>
+                        <path class="county" data-fips="05037" data-name="Cross" style="--delay:0.69s" d="M574.2,289.3L574.5,248.4L623.8,247.1L656.5,248.6L656.5,297.5L656.4,304.1L574.0,303.2Z"/>
+                        <path class="county" data-fips="05027" data-name="Columbia" style="--delay:1.19s" d="M200.2,699.0L201.5,654.1L207.8,654.2L212.0,635.1L219.2,619.8L241.3,620.6L241.3,617.8L257.3,618.2L256.9,631.7L278.4,632.3L276.8,699.2L200.2,699.0Z"/>
+                        <path class="county" data-fips="05141" data-name="Van Buren" style="--delay:0.32s" d="M297.9,239.3L298.1,228.6L303.5,228.7L304.1,196.4L331.3,197.2L331.6,183.7L364.1,184.1L363.9,197.6L391.0,198.4L390.4,230.7L389.2,263.1L354.2,262.2L354.5,246.0L297.8,244.7Z"/>
+                        <path class="county" data-fips="05051" data-name="Garland" style="--delay:0.72s" d="M212.9,440.6L214.8,373.0L279.7,373.0L278.1,398.1L294.1,398.5L293.9,406.7L304.4,406.8L304.2,412.1L306.9,412.1L306.6,423.0L288.0,422.5L288.3,433.2L283.0,433.1L283.0,444.2L212.9,442.7Z"/>
+                        <path class="county" data-fips="05043" data-name="Drew" style="--delay:1.09s" d="M425.4,617.6L427.8,614.5L426.5,604.0L431.4,604.0L431.5,555.3L511.7,557.4L510.6,630.1L429.3,628.4L427.5,625.2L429.0,621.3L425.5,618.1Z"/>
+                        <path class="county" data-fips="05049" data-name="Fulton" style="--delay:0.28s" d="M403.5,93.7L404.8,52.2L511.8,52.4L511.1,82.5L494.1,82.1L494.0,98.4L403.5,96.3Z"/>
+                        <path class="county" data-fips="05083" data-name="Logan" style="--delay:0.60s" d="M100.9,313.2L101.1,304.0L117.6,304.5L118.1,287.7L134.6,288.0L135.0,271.4L151.4,272.5L151.8,251.9L160.5,262.9L169.8,260.6L172.8,255.6L181.3,260.1L188.9,258.1L193.9,254.2L199.4,257.2L205.8,251.3L209.2,251.3L211.4,262.9L214.5,266.3L210.5,268.1L211.1,270.0L224.5,267.6L232.6,272.6L232.3,291.2L205.3,290.6L201.2,293.2L201.1,297.1L197.0,298.3L197.0,301.0L194.3,301.0L194.2,303.7L173.8,303.2L173.8,305.8L167.1,305.6L167.4,327.0L111.0,325.8L111.1,320.6L100.7,320.4Z"/>
+                        <path class="county" data-fips="05055" data-name="Greene" style="--delay:0.65s" d="M601.8,145.6L605.3,140.6L607.8,130.0L615.4,124.7L619.0,117.1L609.5,117.0L610.0,95.2L684.4,96.7L684.2,107.6L704.1,107.4L698.2,112.6L697.2,118.9L688.4,123.6L684.4,128.1L684.2,131.6L674.2,147.0L674.0,151.4L603.1,150.8L604.7,148.3L602.1,146.6Z"/>
+                        <path class="county" data-fips="05065" data-name="Izard" style="--delay:0.24s" d="M395.0,115.6L395.1,112.3L403.3,112.6L403.8,96.3L474.9,97.8L474.8,106.0L477.5,106.1L477.4,114.2L476.4,140.6L474.9,141.3L476.3,144.7L472.1,144.7L472.0,155.7L465.4,155.5L450.8,169.5L449.3,167.1L443.6,166.6L432.7,156.0L425.2,160.4L421.8,155.1L416.7,158.1L411.1,157.5L411.0,153.8L415.1,149.6L412.9,142.1L418.9,138.1L415.5,134.2L410.6,132.9L406.2,123.6L400.1,125.9L398.2,120.4L394.9,120.0Z"/>
+                        <path class="county" data-fips="05009" data-name="Boone" style="--delay:0.28s" d="M229.1,54.9L230.3,52.2L297.4,52.3L297.3,58.5L292.6,53.6L291.8,123.6L229.1,122.3L228.9,55.2Z"/>
+                        <path class="county" data-fips="05035" data-name="Crittenden" style="--delay:0.85s" d="M656.0,288.6L656.5,248.6L711.8,249.6L707.4,252.3L705.9,259.7L712.5,260.7L710.9,256.5L713.4,253.8L721.2,261.0L716.4,274.0L709.2,274.7L707.4,278.8L710.0,283.1L719.0,284.8L721.7,290.9L718.4,294.5L715.5,293.8L715.4,296.0L723.4,303.8L719.5,308.8L711.5,306.0L707.6,307.7L705.5,320.7L701.5,325.9L687.8,323.6L686.2,332.2L695.6,340.2L696.0,347.6L684.7,354.7L686.9,357.0L685.6,359.7L681.5,357.0L670.9,362.9L672.0,303.2L656.4,303.9L655.8,297.5Z"/>
+                        <path class="county" data-fips="05087" data-name="Madison" style="--delay:0.45s" d="M128.2,181.3L130.9,127.9L139.5,101.2L142.2,101.2L142.4,87.7L174.6,88.5L173.7,93.4L177.5,92.3L178.7,93.2L177.1,95.1L180.6,96.7L180.4,107.5L181.7,110.2L185.8,110.3L185.7,115.9L191.0,116.0L190.9,121.4L201.8,121.6L201.7,129.7L207.0,129.8L206.2,150.9L200.8,153.5L200.7,158.9L198.0,158.8L197.8,167.0L195.1,166.9L195.8,188.8L136.0,186.8L136.0,189.5L128.0,189.3Z"/>
+                        <path class="county" data-fips="05105" data-name="Perry" style="--delay:0.57s" d="M228.4,353.9L231.0,353.9L233.8,348.6L236.5,348.6L236.5,345.9L239.2,345.9L239.2,343.2L241.9,343.2L241.9,340.4L247.3,337.8L247.4,335.1L253.4,332.5L253.4,329.8L256.1,329.9L256.2,327.3L258.9,327.3L258.9,324.3L261.7,324.4L261.7,321.7L264.5,321.8L267.2,316.4L320.2,317.3L324.5,316.1L331.0,309.4L333.0,312.2L328.9,315.4L330.6,316.7L335.8,315.3L342.2,309.3L345.2,316.3L343.5,322.4L336.3,330.6L338.5,336.0L344.7,339.5L344.6,342.5L328.9,342.0L328.6,347.4L312.6,347.1L312.4,357.9L314.8,357.9L314.7,362.7L312.3,360.0L308.1,360.5L301.1,357.6L263.8,357.1L263.6,373.1L233.8,373.1L231.1,372.9L231.0,356.6L228.4,356.5Z"/>
+                        <path class="county" data-fips="05123" data-name="St. Francis" style="--delay:0.72s" d="M557.2,344.6L557.6,330.3L573.5,330.5L574.0,303.2L672.0,303.2L670.8,348.5L565.3,347.1L565.2,355.4L562.5,355.4L562.6,347.1L557.2,347.1Z"/>
+                        <path class="county" data-fips="05079" data-name="Lincoln" style="--delay:0.92s" d="M431.4,520.8L434.9,520.8L434.8,499.2L466.7,499.1L466.8,504.5L469.5,504.5L469.4,484.0L471.0,483.8L485.0,492.5L491.0,492.2L488.0,495.3L488.3,500.4L497.1,497.1L502.9,502.7L505.6,502.7L506.9,505.7L509.9,504.5L509.6,500.9L511.9,501.1L514.3,505.2L513.6,511.4L516.0,514.4L516.0,516.8L509.4,515.7L509.4,521.1L496.7,520.9L495.3,556.8L431.5,555.3L431.4,525.6Z"/>
+                        <path class="county" data-fips="05047" data-name="Franklin" style="--delay:0.61s" d="M110.1,279.4L111.0,248.0L116.3,244.4L113.6,242.8L117.9,236.3L116.1,230.0L118.9,224.0L110.7,223.7L111.1,207.6L124.8,207.9L125.0,199.9L127.7,200.0L127.8,194.7L135.8,194.9L135.9,192.2L138.7,192.2L136.0,186.8L168.8,187.9L168.8,190.6L166.6,261.0L160.3,262.8L151.8,251.9L151.4,272.5L135.0,271.4L134.6,288.0L118.1,287.7L115.2,293.6L109.8,290.8Z"/>
+                        <path class="county county-baxter" data-fips="05005" data-name="Baxter" style="--delay:0.08s" d="M336.9,78.7L343.9,72.9L346.4,73.0L347.0,52.2L404.8,52.2L403.3,112.6L395.1,112.3L394.9,120.0L397.9,120.1L397.6,133.8L381.2,133.5L380.9,149.7L364.5,149.4L365.3,119.8L362.6,119.8L362.7,117.1L365.4,117.1L365.5,115.5L362.4,114.5L362.7,111.7L360.2,114.3L354.6,108.9L357.7,104.5L355.0,102.4L355.8,97.3L352.3,97.2L348.3,94.9L345.0,96.0L347.7,89.1L344.2,86.6L339.9,87.5L342.1,82.6L346.1,83.6L346.9,80.1L339.1,81.2L336.9,79.1Z"/>
+                    </g>
+                    <g class="ark-label">
+                      <line x1="361.5" y1="52.2" x2="370.9" y2="44.2"/>
+                      <text x="370.9" y="34.2" text-anchor="middle">Baxter County</text>
+                    </g>
+                  </svg>
+                </div>
+                <figcaption><span class="plate-no">Plate VIII</span> Arkansas, November 2010.</figcaption>
               </figure>
               <div class="story">
                 <p class="story-tags"><span class="topic">Public Life</span></p>
-                <h3>Running for Office</h3>
-                <p>Richard ran for public office.</p>
+                <h3>The Tea Party Wave</h3>
+                <p>In November 2010, Arkansas — a Democrat-controlled blue state whose U.S. senators had both been Democrats — saw Senator Blanche Lincoln lose her seat to John Boozman, now Sen. John Boozman.</p>
               </div>
             </article>
           </li>
 
-          <!-- MILESTONE 7: The Garbage Tax (Year TBD). ASK RICHARD: what year was the garbage tax (placed between 2010 and 2009 for now), where, and what his role was. Story text is a stand-in. Photo needed. -->
-          <li class="milestone" data-year="Year TBD">
-            <div class="milestone-year"><span class="year-big is-tbd">Year TBD</span></div>
+
+          <!-- MILESTONE 10: The Oath (January 2011). Took the oath of office as Justice of the Peace, Baxter County Quorum Court, District 2. Youngest elected official in the history of the state of Arkansas (Arkansas Secretary of State, 2011). Exact age held pending confirmation. Photo: oath-of-office-2011.jpg. Heading is a placeholder. -->
+          <li class="milestone" id="the-oath" data-year="January 2011">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">January</span> <span class="year-big">2011</span></p>
+            </div>
             <span class="node" aria-hidden="true"></span>
-            <article class="exhibit">
-              <figure class="plate">
-                <img src="assets/founder/plate-garbage-tax.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: a courthouse beneath the scales of justice">
-                <figcaption><span class="plate-no">Plate VII</span> Photograph to come</figcaption>
+            <article class="exhibit exhibit-oath">
+              <figure class="plate plate-photo plate-oath">
+                <div class="plate-mat">
+                  <img src="assets/founder/oath-of-office-2011.jpg" width="720" height="540" loading="lazy" alt="Richard Caster taking the oath of office, right hand raised, holding a Holy Bible, January 2011">
+                </div>
+                <figcaption><span class="plate-no">Plate IX</span> Richard Caster taking the oath of office, January 2011.</figcaption>
               </figure>
               <div class="story">
-                <p class="story-tags"><span class="topic">Civic Action</span></p>
-                <h3>The Garbage Tax</h3>
-                <p>Richard's part in the garbage tax question. His account is to come.</p>
+                <p class="story-tags"><span class="topic">Public Life</span></p>
+                <h3>The Oath</h3>
+                <!-- HOLD: exact age at the oath (Richard mentioned "just 19 years old") pending confirmation against the 2002 "age 12" milestone and a source. When confirmed, add the age to the youngest-elected sentence. -->
+                <p>In January 2011, Richard took the oath of office as Justice of the Peace for District 2 on the Baxter County Quorum Court. He became the youngest elected official in the history of the state of Arkansas.<sup class="fn-ref">*</sup></p>
+                <p class="footnote" id="fn-sos-2011">*Arkansas Secretary of State, 2011</p>
               </div>
             </article>
           </li>
 
-          <!-- MILESTONE 8: The Ozark Tea Party (2009). CONFIRM WITH RICHARD: his role in the Ozark Tea Party (founder, organizer, speaker?) and a line about it. Photo needed. -->
-          <li class="milestone" data-year="2009">
-            <div class="milestone-year"><span class="year-big">2009</span></div>
+          <!-- MILESTONE 11: A Time to Serve (service on the Baxter County Quorum Court, after the January 2011 oath). Defeated every tax increase brought before the court; with a Democrat county executive, led the slim Republican majority to keep the size and scope of government from growing. Showcase sub-milestone: NFIP, 2012. Garbage Tax remains a later sub-milestone (year TBD). -->
+          <li class="milestone is-chapter is-service" id="a-time-to-serve" data-year="A Time to Serve">
+            <div class="milestone-year">
+              <p class="chapter-kicker">On the Quorum Court</p>
+              <h3 class="chapter-title">A Time to Serve</h3>
+            </div>
             <span class="node" aria-hidden="true"></span>
-            <article class="exhibit">
-              <figure class="plate">
-                <img src="assets/founder/plate-tea-party.svg" width="800" height="600" loading="lazy" alt="Placeholder illustration: a tea chest beneath a colonial flag on a hill">
-                <figcaption><span class="plate-no">Plate VIII</span> Photograph to come</figcaption>
+            <article class="exhibit exhibit-service">
+              <figure class="plate plate-photo plate-quorum">
+                <div class="plate-mat">
+                  <img src="assets/founder/quorum-court-jp2.jpg" width="960" height="640" loading="lazy" alt="Richard Caster at the dais of the Baxter County Quorum Court, with a nameplate reading Richard Caster, JP District #2">
+                </div>
+                <figcaption><span class="plate-no">Plate X</span> Richard serving on the Baxter County Quorum Court, JP District 2.</figcaption>
               </figure>
+              <div class="service-lede">
+                <p>While serving on the Baxter County Quorum Court, Richard successfully defeated every tax increase brought before the court. With a Democrat county executive, he led the slim Republican majority to keep the size and scope of government from growing.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE 12: The National Flood Insurance Program — Defeated (2012). Richard stopped Baxter County from adopting the NFIP, which would have been the largest increase in government control in the county’s history. Proponents promised cheaper flood insurance rates. Over six months of town halls and community debate, he made the case that federalizing the county’s prized waterways for cheap insurance was not worth the price of its liberties. Vote: original 10–1 in favor (Richard the lone nay) flipped to 10–1 against. -->
+          <li class="milestone is-sub" id="nfip-defeated" data-year="2012">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-big">2012</span></p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-nfip">
+              <div class="story">
+                <p class="story-tags"><span class="topic">Public Life</span></p>
+                <h3>The National Flood Insurance Program — Defeated</h3>
+                <p>In 2012, Richard stopped Baxter County from adopting the National Flood Insurance Program, which would have been the largest increase in government control in the county’s history. Proponents promised cheaper flood insurance rates. Over six months of town halls and community debate, Richard made the case that federalizing the county’s prized waterways for cheap insurance was not worth the price of its liberties.</p>
+              </div>
+              <figure class="vote-flip" aria-describedby="nfip-vote-caption">
+                <svg class="vote-flip-svg" viewBox="0 0 480 248" width="480" height="248" role="img" aria-labelledby="nfip-vote-title">
+            <title id="nfip-vote-title">Baxter County Quorum Court vote on the National Flood Insurance Program, 2012. An original vote of 10 to 1 in favor, Richard Caster the lone nay, flipped to 10 to 1 against.</title>
+            <text class="vote-kicker" x="46" y="18">Original vote</text>
+            <text class="vote-score" x="46" y="44">10–1 in favor</text>
+            <circle class="seat seat-nay seat-richard" cx="46" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="86" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="126" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="166" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="206" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="246" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="286" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="326" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="366" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="406" cy="72" r="9"/>
+            <circle class="seat seat-aye" cx="446" cy="72" r="9"/>
+            <text class="seat-name" x="46" y="96" text-anchor="middle">Richard</text>
+            <text class="vote-kicker" x="46" y="132">Final vote, 2012</text>
+            <text class="vote-score" x="46" y="158">10–1 against</text>
+            <circle class="seat seat-nay seat-richard" cx="46" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="86" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="126" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="166" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="206" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="246" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="286" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="326" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="366" cy="186" r="9"/>
+            <circle class="seat seat-nay" cx="406" cy="186" r="9"/>
+            <circle class="seat seat-aye" cx="446" cy="186" r="9"/>
+            <text class="seat-name" x="46" y="210" text-anchor="middle">Richard</text>
+          </svg>
+                <figcaption id="nfip-vote-caption"><span class="plate-no">Plate XI</span> The Quorum Court vote, 2012: 10–1 in favor, with Richard the lone nay, flipped to 10–1 against.</figcaption>
+              </figure>
+            </article>
+          </li>
+
+          <!-- MILESTONE 13: Vote Against the Garbage Tax! (October 9, 2012). Richard led the campaign against what he coined "The Garbage Tax." Democrats forced a vote on a proposed 3/8-cent sales tax to buy the NABORS Landfill that would have put the county more than $20 million in debt (not $30M). Use "mismanaged," not "corrupt." On October 9, 2012, Baxter County voters rejected the tax by a 4-to-1 margin (Harrison Daily Times, October 12, 2012). Photos: garbage-tax-booth-2012.jpg, garbage-tax-yard-sign-2012.jpg. Replaces the earlier Garbage Tax placeholder. -->
+          <li class="milestone is-result is-win" id="garbage-tax" data-year="October 9, 2012">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">October 9,</span> <span class="year-big">2012</span></p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-garbage-tax exhibit-result">
+              <div class="stat-callout tax-win">
+                <p class="stat-num" data-count="80" data-suffix="%">80%</p>
+                <p class="stat-label">Against the Garbage Tax</p>
+                <p class="stat-line">4 to 1 — about 80%</p>
+                <p class="stat-source">Harrison Daily Times, Oct. 12, 2012</p>
+              </div>
               <div class="story">
                 <p class="story-tags"><span class="topic">Civic Action</span></p>
-                <h3>The Ozark Tea Party</h3>
-                <p>Where Richard's public life began: the Ozark Tea Party.</p>
+                <h3>Vote Against the Garbage Tax!</h3>
+                <p>For decades, Baxter County suffered from a mismanaged landfill that the local Democrat Party had kept in business. When the debt and infrastructure finally became insurmountable, Democrats forced a vote on a proposed 3/8-cent sales tax to buy the NABORS Landfill — a tax that would have put the county more than $20 million in debt — to bail out their failed project. Richard led the campaign against what he coined “The Garbage Tax.”</p>
+                <p>On October 9, 2012, Baxter County voters rejected the tax by a 4-to-1 margin.</p>
+              </div>
+              <div class="tax-photos">
+                <figure class="plate plate-photo plate-tax-booth">
+                  <div class="plate-mat">
+                    <img src="assets/founder/garbage-tax-booth-2012.jpg" width="1195" height="1600" loading="lazy" alt="Campaign booth against the Garbage Tax, with a banner reading Don’t Throw Your Money Away!, Vote Against the Garbage Tax signs for October 9th, patriotic bunting, and a trash can behind a red-draped table">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XII</span> “Don’t Throw Your Money Away!” — a campaign booth against the Garbage Tax.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-tax-sign">
+                  <div class="plate-mat">
+                    <img src="assets/founder/garbage-tax-yard-sign-2012.jpg" width="960" height="717" loading="lazy" alt="A red yard sign reading Vote Against the Garbage Tax, Oct. 9th, standing on a lawn beside a Romney Ryan sign">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XIII</span> “Vote Against the Garbage Tax! Oct. 9th,” beside a Romney Ryan sign.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: Along the Way. Museum-style portrait wall of notable people Richard has met. Years unconfirmed — do not invent dates. Placed after the A Time to Serve group for now. Photos: ben-carson-yaf.jpg (YAF book signing), newt-gingrich-yaf.jpg (YAF). More may follow. -->
+          <li class="milestone is-gallery" id="along-the-way" data-year="Along the Way">
+            <div class="milestone-year">
+              <h3 class="gallery-title">Along the Way</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-gallery">
+              <div class="portrait-wall">
+                <figure class="plate plate-photo plate-carson">
+                  <div class="plate-mat">
+                    <img src="assets/founder/ben-carson-yaf.jpg" width="1400" height="931" loading="lazy" alt="Richard Caster shaking hands with Dr. Ben Carson at a Young America’s Foundation book signing">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XIV</span> Richard with Dr. Ben Carson, Young America’s Foundation.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-gingrich">
+                  <div class="plate-mat">
+                    <img src="assets/founder/newt-gingrich-yaf.jpg" width="1004" height="1146" loading="lazy" alt="Richard Caster shaking hands with Speaker Newt Gingrich at Young America’s Foundation">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XV</span> Richard with Speaker Newt Gingrich, Young America’s Foundation.</figcaption>
+                </figure>
               </div>
             </article>
           </li>
 
-          <!-- The end of the line (the earliest point), with a way back to the journal. -->
-          <li class="timeline-end">
+          <!-- MILESTONE: A Time to Learn (2013). Richard is accepted to Hillsdale College and earns the personal scholarship of Hillsdale College President Dr. Larry Arnn. He transitions his radio show to The View from Hillsdale (callback to the July 2009 Blessings of Liberty / Mountain Talk 97.1 FM chapter). Photos: hillsdale-central-hall-2013.jpg, view-from-hillsdale-radio.jpg (with frequent guest host Paul Mittermier). This replaces the old 2016 "Graduated from Hillsdale College" placeholder; do not re-add a graduation beat unless Richard supplies it. -->
+          <li class="milestone is-chapter is-learn" id="a-time-to-learn" data-year="2013">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-big">2013</span></p>
+              <h3 class="chapter-title">A Time to Learn</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-learn">
+              <div class="learn-photos">
+                <figure class="plate plate-photo plate-hillsdale">
+                  <div class="plate-mat">
+                    <img src="assets/founder/hillsdale-central-hall-2013.jpg" width="643" height="960" loading="lazy" alt="Richard Caster seated in front of the clock tower of Central Hall at Hillsdale College">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XVI</span> Richard at Hillsdale College, Central Hall.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-view-hillsdale">
+                  <div class="plate-mat">
+                    <img src="assets/founder/view-from-hillsdale-radio.jpg" width="960" height="720" loading="lazy" alt="Richard Caster and frequent guest host Paul Mittermier behind a chrome studio microphone, on the air for The View from Hillsdale">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XVII</span> Richard on the air for The View from Hillsdale with frequent guest host Paul Mittermier.</figcaption>
+                </figure>
+              </div>
+              <div class="story">
+                <p class="story-tags"><span class="topic">Education</span></p>
+                <p>In 2013, Richard was accepted to Hillsdale College and earned the personal scholarship of Hillsdale College President Dr. Larry Arnn. He transitioned his radio show — begun in July 2009 as The Blessings of Liberty on Mountain Talk 97.1 FM — to The View from Hillsdale.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: 2014 (placeholder title; Richard may supply one). Even from Hillsdale’s campus, he continued to lead the conservative movement in Arkansas, recruiting and campaigning for candidates running in the Republican primary. The general story does not list other candidates. Photo: flippo-campaign-2014.jpg — campaigning for Scott Flippo for the Arkansas Senate; Senator Flippo defeated liberal Republican John Burris. Title may still follow. -->
+          <li class="milestone" id="from-hillsdale-2014" data-year="2014">
+            <div class="milestone-year">
+              <span class="year-big">2014</span>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-2014">
+              <figure class="plate plate-photo plate-flippo">
+                <div class="plate-mat">
+                  <img src="assets/founder/flippo-campaign-2014.jpg" width="405" height="540" loading="lazy" alt="Richard Caster speaking from a truck stage on a town square, behind a Scott Flippo State Senate sign">
+                </div>
+                <figcaption><span class="plate-no">Plate XVIII</span> Richard campaigning for insurgent candidate Scott Flippo for the Arkansas Senate. Senator Flippo went on to defeat liberal Republican John Burris.</figcaption>
+              </figure>
+              <div class="story">
+                <p class="story-tags"><span class="topic">Public Life</span></p>
+                <h3>2014</h3>
+                <p>Even from Hillsdale’s campus, Richard continued to lead the conservative movement in Arkansas, recruiting and campaigning for candidates running in the Republican primary.</p>
+              </div>
+            </article>
+          </li>
+
+          <!-- MILESTONE: May 2016 — The Ethics of Aristotle (working title; Richard suggested this or a placeholder). Graduated from Hillsdale College with a degree in Political Economy; studied Aristotle’s Ethics directly under Dr. Arnn; senior thesis under the late, great Dr. Mickey Craig. Photos: hillsdale-graduation-2016.jpg (with his parents Ron and Mary Ann Caster) and graduation-amy-2016.jpg (with fellow classmate and now wife Amy Brenninkmeyer Caster), shown as a diptych that foreshadows the 2017 Marriage milestone. This is the supplied graduation beat (the old undated 2016 placeholder was removed earlier). -->
+          <li class="milestone" id="the-ethics-of-aristotle" data-year="May 2016">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">May</span> <span class="year-big">2016</span></p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-grad">
+              <div class="grad-diptych">
+                <figure class="plate plate-photo plate-graduation">
+                  <div class="plate-mat">
+                    <img src="assets/founder/hillsdale-graduation-2016.jpg" width="480" height="640" loading="lazy" alt="Richard Caster in cap and gown holding his Hillsdale College diploma, standing with his parents, Ron and Mary Ann Caster">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XIX</span> Richard with his parents, Ron and Mary Ann Caster.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-graduation-amy">
+                  <div class="plate-mat">
+                    <img src="assets/founder/graduation-amy-2016.jpg" width="840" height="840" loading="lazy" alt="Richard Caster and Amy Brenninkmeyer Caster in caps and gowns at Hillsdale College commencement">
+                  </div>
+                  <figcaption><span class="plate-no">Plate XX</span> Richard with his fellow classmate and now wife, Amy Brenninkmeyer Caster.</figcaption>
+                </figure>
+              </div>
+              <div class="story">
+                <p class="story-tags"><span class="topic">Education</span></p>
+                <h3>The Ethics of Aristotle</h3>
+                <p>In May 2016, Richard graduated from Hillsdale College with a degree in Political Economy, where he studied Aristotle’s Ethics directly under Dr. Arnn and wrote his senior thesis under the direction of the late, great Dr. Mickey Craig. He graduated alongside his fellow classmate Amy Brenninkmeyer, now his wife.</p>
+              </div>
+            </article>
+          </li>
+
+          <!-- MILESTONE: September 2016 — Homecoming. Richard returns to Mountain Home, Arkansas, and is immediately elected Chairman of the Baxter County Republican Committee. Photo: homecoming-fnbc-sign-2016.jpg (FNBC Community Bankers sign, "Welcome Richard Caster"). -->
+          <li class="milestone is-result is-homecoming" id="homecoming" data-year="September 2016">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">September</span> <span class="year-big">2016</span></p>
+              <h3 class="result-title">Homecoming</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-homecoming">
+              <figure class="plate plate-photo plate-homecoming">
+                <div class="plate-mat">
+                  <img src="assets/founder/homecoming-fnbc-sign-2016.jpg" width="720" height="960" loading="lazy" alt="An FNBC Community Bankers LED sign at dusk reading Welcome Richard Caster, beside his photograph">
+                </div>
+                <figcaption><span class="plate-no">Plate XXI</span> A hometown welcome.</figcaption>
+              </figure>
+              <div class="homecoming-copy">
+                <div class="title-card" aria-hidden="true">
+                  <p class="title-card-kicker">Baxter County Republican Committee</p>
+                  <p class="title-card-word">Chairman</p>
+                </div>
+                <div class="story">
+                  <p class="story-tags"><span class="topic">Public Life</span></p>
+                  <p>In September 2016, Richard returned to Mountain Home, Arkansas, and was immediately elected Chairman of the Baxter County Republican Committee.</p>
+                </div>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: Marriage — January 7, 2017. Richard marries his college sweetheart, Amy Brenninkmeyer, at the Cathedral Basilica of St. Augustine in St. Augustine, Florida. Photo: wedding-2017.jpg. Quiet, reverent hero treatment (no stat, no count-up). -->
+          <li class="milestone is-result is-reverent" id="marriage" data-year="January 7, 2017">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">January 7,</span> <span class="year-big">2017</span></p>
+              <h3 class="result-title">A Covenant</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-wedding">
+              <figure class="plate plate-photo plate-wedding">
+                <div class="plate-mat">
+                  <img src="assets/founder/wedding-2017.jpg" width="1240" height="1241" loading="lazy" alt="Richard and Amy Caster, newly married, walking arm in arm down the aisle of the Cathedral Basilica of St. Augustine, the gold altar behind them">
+                </div>
+                <figcaption><span class="plate-no">Plate XXII</span> Richard and Amy Caster, January 7, 2017.</figcaption>
+              </figure>
+              <div class="wedding-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>On January 7, 2017, Richard married his college sweetheart, Amy Brenninkmeyer, at the Cathedral Basilica of St. Augustine in St. Augustine, Florida.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: September 2017 — Arkansas Business 20 in Their 20s. No photo. Link to the Arkansas Business profile; no details taken from the article. Title is a working title. -->
+          <li class="milestone is-result" id="arkansas-business-2017" data-year="September 2017">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">September</span> <span class="year-big">2017</span></p>
+              <h3 class="result-title">20 in Their 20s</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-ab20">
+              <div class="wedding-text ab20-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard is inducted into Arkansas Business 20 in Their 20s.</p>
+                <p class="ab20-link-row"><a class="ab20-link" href="https://www.arkansasbusiness.com/person/richard-caster/" target="_blank" rel="noopener">Read the Arkansas Business profile<span class="ab20-arrow" aria-hidden="true"> →</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: July 2018 — Independence Day at the White House (July 4, 2018, confirmed). Photo: white-house-july4.jpg. Title is a placeholder. -->
+          <li class="milestone" id="white-house-2018" data-year="July 2018">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2018</span></p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-whitehouse">
+              <figure class="plate plate-photo plate-whitehouse">
+                <div class="plate-mat">
+                  <img src="assets/founder/white-house-july4.jpg" width="720" height="960" loading="lazy" alt="Richard and Amy Caster on the South Lawn of the White House at an Independence Day celebration, July 4, 2018">
+                </div>
+                <figcaption><span class="plate-no">Plate XXIII</span> Richard and Amy celebrating Independence Day at the White House, July 4, 2018.</figcaption>
+              </figure>
+            </article>
+          </li>
+
+          <!-- MILESTONE: December 13, 2018 — A Son. Birth of Richard and Amy's first son, Luke Anthony Stephen Caster. Photo: luke-birth-2018.jpg. Warm, quiet treatment. -->
+          <li class="milestone is-result is-reverent is-warm" id="a-son" data-year="December 13, 2018">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">December 13,</span> <span class="year-big">2018</span></p>
+              <h3 class="result-title">A Son</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-son">
+              <figure class="plate plate-photo plate-luke">
+                <div class="plate-mat">
+                  <img src="assets/founder/luke-birth-2018.jpg" width="720" height="960" loading="lazy" alt="Richard Caster seated on a couch, holding his newborn son, Luke">
+                </div>
+                <figcaption><span class="plate-no">Plate XXIV</span> Richard with his first son, Luke Anthony Stephen Caster, born December 13, 2018.</figcaption>
+              </figure>
+              <div class="wedding-text son-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>The birth of Richard and Amy’s first son, Luke Anthony Stephen Caster.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: May 30, 2020 — Trump Delegate. Elected to represent Arkansas at the RNC as a Trump Delegate; his second RNC (first in 2012). Romney wording ("loser liberal") confirmed by Richard. Replaces the old "Speaking at the Republican Convention (2012)" placeholder. -->
+          <li class="milestone is-result" id="trump-delegate-2020" data-year="May 30, 2020">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">May 30,</span> <span class="year-big">2020</span></p>
+              <h3 class="result-title">Trump Delegate</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-delegate">
+              <figure class="plate plate-photo plate-delegate-card">
+                <div class="plate-mat"><img src="assets/founder/delegate-card-2020.jpg" width="960" height="960" loading="lazy" alt="Campaign card: Richard Caster holding his young son Luke above the words Richard Caster For Delegate, Trump Supporter Since 2011"></div>
+                <figcaption><span class="plate-no">Plate XXV</span> Richard and Luke on his 2020 delegate campaign card.</figcaption>
+              </figure>
+              <div class="delegate-photos">
+                <figure class="plate plate-photo plate-delegate-collage">
+                  <div class="plate-mat"><img src="assets/founder/delegate-collage-2020.jpg" width="960" height="960" loading="lazy" alt="Collage from the 2020 delegate race: Richard in a Make America Great Again hat and a Hail to the Chief apron serving doughnuts; Richard with a supporter; Richard with other candidates holding campaign signs, his reading Richard Caster For Delegate"></div>
+                  <figcaption><span class="plate-no">Plate XXVI</span> On the trail for the 2020 delegate race.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-sanders">
+                  <div class="plate-mat"><img src="assets/founder/sarah-huckabee-sanders.jpg" width="720" height="960" loading="lazy" alt="Richard Caster standing with Sarah Huckabee Sanders at an event"></div>
+                  <figcaption><span class="plate-no">Plate XXVII</span> Richard with the Governor of Arkansas, Sarah Huckabee Sanders.</figcaption>
+                </figure>
+              </div>
+              <div class="wedding-text delegate-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard is elected to represent Arkansas at the Republican National Convention as a Trump Delegate. This was Richard’s second RNC, the first being in 2012 for loser liberal Mitt Romney.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: July 2020 — Trump Boat Parade. Richard led and spoke at the largest Trump Boat Parade in Arkansas. Photo: trump-boat-parade-2020.jpg. Title is a working title. -->
+          <li class="milestone is-result" id="trump-boat-parade-2020" data-year="July 2020">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2020</span></p>
+              <h3 class="result-title">The Boat Parade</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-boat">
+              <figure class="plate plate-photo plate-boat">
+                <div class="plate-mat"><img src="assets/founder/trump-boat-parade-2020.jpg" width="719" height="720" loading="lazy" alt="Richard Caster in a Make America Great Again hat on a pontoon boat flying an American flag and a Trump 2020 flag"></div>
+                <figcaption><span class="plate-no">Plate XXVIII</span> Leading the Trump Boat Parade, July 2020.</figcaption>
+              </figure>
+              <div class="wedding-text boat-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard led and spoke at the largest Trump Boat Parade in Arkansas.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: October 31, 2020 — Halloween rally. Richard spoke at a Trump rally on Halloween. Photo: halloween-trump-rally-2020.jpg (collage). Title is a working title. -->
+          <li class="milestone is-result" id="halloween-rally-2020" data-year="October 31, 2020">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">October 31,</span> <span class="year-big">2020</span></p>
+              <h3 class="result-title">Halloween Rally</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-halloween">
+              <figure class="plate plate-photo plate-halloween">
+                <div class="plate-mat"><img src="assets/founder/halloween-trump-rally-2020.jpg" width="960" height="960" loading="lazy" alt="Collage: Richard Caster in a Woody cowboy costume speaking into a microphone beside a Trump 2020 flag; a semi-trailer painted Trump 2020, Keep America Great; a parking lot lined with trucks flying Trump flags"></div>
+                <figcaption><span class="plate-no">Plate XXIX</span> Halloween at a Trump rally, October 31, 2020.</figcaption>
+              </figure>
+              <div class="wedding-text halloween-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>On Halloween, Richard spoke at a Trump rally.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: Spring 2021 — First Vice Chair, First District Republican Party of Arkansas. Photo: district-one-crawford-2021.jpg (District One event, Congressman Rick Crawford speaking). Title is a working title. -->
+          <li class="milestone is-result" id="first-vice-chair-2021" data-year="Spring 2021">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">Spring</span> <span class="year-big">2021</span></p>
+              <h3 class="result-title">First Vice Chair</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-district-one">
+              <figure class="plate plate-photo plate-crawford">
+                <div class="plate-mat"><img src="assets/founder/district-one-crawford-2021.jpg" width="770" height="960" loading="lazy" alt="Congressman Rick Crawford speaks into a microphone at a District One event while Richard Caster sits at the dais behind him, beneath a screen reading Rick Crawford, U.S. House of Representatives"></div>
+                <figcaption><span class="plate-no">Plate XXX</span> Richard seated at the dais behind Congressman Rick Crawford.</figcaption>
+              </figure>
+              <div class="wedding-text district-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard is elected First Vice Chair of the First District Republican Party of Arkansas.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: November 15, 2021 — A Second Son. Richard and Amy welcome their second son, Jacob Thomas Caster. Photo: jacob-birth-2021.jpg (source 2048x1536, downsized to 1024x768). Echoes the Luke 2018 treatment. Title is a working title. -->
+          <li class="milestone is-result is-reverent is-warm" id="a-second-son" data-year="November 15, 2021">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">November 15,</span> <span class="year-big">2021</span></p>
+              <h3 class="result-title">A Second Son</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-son">
+              <figure class="plate plate-photo plate-luke plate-jacob">
+                <div class="plate-mat">
+                  <img src="assets/founder/jacob-birth-2021.jpg" width="1024" height="768" loading="lazy" alt="Richard Caster smiling in a recliner, holding his toddler son Luke and his newborn son Jacob">
+                </div>
+                <figcaption><span class="plate-no">Plate XXXI</span> Richard with Luke and newborn Jacob.</figcaption>
+              </figure>
+              <div class="wedding-text son-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard and Amy welcome their second son, Jacob Thomas Caster.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: December 2021 — Organizing for Life. Final copy from Richard: Dobbs amicus brief, 321 legislators / 35 states (showstopper stats, count-up like the 80%). Photo: pro-life-2021.jpg (source 1486x991, downsized to 1024x683) — a Students for Life "I Am the Pro-Life Generation" sign before the U.S. Supreme Court. Do NOT claim Richard is pictured. Caption final. Photo is Richard's own; no credit needed. -->
+          <li class="milestone is-result" id="organizing-for-life-2021" data-year="December 2021">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">December</span> <span class="year-big">2021</span></p>
+              <h3 class="result-title">Organizing for Life</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-life exhibit-result">
+              <div class="life-stats">
+                <div class="stat-callout tax-win life-win">
+                  <p class="stat-num" data-count="321">321</p>
+                  <p class="stat-label">Pro-life state legislators</p>
+                </div>
+                <div class="stat-callout tax-win life-win">
+                  <p class="stat-num" data-count="35">35</p>
+                  <p class="stat-label">States</p>
+                </div>
+              </div>
+              <div class="story">
+                <p class="story-tags"><span class="topic">Life</span></p>
+                <p>Richard organized and led a national effort to secure the signatures of 321 pro-life state legislators from 35 different states for an amicus brief, written by his best friend and fellow Hillsdale graduate, Jacob Weaver, in the Supreme Court case <cite>Dobbs v. Jackson Women’s Health Organization</cite>.</p>
+              </div>
+              <figure class="plate plate-photo plate-life">
+                <div class="plate-mat"><img src="assets/founder/pro-life-2021.jpg" width="1024" height="683" loading="lazy" alt="A hand holds up a Students for Life sign reading I Am the Pro-Life Generation above a crowd in front of the U.S. Supreme Court building"></div>
+                <figcaption><span class="plate-no">Plate XXXII</span> Before the U.S. Supreme Court.</figcaption>
+              </figure>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: May 4, 2022 — Claremont Institute. Richard becomes the Jacqueline Lombardi Lincoln Fellow at the Claremont Institute. Image: claremont-lincoln-fellow-2022.jpg (615x640, native) — Claremont logo + seal over a grid of eight portraits, Richard top-left. Do NOT name the other people pictured in the grid. Second photo: john-eastman-claremont.jpg (source 2048x1536, downsized to 1024x768) with Dr. John Eastman. Replaces the old 2022 placeholder. Title is a working title. -->
+          <li class="milestone is-result" id="lincoln-fellow-2022" data-year="May 4, 2022">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">May 4,</span> <span class="year-big">2022</span></p>
+              <h3 class="result-title">Lincoln Fellow</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-claremont">
+              <div class="claremont-photos">
+              <figure class="plate plate-photo plate-claremont">
+                <div class="plate-mat"><img src="assets/founder/claremont-lincoln-fellow-2022.jpg" width="615" height="640" loading="lazy" alt="The Claremont Institute logo and seal above a grid of eight portraits of Claremont Institute fellows, with Richard Caster at top left"></div>
+                <figcaption><span class="plate-no">Plate XXXIII</span> Richard among notable Claremont Institute fellows.</figcaption>
+              </figure>
+              <figure class="plate plate-photo plate-eastman">
+                <div class="plate-mat"><img src="assets/founder/john-eastman-claremont.jpg" width="1024" height="768" loading="lazy" alt="Richard Caster seated at a long, white-clothed lunch table on a terrace with Dr. John Eastman and other guests"></div>
+                <figcaption><span class="plate-no">Plate XXXIV</span> Richard with Dr. John Eastman, President Trump’s election attorney, at the Claremont Institute.</figcaption>
+              </figure>
+              </div>
+              <div class="wedding-text claremont-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard becomes the Jacqueline Lombardi Lincoln Fellow at the Claremont Institute.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: October 2022 — Return to Hillsdale. A return visit to Hillsdale College with fellow Claremont fellows Ara Lovitt and Stephen Limbaugh, and Dr. Larry Arnn. Photo: hillsdale-visit-arnn-2022.jpg (source 1536x2048, downsized to 720x960). Copy kept short; no invented details. Title is a working title. -->
+          <li class="milestone is-result" id="hillsdale-visit-2022" data-year="October 2022">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">October</span> <span class="year-big">2022</span></p>
+              <h3 class="result-title">Return to Hillsdale</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-hillsdale-visit">
+              <figure class="plate plate-photo plate-hillsdale-visit">
+                <div class="plate-mat"><img src="assets/founder/hillsdale-visit-arnn-2022.jpg" width="720" height="960" loading="lazy" alt="Richard Caster standing with three men in a bookshelf-lined office at Hillsdale College"></div>
+                <figcaption><span class="plate-no">Plate XXXV</span> Richard with Claremont fellows Ara Lovitt and Stephen Limbaugh and Dr. Larry Arnn, on a visit to Hillsdale College, October 2022.</figcaption>
+              </figure>
+              <div class="wedding-text hillsdale-visit-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>In October 2022, Richard returned to Hillsdale College alongside fellow Claremont fellows.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: May 12, 2024 — 2024 delegate race. Photos: delegate-brochure-2024-front/inside.jpg. Pull quote is EXACT from Richard (matches the brochure inside panel); attributed to Dr. Larry Arnn, President of Hillsdale College. Note: the brochure reads "Trump Supporter since 2012"; the 2020 card reads "Since 2011" — page copy makes no claim either way. Title is a working title. -->
+          <li class="milestone is-result" id="delegate-race-2024" data-year="May 12, 2024">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">May 12,</span> <span class="year-big">2024</span></p>
+              <h3 class="result-title">For Our Kids, For Our Country</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-delegate-2024">
+              <div class="wedding-text delegate24-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard runs for Trump Delegate to the Republican National Convention.</p>
+              </div>
+              <div class="brochure-photos">
+                <figure class="plate plate-photo plate-brochure-front">
+                  <div class="plate-mat"><img src="assets/founder/delegate-brochure-2024-front.jpg" width="720" height="960" loading="lazy" alt="A hand holds the Richard Caster For Trump Delegate brochure, showing Richard with his family and the words For our kids, For our country"></div>
+                  <figcaption><span class="plate-no">Plate XXXVI</span> The 2024 delegate brochure: For our kids, for our country.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-brochure-inside">
+                  <div class="plate-mat"><img src="assets/founder/delegate-brochure-2024-inside.jpg" width="720" height="960" loading="lazy" alt="The opened delegate brochure, showing a photo of Richard with Dr. Larry Arnn above Arnn’s printed endorsement"></div>
+                  <figcaption><span class="plate-no">Plate XXXVII</span> Inside: an endorsement from Dr. Larry Arnn.</figcaption>
+                </figure>
+              </div>
+              <figure class="quote-plaque quote-museum">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  <p>I have known Richard Caster since he was a student here at Hillsdale College. He was a fine student, and his character was steady and ambitious in the right amount. He was one of our students first to advocate Donald Trump for the presidency. He has held to those convictions steadily since. He wants to be a delegate to the national convention, and he would surely be faithful in doing that job. In addition, he will bring knowledge of history, political philosophy, and the story of America that few at the convention are likely to match. As an Arkansan, I urge you to appoint him.</p>
+                  <footer>
+                    <span class="epigraph-rule" aria-hidden="true"></span>
+                    <cite>— Dr. Larry Arnn, President of Hillsdale College</cite>
+                  </footer>
+                </blockquote>
+              </figure>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: July 2024 — Republican National Convention, Milwaukee. Hero: rnc-2024-floor-arkansas-sign.jpg. Gallery: Clint Brown, Megan Basham (source 2048x1536, downsized to 1024x768), Fox News. Title is a working title. -->
+          <li class="milestone is-result" id="rnc-2024" data-year="July 2024">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2024</span></p>
+              <h3 class="result-title">Milwaukee</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-rnc-2024">
+              <figure class="plate plate-photo plate-rnc-hero">
+                <div class="plate-mat"><img src="assets/founder/rnc-2024-floor-arkansas-sign.jpg" width="720" height="960" loading="lazy" alt="Richard Caster smiling on the convention floor, holding a tall signed Arkansas delegation sign marked RNC 2024 Milwaukee"></div>
+                <figcaption><span class="plate-no">Plate XXXVIII</span> Richard on the floor of the 2024 Republican National Convention with the Arkansas delegation sign.</figcaption>
+              </figure>
+              <div class="wedding-text rnc-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard attends the Republican National Convention in Milwaukee as a Trump Delegate from Arkansas.</p>
+              </div>
+              <div class="rnc-gallery">
+                <figure class="plate plate-photo plate-rnc-brown">
+                  <div class="plate-mat"><img src="assets/founder/rnc-2024-clint-brown.jpg" width="720" height="960" loading="lazy" alt="Richard Caster and Clint Brown standing outside Fiserv Forum beneath a 2024 Republican National Convention banner"></div>
+                  <figcaption><span class="plate-no">Plate XXXIX</span> Richard with fellow Claremont fellow Clint Brown at the 2024 Republican National Convention.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-rnc-basham">
+                  <div class="plate-mat"><img src="assets/founder/rnc-2024-megan-basham.jpg" width="1024" height="768" loading="lazy" alt="Richard Caster and Megan Basham smiling under a red canopy at the 2024 Republican National Convention"></div>
+                  <figcaption><span class="plate-no">Plate XL</span> Richard with Megan Basham of The Daily Wire, a fellow Claremont fellow, at the 2024 RNC.</figcaption>
+                </figure>
+                <figure class="plate plate-photo plate-rnc-fox">
+                  <div class="plate-mat"><img src="assets/founder/rnc-2024-fox-news.jpg" width="1024" height="628" loading="lazy" alt="A television still from Fox News showing Richard Caster applauding on the convention floor, with the banner Now: Trump headlines final day of RNC"></div>
+                  <figcaption><span class="plate-no">Plate XLI</span> Richard on Fox News coverage of the final night of the 2024 RNC.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: December 10, 2024 — CFP® designation. Photo: cfp-celebration-2024.jpg. Title is a working title. -->
+          <li class="milestone is-result is-warm" id="cfp-2024" data-year="December 10, 2024">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">December 10,</span> <span class="year-big">2024</span></p>
+              <h3 class="result-title">CFP®</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-cfp">
+              <figure class="plate plate-photo plate-cfp">
+                <div class="plate-mat"><img src="assets/founder/cfp-celebration-2024.jpg" width="960" height="957" loading="lazy" alt="Richard Caster in a Hillsdale College sweatshirt lifting his sons Luke and Jacob in front of a window decorated with gold CFP balloons"></div>
+                <figcaption><span class="plate-no">Plate XLII</span> Celebrating the CFP® designation with Luke and Jacob.</figcaption>
+              </figure>
+              <div class="wedding-text cfp-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard earns his CFP® (Certified Financial Planner) designation.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: January 2025 — Inauguration. Photo: inauguration-liberty-ball-2025.jpg (source 1536x2048, downsized to 720x960) with Dominic Esposito outside the Liberty Ball. Title is a working title. -->
+          <li class="milestone is-result" id="inauguration-2025" data-year="January 2025">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">January</span> <span class="year-big">2025</span></p>
+              <h3 class="result-title">The Inauguration</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-inauguration">
+              <figure class="plate plate-photo plate-liberty-ball">
+                <div class="plate-mat"><img src="assets/founder/inauguration-liberty-ball-2025.jpg" width="720" height="960" loading="lazy" alt="Richard Caster and Dominic Esposito in tuxedos outside the entrance beneath a sign reading Welcome to the Liberty Ball"></div>
+                <figcaption><span class="plate-no">Plate XLIII</span> Richard with Dominic Esposito at the Liberty Ball, January 2025.</figcaption>
+              </figure>
+              <div class="wedding-text inauguration-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard is invited to attend President Trump’s Inauguration.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: June 2025 — First 5K. Showstopper stat 150+ pounds (count-up, same drama as 80% / 321). Photo: first-5k-2025.jpg (source 1536x2048, compressed hard to 600x800). Do NOT name the friend pictured. Title is a working title. -->
+          <li class="milestone is-result is-win" id="first-5k-2025" data-year="June 2025">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">June</span> <span class="year-big">2025</span></p>
+              <h3 class="result-title">The First 5K</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-5k exhibit-result">
+              <div class="stat-callout tax-win fivek-win">
+                <p class="stat-num" data-count="150" data-suffix="+">150+</p>
+                <p class="stat-label">Pounds lost</p>
+              </div>
+              <div class="wedding-text fivek-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard completes his first 5K, capping a health journey that saw him lose more than 150 pounds.</p>
+              </div>
+              <figure class="plate plate-photo plate-5k">
+                <div class="plate-mat"><img src="assets/founder/first-5k-2025.jpg" width="600" height="800" loading="lazy" alt="Richard Caster, wearing race bib 387, gives a thumbs-up beside a friend on the grass near the finish arch after a 5K"></div>
+                <figcaption><span class="plate-no">Plate XLIV</span> Richard after his first 5K, June 2025.</figcaption>
+              </figure>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: November 2025 — Claremont fundraiser with Dr. Larry Arnn. Photo: claremont-fundraiser-arnn-2025.jpg (source 1536x2048, downsized to 720x960). Title is a working title. -->
+          <li class="milestone is-result" id="claremont-fundraiser-2025" data-year="November 2025">
+            <div class="milestone-year">
+              <p class="date-lockup"><span class="year-month">November</span> <span class="year-big">2025</span></p>
+              <h3 class="result-title">With Dr. Arnn</h3>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-fundraiser">
+              <figure class="plate plate-photo plate-fundraiser">
+                <div class="plate-mat"><img src="assets/founder/claremont-fundraiser-arnn-2025.jpg" width="720" height="960" loading="lazy" alt="Richard Caster and Dr. Larry Arnn in black tie in a marble hall"></div>
+                <figcaption><span class="plate-no">Plate XLV</span> Richard with Dr. Larry Arnn, President of Hillsdale College, at a Claremont Institute fundraiser, November 2025.</figcaption>
+              </figure>
+              <div class="wedding-text fundraiser-text">
+                <span class="wedding-rule" aria-hidden="true"></span>
+                <p>Richard and Dr. Larry Arnn of Hillsdale College at a Claremont fundraiser.</p>
+              </div>
+            </article>
+            <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+
+
+          <!-- FINALE: closing beat after November 2025 (replaces the old "2026 — The Beginning" placeholder). The gold rail terminates in the end node above the line. CTA uses the existing journal href (nav "Articles": index.html#articles). -->
+          <li class="timeline-end timeline-finale" id="finale">
             <span class="node node-end" aria-hidden="true"></span>
-            <p class="end-kicker">Where it began</p>
-            <p class="end-text">The story continues in the pages of the journal.</p>
-            <a class="end-link" href="index.html#articles">Read the journal</a>
+            <p class="finale-line">The best is yet to come.</p>
+            <a class="end-link finale-cta" href="index.html#articles">Read the Journal</a>
           </li>
         </ol>
       </div>
@@ -277,7 +1254,7 @@
       <div class="year-indicator" aria-hidden="true">
         <span class="yi-label">Timeline</span>
         <span class="yi-year">—</span>
-        <span class="yi-count"><span class="yi-now">01</span> / <span class="yi-total">08</span></span>
+        <span class="yi-count"><span class="yi-now">01</span> / <span class="yi-total">17</span></span>
         <span class="yi-bar"><span class="yi-bar-fill"></span></span>
       </div>
     </section>
