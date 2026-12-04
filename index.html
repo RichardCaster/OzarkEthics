@@ -5,102 +5,100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ozark Ethics — A Journal of Political Philosophy</title>
   <meta name="description" content="Ozark Ethics is a journal of Aristotelian ethics from the Arkansas Ozarks, devoted to virtue, the good life, and the American founding tradition.">
-  <meta name="theme-color" content="#14213d">
+  <meta name="theme-color" content="#0b0e0c">
   <link rel="icon" href="assets/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/cormorant-garamond-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/eb-garamond-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("fx");
+    }
+  </script>
 </head>
-<body id="top">
+<body id="top" class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top">
-        <img
-          src="assets/logo-lockup.png"
-          width="393"
-          height="171"
-          alt="Ozark Ethics, a journal of political philosophy">
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#articles">Articles</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+    <a class="brand" href="#top">Ozark Ethics</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="founder.html">Our Founder</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="hero-intro">
-          <div class="ornament" aria-hidden="true">
-            <span class="line"></span>
-            <svg class="pine" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z"/>
-            </svg>
-            <span class="line"></span>
-          </div>
-          <p class="kicker">Virtue · Wisdom · Liberty</p>
-          <h1 id="about-title">A journal of Aristotelian ethics, from the Ozarks.</h1>
-        </div>
-
-        <div class="hero-body">
-          <figure class="seal-frame">
-            <img
-              src="assets/seal-aristotle.png"
-              width="346"
-              height="361"
-              alt="Ozark Ethics seal: a portrait of Aristotle before an Ozark river valley, ringed with the words Virtue, Wisdom, Liberty">
-          </figure>
-          <div class="prose">
-            <p>Ozark Ethics is devoted to the questions that shape a human life: virtue, practical wisdom, and the common good. We read Aristotle as a living teacher, and we do so from a particular place — the hills and small towns of the Arkansas Ozarks.</p>
-            <p>The journal is independent and scholarly in spirit. It is concerned with what is enduring in moral and political philosophy, and with how the American founding tradition still speaks to <span class="place">the good life</span> in a restless age.</p>
-          </div>
+    <section class="hall" id="about" aria-labelledby="about-title">
+      <div class="hall-frame" aria-hidden="true"></div>
+      <div class="hall-inner">
+        <figure class="medallion rise" style="--d:120ms">
+          <img
+            src="assets/seal-aristotle.png"
+            width="346"
+            height="361"
+            alt="Ozark Ethics seal: a portrait of Aristotle before an Ozark river valley, ringed with the words Virtue, Wisdom, Liberty">
+          <figcaption>The Aristotle Seal</figcaption>
+        </figure>
+        <div class="hall-copy">
+          <p class="kicker rise" style="--d:280ms">Virtue · Wisdom · Liberty</p>
+          <h1 id="about-title" class="rise" style="--d:400ms">
+            <span class="wordmark">Ozark Ethics</span>
+            <span class="standfirst">A journal of Aristotelian ethics, from the Ozarks.</span>
+          </h1>
+          <a class="enter rise" style="--d:700ms" href="#about-body">Enter the journal</a>
         </div>
       </div>
     </section>
 
-    <section id="articles" aria-labelledby="articles-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="ornament" aria-hidden="true">
-            <span class="line"></span>
-            <svg class="pine" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z"/>
-            </svg>
-            <span class="line"></span>
-          </div>
-          <h2 id="articles-title">Articles</h2>
-          <p>The first issue is in preparation. The essays below are forthcoming.</p>
-        </div>
-
-        <div class="cards">
-          <article class="card">
-            <p class="badge">Forthcoming</p>
-            <p class="topic">Moral Philosophy</p>
-            <h3>Aristotle in the Ozarks: Place, Habit, and the Polis</h3>
-            <p class="meta">Issue I</p>
-          </article>
-          <article class="card">
-            <p class="badge">Forthcoming</p>
-            <p class="topic">Political Philosophy</p>
-            <h3>Liberty and the Virtues of Self-Government</h3>
-            <p class="meta">Issue I</p>
-          </article>
-          <article class="card">
-            <p class="badge">Forthcoming</p>
-            <p class="topic">The American Founding</p>
-            <h3>The Founders and the Good Life</h3>
-            <p class="meta">Issue I</p>
-          </article>
+    <section class="about-body" id="about-body" aria-label="About the journal">
+      <div class="about-wrap">
+        <p class="about-kicker">The Journal</p>
+        <div class="prose">
+          <p>Ozark Ethics is devoted to the questions that shape a human life: virtue, practical wisdom, and the common good. We read Aristotle as a living teacher, and we do so from a particular place — the hills and small towns of the Arkansas Ozarks.</p>
+          <p>The journal is independent and scholarly in spirit. It is concerned with what is enduring in moral and political philosophy, and with how the American founding tradition still speaks to <em>the good life</em> in a restless age.</p>
         </div>
       </div>
+    </section>
+
+    <section class="gallery" id="articles" aria-labelledby="articles-title">
+      <header class="gallery-head">
+        <p class="about-kicker">Issue I</p>
+        <h2 id="articles-title">Articles</h2>
+        <p class="gallery-note">The first issue is in preparation. The essays below are forthcoming.</p>
+      </header>
+
+      <ol class="exhibits">
+        <li>
+          <article>
+            <p class="plate">Plate I</p>
+            <p class="topic">Moral Philosophy</p>
+            <h3>Aristotle in the Ozarks: Place, Habit, and the Polis</h3>
+            <p class="meta">Forthcoming</p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <p class="plate">Plate II</p>
+            <p class="topic">Political Philosophy</p>
+            <h3>Liberty and the Virtues of Self-Government</h3>
+            <p class="meta">Forthcoming</p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <p class="plate">Plate III</p>
+            <p class="topic">The American Founding</p>
+            <h3>The Founders and the Good Life</h3>
+            <p class="meta">Forthcoming</p>
+          </article>
+        </li>
+      </ol>
     </section>
   </main>
 
@@ -116,5 +114,21 @@
     <p><a href="mailto:editor@ozarkethics.com">editor@ozarkethics.com</a></p>
     <p class="footer-copy">© 2026 Ozark Ethics</p>
   </footer>
+
+  <script>
+    (function () {
+      if (!document.documentElement.classList.contains("fx") || !("IntersectionObserver" in window)) return;
+      var items = document.querySelectorAll(".exhibits li, .about-wrap");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>

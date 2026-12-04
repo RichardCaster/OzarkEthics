@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder illustration: an empty podium under stage lights with bunting">
+  <title>Placeholder illustration: an empty podium under stage lights with bunting</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3149"/><stop offset="1" stop-color="#c9b08a"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </radialGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#0b1c2d" stroke-width="1.4" opacity=".35"/></pattern>
+    <pattern id="hatchg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#c4a574" stroke-width="1" opacity=".35"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  
+  
+  <path d="M0 0 H800 V600 H0Z" fill="#0b1626"/>
+  <path d="M250 0 L120 470 H380Z" fill="#f4e8da" opacity=".08"/><path d="M550 0 L420 470 H680Z" fill="#f4e8da" opacity=".08"/>
+  <path d="M400 0 L250 470 H550Z" fill="#f4e8da" opacity=".12"/>
+  <path d="M0 470 H800 V600 H0Z" fill="#1c2a3a"/>
+  <path d="M60 92 Q160 150 260 92 Q360 150 460 92 Q560 150 660 92 Q720 125 760 92" fill="none" stroke="#f4e8da" stroke-width="16" opacity=".85"/>
+  <path d="M60 104 Q160 162 260 104 Q360 162 460 104 Q560 162 660 104 Q720 137 760 104" fill="none" stroke="#9c3d2e" stroke-width="10"/>
+  <path d="M60 84 Q160 142 260 84 Q360 142 460 84 Q560 142 660 84 Q720 117 760 84" fill="none" stroke="#14213d" stroke-width="8"/>
+  <path d="M320 470 L340 330 H460 L480 470Z" fill="#3a2a17"/>
+  <path d="M330 330 H470 V316 H330Z" fill="#5a4022"/>
+  <circle cx="400" cy="398" r="34" fill="none" stroke="#c4a574" stroke-width="5"/>
+  <path transform="translate(385.6 370.6) scale(1.2)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#c4a574"/>
+  <path d="M400 316 V276 M400 276 l-14 -14" stroke="#d8d0c0" stroke-width="4" fill="none"/>
+  <circle cx="384" cy="260" r="7" fill="#d8d0c0"/>
+
+  <rect width="800" height="600" fill="url(#vig)"/>
+  <rect x="14" y="14" width="772" height="572" fill="none" stroke="#c4a574" stroke-width="2" opacity=".85"/>
+  <rect x="22" y="22" width="756" height="556" fill="none" stroke="#c4a574" stroke-width=".8" opacity=".6"/>
+  <text x="400" y="562" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#f4e8da" opacity=".72">PLACEHOLDER IMAGE</text>
+</svg>

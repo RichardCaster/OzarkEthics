@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder illustration: two rings before a chapel window">
+  <title>Placeholder illustration: two rings before a chapel window</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16273d"/><stop offset="1" stop-color="#b79c74"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </radialGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#0b1c2d" stroke-width="1.4" opacity=".35"/></pattern>
+    <pattern id="hatchg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#c4a574" stroke-width="1" opacity=".35"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <path d="M0 360 C90 320 160 300 250 318 C340 336 400 290 490 280 C590 268 660 305 800 292 V600 H0Z" fill="#41566b" opacity=".75"/>
+    <path d="M0 410 C120 372 210 380 300 396 C390 412 470 360 580 356 C680 352 740 380 800 372 V600 H0Z" fill="#26394d"/>
+    <path d="M0 410 C120 372 210 380 300 396 C390 412 470 360 580 356 C680 352 740 380 800 372 V600 H0Z" fill="url(#hatch)"/>
+  
+  <path d="M0 470 C200 452 600 452 800 470 V600 H0Z" fill="#1b251d"/>
+  <g transform="translate(400 300)">
+    <path d="M-120 170 V-40 A120 120 0 0 1 120 -40 V170Z" fill="#0b1c2d" stroke="#c4a574" stroke-width="5"/>
+    <path d="M-98 170 V-36 A98 98 0 0 1 98 -36 V170Z" fill="#20364d"/>
+    <path d="M0 -134 V170 M-98 30 H98" stroke="#c4a574" stroke-width="3" opacity=".7"/>
+    <path d="M-98 170 V-36 A98 98 0 0 1 98 -36 V170Z" fill="url(#hatchg)"/>
+    <circle cx="-26" cy="40" r="44" fill="none" stroke="#c4a574" stroke-width="11"/>
+    <circle cx="26" cy="40" r="44" fill="none" stroke="#e9cf98" stroke-width="11"/>
+    <path d="M-26 -4 A44 44 0 0 1 18 44" fill="none" stroke="#c4a574" stroke-width="11"/>
+  </g>
+  <path transform="translate(111.6 359.6) scale(3.2)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/><path transform="translate(184.4 390.65) scale(2.3)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/><path transform="translate(609.2 352.7) scale(3.4)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/><path transform="translate(568.6 394.1) scale(2.2)" d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z" fill="#1b251d"/>
+
+  <rect width="800" height="600" fill="url(#vig)"/>
+  <rect x="14" y="14" width="772" height="572" fill="none" stroke="#c4a574" stroke-width="2" opacity=".85"/>
+  <rect x="22" y="22" width="756" height="556" fill="none" stroke="#c4a574" stroke-width=".8" opacity=".6"/>
+  <text x="400" y="562" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#f4e8da" opacity=".72">PLACEHOLDER IMAGE</text>
+</svg>
