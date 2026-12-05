@@ -4177,7 +4177,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 /* === v9: opening rebuild, Tea Party date, 2010 story-first === */
 
 /* 2008 origin is the head of the opening; "is 17" uses preamble-line type. */
-#year-2008 .preamble-entry-copy { display: flex; align-items: center; }
+#year-2008 .preamble-entry-copy { display: flex; align-items: flex-end; }
 #year-2008 .preamble-line {
   margin: 0;
   max-width: 22em;
@@ -4190,6 +4190,25 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
   text-wrap: pretty;
 }
 #year-2008.preamble-entry { padding-bottom: 0; }
+@media (max-width: 900px) {
+  /* Welcome was a full viewport, so 2008 sat below the fold on phones. */
+  .timeline-welcome {
+    min-height: 0;
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
+  .welcome-photo {
+    margin-bottom: 1rem;
+    max-height: 22svh;
+    overflow: hidden;
+  }
+  #year-2008.preamble-entry {
+    padding-top: 0.5rem;
+    padding-left: calc(var(--rail) + (var(--origin) / 2) + 1.7rem);
+  }
+  .timeline-welcome { padding-bottom: 0.5rem; }
+  .welcome-photo { max-height: 20svh; }
+}
 
 /* Preamble sits on the rail after 2008, so keep lines off the gold line. */
 .timeline-run > .timeline-preamble {
@@ -4198,7 +4217,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 4.25rem 0 3.5rem;
+  padding: 2.15rem 0 3.5rem;
   text-align: left;
 }
 .timeline-run > .timeline-preamble .preamble-line {
@@ -4245,7 +4264,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 @media (max-width: 900px) {
   .timeline-run > .timeline-preamble {
     display: block;
-    padding: 3.25rem 1.1rem 2.75rem calc(var(--rail) + 2.15rem);
+    padding: 2.15rem 1.1rem 2.75rem calc(var(--rail) + (var(--origin) / 2) + 1.7rem);
   }
   .timeline-run > .timeline-preamble .preamble-line {
     padding: 0;
@@ -4405,4 +4424,53 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 @media (prefers-reduced-motion: reduce) {
   #tea-party-wave-november .map-pin { min-height: 0 !important; }
   #tea-party-wave-november .map-pin .plate-arkansas-wave { position: static; }
+}
+
+/* Founder soundtrack toggle — small, fixed, out of the way of the year chip. */
+.audio-toggle {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 40;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 165, 116, 0.55);
+  background: rgba(11, 14, 12, 0.88);
+  color: var(--gold);
+  cursor: pointer;
+  box-shadow: 0 0.4rem 1.1rem rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+.audio-toggle svg { width: 1.15rem; height: 1.15rem; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.audio-toggle .icon-off { display: none; }
+.audio-toggle.is-muted .icon-on { display: none; }
+.audio-toggle.is-muted .icon-off { display: block; }
+.audio-toggle:hover,
+.audio-toggle:focus-visible {
+  color: var(--cream);
+  border-color: var(--gold);
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.footer-music {
+  margin: 1rem auto 0 !important;
+  max-width: 28rem;
+  font-size: 0.72rem !important;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--cream-dim);
+  text-wrap: pretty;
+}
+.footer-music a { font-size: inherit; }
+@media (max-width: 900px) {
+  .audio-toggle {
+    right: 0.7rem;
+    bottom: 4.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+  }
 }

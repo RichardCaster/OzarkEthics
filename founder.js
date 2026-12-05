@@ -30,6 +30,7 @@
   }
 
   function init() {
+    setupFounderAudio();
     bindVideoFacades();
 
     var root = document.documentElement;
@@ -757,6 +758,57 @@
       }
     };
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onChange);
+  }
+
+
+  function setupFounderAudio() {
+    var audio = document.getElementById("founder-audio");
+    var btn = document.getElementById("audio-toggle");
+    var KEY = "ozark-ethics-founder-audio-muted";
+    if (!audio || !btn) return;
+    var started = false;
+    audio.loop = true;
+    audio.volume = 0.25;
+    function storedMuted() {
+      try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    }
+    function setMuted(on) {
+      audio.muted = !!on;
+      try {
+        if (on) localStorage.setItem(KEY, "1");
+        else localStorage.removeItem(KEY);
+      } catch (e) {}
+      btn.classList.toggle("is-muted", !!on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "Unmute background music" : "Mute background music");
+    }
+    function tryPlay() {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function startFromGesture(e) {
+      if (started) return;
+      if (e && (e.target === btn || (btn.contains && btn.contains(e.target)))) return;
+      started = true;
+      if (storedMuted()) { setMuted(true); return; }
+      setMuted(false);
+      tryPlay();
+    }
+    setMuted(storedMuted());
+    ["pointerdown", "click", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, startFromGesture, { once: true, passive: true });
+    });
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!started) {
+        started = true;
+        setMuted(false);
+        tryPlay();
+        return;
+      }
+      setMuted(!audio.muted);
+      if (!audio.muted) tryPlay();
+    });
   }
 
   if (document.readyState === "loading") {
