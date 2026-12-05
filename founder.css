@@ -4112,29 +4112,10 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
   #heads-to-iowa-2012 .plate { max-width: 100%; }
 }
 
-/* === v7: November 11, 2009 Baxter Bulletin === */
+/* === v8: November 11, 2009 Baxter Bulletin === */
 #baxter-bulletin-2009 .exhibit-bulletin { max-width: 30rem; }
-#baxter-bulletin-2009 .story { margin-top: 0; }
-#baxter-bulletin-2009 .story-continued { margin-top: 0.95rem; }
-#baxter-bulletin-2009 .story h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
-  line-height: 1.12;
-  letter-spacing: 0.01em;
-  text-wrap: balance;
-  color: var(--cream);
-  margin: 0 0 0.55rem;
-}
-#baxter-bulletin-2009 .story p,
-#baxter-bulletin-2009 .story-continued p {
-  margin: 0;
-  font-size: 1.06rem;
-  line-height: 1.6;
-  color: var(--cream-dim);
-}
 #baxter-bulletin-2009 .plate-bulletin {
-  margin: 1.35rem 0.35rem 0;
+  margin: 0 0.35rem 0;
   max-width: min(100%, calc(420px + 1.4rem));
   transform: rotate(1.15deg);
   transform-origin: 50% 50%;
@@ -4144,19 +4125,46 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
   max-width: 100%;
   height: auto;
 }
-#baxter-bulletin-2009 .quote-plaque {
-  margin: 1.35rem 0 0;
-  padding: 1.35rem 1.45rem 1.4rem;
-  background: var(--panel);
-  border: 1px solid var(--gold-line);
-  box-shadow: 0 1rem 1.8rem -1rem rgba(0, 0, 0, 0.6);
-  max-width: none;
+#baxter-bulletin-2009 .bulletin-hed {
+  margin: 0.85rem 0 0;
+  padding-top: 0;
+}
+#baxter-bulletin-2009 .bulletin-hed h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.95rem, 4.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  color: var(--cream);
+  margin: 0 0 0.35rem;
+}
+#baxter-bulletin-2009 .bulletin-source {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+#baxter-bulletin-2009 .story-continued {
+  margin-top: 1.15rem;
+}
+#baxter-bulletin-2009 .story-continued p {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--cream-dim);
 }
 @media (max-width: 900px) {
   #baxter-bulletin-2009 .exhibit-bulletin { max-width: 100%; }
   #baxter-bulletin-2009 .plate-bulletin {
-    margin: 1.2rem 0.2rem 0;
+    margin: 0 0.2rem 0;
     max-width: 100%;
     transform: rotate(0.7deg);
+  }
+  #baxter-bulletin-2009 .bulletin-hed h3 {
+    font-size: clamp(1.7rem, 7.2vw, 2.15rem);
   }
 }
