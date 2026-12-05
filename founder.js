@@ -29,6 +29,20 @@
     });
   }
 
+  /* Entry gate hand-off: callbacks queued here run once the visitor has entered
+     (immediately when there is no gate). */
+  var gateOpen = false;
+  var enterQueue = [];
+  function whenEntered(fn) {
+    if (gateOpen) fn(); else enterQueue.push(fn);
+  }
+  function openGate() {
+    if (gateOpen) return;
+    gateOpen = true;
+    var q = enterQueue.splice(0);
+    q.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+
   function init() {
     setupFounderAudio();
     bindVideoFacades();
@@ -687,13 +701,16 @@
 
     var welcome = document.querySelector(".timeline-welcome");
     if (welcome) {
-      if (motion) {
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { welcome.classList.add("is-lit"); });
-        });
-      } else {
-        welcome.classList.add("is-lit");
-      }
+      /* Held until the visitor passes the entry gate, so the opening plays in front of them. */
+      whenEntered(function () {
+        if (motion) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { welcome.classList.add("is-lit"); });
+          });
+        } else {
+          welcome.classList.add("is-lit");
+        }
+      });
     }
 
     function setupWaveMap() {
@@ -763,20 +780,72 @@
   function setupFounderAudio() {
     var audio = document.getElementById("founder-audio");
     var btn = document.getElementById("audio-toggle");
+    var gate = document.getElementById("entry-gate");
+    var enterBtn = document.getElementById("entry-gate-enter");
+    var muteBtn = document.getElementById("entry-gate-mute");
+    var root = document.documentElement;
     var KEY = "ozark-ethics-founder-audio-muted";
-    if (!audio || !btn) return;
+    window.__founderGate = true;
+    var gated = !!(gate && enterBtn && root.classList.contains("gate-locked"));
+    if (!gated) {
+      /* No gate (or the failsafe already opened the page): behave as before. */
+      if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+      root.classList.remove("gate-locked");
+      openGate();
+    }
+    if (!audio || !btn) {
+      if (gated) {
+        /* Nothing to play: still let the visitor in. */
+        var plainEnter = function () {
+          root.classList.remove("gate-locked");
+          if (gate.parentNode) gate.parentNode.removeChild(gate);
+          openGate();
+        };
+        enterBtn.addEventListener("click", plainEnter);
+        if (muteBtn) muteBtn.addEventListener("click", plainEnter);
+      }
+      return;
+    }
     var started = false;
-    audio.loop = true;
-    audio.volume = 0.25;
+    var entered = false;
+    /* The mix is ~3:04 of Richard's speech quotes, then Americana alone. It plays once
+       through; when it ends only the Americana section loops, so the speeches never replay. */
+    var MUSIC_FROM = 184.9;     /* seconds: where full Americana begins (after a 2s pause) */
+    var SPEECH_VOL = 0.6;      /* speech needs to be heard */
+    var MUSIC_VOL = 0.25;      /* the original background level */
+    var fadeMul = 1;           /* 0 → 1 while the music swells in after the gate click */
+    function applyVolume() {
+      var v = (audio.currentTime >= MUSIC_FROM - 1.5 ? MUSIC_VOL : SPEECH_VOL) * fadeMul;
+      if (audio.volume !== v) audio.volume = v;
+    }
+    function fadeIn(ms) {
+      if (reduceMotion.matches) { fadeMul = 1; applyVolume(); return; }
+      var t0 = performance.now();
+      (function step(now) {
+        var k = Math.min(1, Math.max(0, (now - t0) / ms));
+        fadeMul = k * k * (3 - 2 * k);
+        applyVolume();
+        if (k < 1) requestAnimationFrame(step);
+      }(t0));
+    }
+    audio.loop = false;
+    applyVolume();
+    audio.addEventListener("timeupdate", applyVolume);
+    audio.addEventListener("ended", function () {
+      audio.currentTime = MUSIC_FROM;
+      tryPlay();
+    });
     function storedMuted() {
       try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
     }
-    function setMuted(on) {
+    function setMuted(on, temporary) {
       audio.muted = !!on;
-      try {
-        if (on) localStorage.setItem(KEY, "1");
-        else localStorage.removeItem(KEY);
-      } catch (e) {}
+      if (!temporary) {
+        try {
+          if (on) localStorage.setItem(KEY, "1");
+          else localStorage.removeItem(KEY);
+        } catch (e) {}
+      }
       btn.classList.toggle("is-muted", !!on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.setAttribute("aria-label", on ? "Unmute background music" : "Mute background music");
@@ -794,9 +863,75 @@
       tryPlay();
     }
     setMuted(storedMuted());
-    ["pointerdown", "click", "keydown", "scroll", "touchstart"].forEach(function (ev) {
-      window.addEventListener(ev, startFromGesture, { once: true, passive: true });
-    });
+
+    /* ── Entry gate ── */
+    var lockables = [];
+    function setInert(on) {
+      if (on) {
+        lockables = Array.prototype.slice.call(document.querySelectorAll(".skip-link, .site-header, #main, footer, .audio-toggle"));
+        lockables.forEach(function (el) { el.setAttribute("inert", ""); });
+      } else {
+        lockables.forEach(function (el) { el.removeAttribute("inert"); });
+        lockables = [];
+      }
+    }
+    function scrollToHash() {
+      var id = "";
+      try { id = decodeURIComponent((location.hash || "").slice(1)); } catch (e) {}
+      var target = id && document.getElementById(id);
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+    function enterTimeline(withSound) {
+      if (!gated || entered) return;
+      entered = true;
+      started = true;
+      /* Inside the click: audio.play() must be called here to count as a user gesture. */
+      if (withSound && !storedMuted()) {
+        setMuted(false);
+        if (!reduceMotion.matches) { fadeMul = 0; audio.volume = 0; }
+        tryPlay();
+        fadeIn(2600);   /* the music swells in as the gate dissolves */
+      } else {
+        setMuted(true, !storedMuted());   /* "without sound" mutes this visit only */
+      }
+      document.removeEventListener("keydown", onGateKey, true);
+      setInert(false);
+      root.classList.remove("gate-locked");
+      root.classList.add("gate-leaving");
+      var main = document.getElementById("main");
+      if (main) { main.setAttribute("tabindex", "-1"); try { main.focus({ preventScroll: true }); } catch (e) {} }
+      scrollToHash();
+      openGate();
+      var finish = function () {
+        root.classList.remove("gate-leaving");
+        if (gate.parentNode) gate.parentNode.removeChild(gate);
+      };
+      if (reduceMotion.matches) finish();
+      else window.setTimeout(finish, 2000);
+    }
+    function onGateKey(e) {
+      if (e.key === "Escape" || e.key === "Esc") {
+        e.preventDefault();
+        enterTimeline(false);
+      } else if (e.key === "Tab" && muteBtn) {
+        /* Keep focus inside the gate: Tab cycles between its two buttons. */
+        var a = document.activeElement;
+        var other = a === enterBtn ? muteBtn : a === muteBtn ? enterBtn : (e.shiftKey ? muteBtn : enterBtn);
+        e.preventDefault();
+        other.focus();
+      }
+    }
+    if (gated) {
+      setInert(true);
+      document.addEventListener("keydown", onGateKey, true);
+      enterBtn.addEventListener("click", function () { enterTimeline(true); });
+      if (muteBtn) muteBtn.addEventListener("click", function () { enterTimeline(false); });
+      try { enterBtn.focus({ preventScroll: true }); } catch (e) {}
+    } else {
+      ["pointerdown", "click", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+        window.addEventListener(ev, startFromGesture, { once: true, passive: true });
+      });
+    }
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       if (!started) {
