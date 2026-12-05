@@ -4411,20 +4411,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 .fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county { fill: #3d6490; }
 .fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county-baxter { fill: #4a74a3; }
 
-/* Nov 2010 map: pin while the blue-to-red fill travels ~1.75 viewport heights. */
-#tea-party-wave-november .map-pin {
-  position: relative;
-  display: block;
-}
-#tea-party-wave-november .map-pin .plate-arkansas-wave {
-  position: sticky;
-  top: calc(var(--site-header, 5.4rem) + 0.6rem);
-  z-index: 3;
-}
-@media (prefers-reduced-motion: reduce) {
-  #tea-party-wave-november .map-pin { min-height: 0 !important; }
-  #tea-party-wave-november .map-pin .plate-arkansas-wave { position: static; }
-}
+/* Nov 2010 map: fill is scroll-linked from the map's natural position; no pin. */
 
 /* Founder soundtrack toggle — small, fixed, out of the way of the year chip. */
 .audio-toggle {
