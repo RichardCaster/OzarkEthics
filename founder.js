@@ -54,6 +54,7 @@
       var revealer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
+            if (entry.target.classList.contains("is-thunderclap")) entry.target.classList.add("is-entering");
             entry.target.classList.add("is-revealed");
             revealer.unobserve(entry.target);
           }
@@ -67,12 +68,13 @@
       var early = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
+            if (entry.target.classList.contains("is-thunderclap")) entry.target.classList.add("is-entering");
             entry.target.classList.add("is-revealed");
             early.unobserve(entry.target);
           }
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
-      document.querySelectorAll(".milestone.is-chapter, .timeline-preamble, .hall-close").forEach(function (el) {
+      document.querySelectorAll(".milestone.is-chapter, .timeline-preamble, .preamble-entry, .hall-close").forEach(function (el) {
         early.observe(el);
       });
     }
@@ -85,6 +87,9 @@
     var trackPath = null;
     var head = null;
     var pathLen = 0;
+    var metrics = { wrapTop: 0, originY: 0, endY: 0, galleryTop: 0, galleryBottom: 0, nodes: [], milestoneTops: [], lut: [] };
+    var waveMap = null;
+    var mapInView = false;
 
     function box(el, wrapRect) {
       var r = el.getBoundingClientRect();
@@ -123,7 +128,7 @@
       ".chapter-title", ".chapter-sub", ".chapter-date", ".chapter-kicker", ".wall-text",
       ".rack-diptych", ".exhibit-screen", ".video-frame", ".quote-plaque",
       ".quote-clipping", ".campaign-badge", ".wave-stat-row", ".chapter-stat",
-      ".result-stat", ".travel-bridge", ".vote-flip", ".service-lede", ".plate-map", ".tax-win", ".portrait-wall", ".title-card", ".homecoming-copy", ".wedding-text", ".preamble-line", ".epigraph", ".welcome-title", ".welcome-photo"
+      ".result-stat", ".travel-bridge", ".vote-flip", ".service-lede", ".plate-map", ".tax-win", ".portrait-wall", ".title-card", ".homecoming-copy", ".wedding-text", ".preamble-line", ".epigraph", ".welcome-title", ".welcome-photo", ".ab20-lockup", ".ab20-plaque"
     ].join(", ");
 
     function tightBox(el, wrapRect) {
@@ -148,7 +153,7 @@
     }
 
     function collectRects(m, wrapRect) {
-      var list = m.querySelectorAll(OBSTACLE_SEL + ", .exhibit, .milestone-year .year-big, h3");
+      var list = m.querySelectorAll(OBSTACLE_SEL + ", .exhibit, .milestone-year .year-big, .preamble-entry .year-big, h3");
       var rects = [];
       for (var i = 0; i < list.length; i++) {
         var el = list[i];
@@ -297,7 +302,7 @@
         return false;
       }
 
-      var routeItems = Array.prototype.slice.call(wrap.querySelectorAll(".timeline-preamble, .milestone"));
+      var routeItems = Array.prototype.slice.call(wrap.querySelectorAll(".preamble-entry, .milestone"));
       routeItems.forEach(function (m, mi) {
         var mBox = box(m, wrapRect);
         var rects = collectRects(m, wrapRect);
@@ -373,6 +378,7 @@
       }
       if (pathLen > 1) {
         drawPath.style.strokeDasharray = String(pathLen);
+        if (motion) drawPath.style.willChange = "stroke-dashoffset";
         if (!motion) {
           drawPath.style.strokeDashoffset = "0";
           if (head) head.setAttribute("opacity", "0");
@@ -380,20 +386,82 @@
       }
       wrap.classList.add("has-zigzag");
       wrap.classList.remove("rail-measuring");
+      cacheMetrics();
+    }
+
+    function cacheMetrics() {
+      var scrollY = window.scrollY || window.pageYOffset;
+      var wrapRect = wrap.getBoundingClientRect();
+      metrics.wrapTop = wrapRect.top + scrollY;
+      var originEl = wrap.querySelector(".timeline-origin");
+      var endEl = wrap.querySelector(".node-end") || (endItem && endItem.querySelector(".node"));
+      metrics.originY = (originEl ? originEl.getBoundingClientRect().top : wrapRect.top) + scrollY;
+      metrics.endY = (endEl ? endEl.getBoundingClientRect().top : wrapRect.bottom) + scrollY;
+      if (gallery) {
+        var g = gallery.getBoundingClientRect();
+        metrics.galleryTop = g.top + scrollY;
+        metrics.galleryBottom = g.bottom + scrollY;
+      } else {
+        metrics.galleryTop = metrics.wrapTop;
+        metrics.galleryBottom = metrics.endY;
+      }
+      metrics.nodes = nodes.map(function (node) {
+        if (!node) return 0;
+        var r = node.getBoundingClientRect();
+        return r.top + r.height / 2 + scrollY;
+      });
+      metrics.milestoneTops = milestones.map(function (m) {
+        return m.getBoundingClientRect().top + scrollY;
+      });
+      if (drawPath && pathLen > 1) {
+        var n = Math.min(120, Math.max(64, Math.ceil(pathLen / 400)));
+        var lut = [];
+        for (var k = 0; k <= n; k++) {
+          var len = (pathLen * k) / n;
+          var pt = drawPath.getPointAtLength(len);
+          lut.push({ len: len, y: pt.y, x: pt.x });
+        }
+        metrics.lut = lut;
+      } else {
+        metrics.lut = [];
+      }
     }
 
     function lengthAtY(targetY) {
-      if (!drawPath || pathLen < 1) return 0;
-      var lo = 0, hi = pathLen;
-      for (var i = 0; i < 28; i++) {
-        var mid = (lo + hi) / 2;
-        if (drawPath.getPointAtLength(mid).y < targetY) lo = mid;
+      var lut = metrics.lut;
+      if (!lut || lut.length < 2) return 0;
+      var lo = 0, hi = lut.length - 1;
+      if (targetY <= lut[0].y) return lut[0].len;
+      if (targetY >= lut[hi].y) return lut[hi].len;
+      while (hi - lo > 1) {
+        var mid = (lo + hi) >> 1;
+        if (lut[mid].y < targetY) lo = mid;
         else hi = mid;
       }
-      return hi;
+      var a = lut[lo], b = lut[hi];
+      var span = b.y - a.y;
+      var t = span ? (targetY - a.y) / span : 0;
+      return a.len + (b.len - a.len) * t;
     }
 
-    function paintProgress(progress, wrapRect, focus) {
+    function pointAtLengthCached(at) {
+      var lut = metrics.lut;
+      if (!lut || lut.length < 2) return { x: 0, y: 0 };
+      var lo = 0, hi = lut.length - 1;
+      if (at <= lut[0].len) return lut[0];
+      if (at >= lut[hi].len) return lut[hi];
+      while (hi - lo > 1) {
+        var mid = (lo + hi) >> 1;
+        if (lut[mid].len < at) lo = mid;
+        else hi = mid;
+      }
+      var a = lut[lo], b = lut[hi];
+      var span = b.len - a.len;
+      var t = span ? (at - a.len) / span : 0;
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    }
+
+    function paintProgress(progress, focusDoc) {
       if (!drawPath || pathLen < 1) return;
       if (!motion) {
         drawPath.style.strokeDashoffset = "0";
@@ -401,14 +469,14 @@
         return;
       }
       var at;
-      if (wrapRect && typeof focus === "number") {
-        at = Math.max(0, Math.min(pathLen, lengthAtY(focus - wrapRect.top)));
+      if (typeof focusDoc === "number") {
+        at = Math.max(0, Math.min(pathLen, lengthAtY(focusDoc - metrics.wrapTop)));
       } else {
         at = Math.max(0, Math.min(pathLen, pathLen * progress));
       }
       drawPath.style.strokeDashoffset = String(Math.max(0, pathLen - at));
       if (head) {
-        var pt = drawPath.getPointAtLength(at);
+        var pt = pointAtLengthCached(at);
         head.setAttribute("cx", pt.x);
         head.setAttribute("cy", pt.y);
         var t = pathLen ? at / pathLen : 0;
@@ -416,28 +484,36 @@
       }
     }
 
+    function updateMapProgress(vh) {
+      if (!waveMap || !mapInView) return;
+      var r = waveMap.getBoundingClientRect();
+      var mid = (r.top + r.bottom) / 2;
+      var start = vh * 0.78;
+      var end = vh * 0.22;
+      var p = (start - mid) / Math.max(start - end, 1);
+      p = Math.min(1, Math.max(0, p));
+      waveMap.style.setProperty("--map-progress", p.toFixed(4));
+    }
+
     function update() {
       ticking = false;
       var vh = window.innerHeight;
-      var focus = vh * 0.55;
-      var wrapRect = wrap.getBoundingClientRect();
-      var originEl = wrap.querySelector(".timeline-origin");
-      var endEl = wrap.querySelector(".node-end") || (endItem && endItem.querySelector(".node"));
-      var top = originEl ? originEl.getBoundingClientRect().top : wrapRect.top;
-      var bottom = endEl ? endEl.getBoundingClientRect().top : wrapRect.bottom;
-      var progress = (focus - top) / Math.max(bottom - top, 1);
+      var scrollY = window.scrollY || window.pageYOffset;
+      var focus = scrollY + vh * 0.55;
+      var progress = (focus - metrics.originY) / Math.max(metrics.endY - metrics.originY, 1);
       progress = Math.min(1, Math.max(0, progress));
-      paintProgress(progress, wrapRect, focus);
+      paintProgress(progress, focus);
 
       var current = -1;
-      var readLine = vh * 0.68;
-      nodes.forEach(function (node, i) {
-        var r = node.getBoundingClientRect();
-        var mbox = milestones[i].getBoundingClientRect();
-        var reached = r.top + r.height / 2 <= focus;
-        milestones[i].classList.toggle("is-reached", reached);
-        if (mbox.top <= readLine) current = i;
-      });
+      var readLine = scrollY + vh * 0.68;
+      var i;
+      for (i = 0; i < milestones.length; i++) {
+        var reached = metrics.nodes[i] <= focus;
+        if (milestones[i].classList.contains("is-reached") !== reached) {
+          milestones[i].classList.toggle("is-reached", reached);
+        }
+        if (metrics.milestoneTops[i] <= readLine) current = i;
+      }
 
       if (current !== active) {
         if (active > -1) milestones[active].classList.remove("is-active");
@@ -453,11 +529,14 @@
       }
 
       if (indicator && motion) {
-        var g = gallery ? gallery.getBoundingClientRect() : wrapRect;
-        var visible = current > -1 && g.bottom > vh * 0.6 && bottom > focus - vh * 0.1;
-        indicator.classList.toggle("is-visible", visible);
+        var visible = current > -1 && metrics.galleryBottom > scrollY + vh * 0.6 && metrics.endY > focus - vh * 0.1;
+        if (indicator.classList.contains("is-visible") !== visible) {
+          indicator.classList.toggle("is-visible", visible);
+        }
         indicator.style.setProperty("--progress", progress.toFixed(4));
       }
+
+      if (mapInView) updateMapProgress(vh);
     }
 
     function onScroll() {
@@ -481,8 +560,16 @@
     window.addEventListener("resize", scheduleBuild);
     window.addEventListener("load", scheduleBuild);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleBuild);
+    var lazyBuildTimer = 0;
+    function scheduleBuildLazy() {
+      if (lazyBuildTimer) clearTimeout(lazyBuildTimer);
+      lazyBuildTimer = setTimeout(function () {
+        lazyBuildTimer = 0;
+        scheduleBuild();
+      }, 150);
+    }
     wrap.querySelectorAll("img").forEach(function (img) {
-      if (!img.complete) img.addEventListener("load", scheduleBuild);
+      if (!img.complete) img.addEventListener("load", scheduleBuildLazy);
     });
 
     function bindCountUps() {
@@ -491,6 +578,7 @@
       els.forEach(function (el) {
         var target = parseInt(el.getAttribute("data-count"), 10);
         var suffix = el.getAttribute("data-suffix") || "";
+        var dur = parseInt(el.getAttribute("data-duration"), 10) || 1500;
         if (isNaN(target)) return;
         if (!motion) {
           el.textContent = String(target) + suffix;
@@ -502,7 +590,6 @@
           if (ran) return;
           ran = true;
           var start = performance.now();
-          var dur = 1500;
           function tick(now) {
             var t = Math.min(1, (now - start) / dur);
             var eased = 1 - Math.pow(1 - t, 3);
@@ -538,7 +625,46 @@
       }
     }
 
+    function setupWaveMap() {
+      var map = document.querySelector("#tea-party-wave-november .ark-map");
+      var base = map && map.querySelector(".ark-counties");
+      if (!map || !base || !motion) return;
+      var red = base.cloneNode(true);
+      red.classList.add("ark-counties-red");
+      red.removeAttribute("filter");
+      base.classList.add("ark-counties-base");
+      base.after(red);
+      map.classList.add("is-map-scroll");
+      red.querySelectorAll(".county").forEach(function (el) {
+        var sec = parseFloat(el.style.getPropertyValue("--delay") || "0");
+        if (isNaN(sec)) sec = 0;
+        el.style.setProperty("--stagger", String(sec / 1.35));
+      });
+      var supportsView = false;
+      try {
+        supportsView = window.CSS && CSS.supports("animation-timeline", "view()");
+      } catch (err) {}
+      if (supportsView) {
+        map.classList.add("is-view-timeline");
+        map.style.setProperty("--map-progress", "0");
+        return;
+      }
+      waveMap = map;
+      var io = new IntersectionObserver(function (entries) {
+        mapInView = entries[0] && entries[0].isIntersecting;
+        if (mapInView) onScroll();
+      }, { threshold: 0, rootMargin: "20% 0px 20% 0px" });
+      io.observe(map);
+    }
+
+    document.querySelectorAll(".milestone.is-thunderclap").forEach(function (el) {
+      el.addEventListener("animationend", function () {
+        el.classList.remove("is-entering");
+      });
+    });
+
     bindCountUps();
+    setupWaveMap();
     buildPath();
     update();
 
