@@ -64,10 +64,6 @@
         if (!m.classList.contains("is-chapter")) revealer.observe(m);
       });
       if (endItem) revealer.observe(endItem);
-      document.querySelectorAll(".epigraph, .timeline-prologue h2").forEach(function (el) {
-        revealer.observe(el);
-      });
-
       var early = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -76,7 +72,7 @@
           }
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
-      document.querySelectorAll(".milestone.is-chapter, .timeline-context").forEach(function (el) {
+      document.querySelectorAll(".milestone.is-chapter, .timeline-preamble, .hall-close").forEach(function (el) {
         early.observe(el);
       });
     }
@@ -127,12 +123,12 @@
       ".chapter-title", ".chapter-sub", ".chapter-date", ".chapter-kicker", ".wall-text",
       ".rack-diptych", ".exhibit-screen", ".video-frame", ".quote-plaque",
       ".quote-clipping", ".campaign-badge", ".wave-stat-row", ".chapter-stat",
-      ".result-stat", ".travel-bridge", ".vote-flip", ".service-lede", ".plate-map", ".tax-win", ".portrait-wall", ".title-card", ".homecoming-copy", ".wedding-text"
+      ".result-stat", ".travel-bridge", ".vote-flip", ".service-lede", ".plate-map", ".tax-win", ".portrait-wall", ".title-card", ".homecoming-copy", ".wedding-text", ".preamble-line", ".epigraph", ".welcome-title"
     ].join(", ");
 
     function tightBox(el, wrapRect) {
       var r = box(el, wrapRect);
-      var typo = el.matches && el.matches(".result-title, .date-lockup, .chapter-title, .chapter-sub, .chapter-date, .chapter-kicker, .year-big, .year-month, h3");
+      var typo = el.matches && el.matches(".result-title, .date-lockup, .chapter-title, .chapter-sub, .chapter-date, .chapter-kicker, .year-big, .year-month, h3, .preamble-line, .welcome-title, .epigraph p, .epigraph cite");
       if (typo) {
         try {
           var range = document.createRange();
@@ -167,7 +163,7 @@
     function collectObstacles(m, wrapRect, railX, isMobile) {
       var rects = collectRects(m, wrapRect);
       if (!rects.length) return [];
-      var centered = m.classList.contains("is-chapter") || m.classList.contains("is-result") || m.classList.contains("is-gallery");
+      var centered = m.classList.contains("is-chapter") || m.classList.contains("is-result") || m.classList.contains("is-gallery") || m.classList.contains("timeline-preamble") || m.classList.contains("timeline-welcome");
       if (centered || isMobile) {
         var u = rects[0];
         for (var j = 1; j < rects.length; j++) u = union(u, rects[j]);
@@ -301,7 +297,7 @@
         return false;
       }
 
-      var routeItems = Array.prototype.slice.call(wrap.querySelectorAll(".milestone, .timeline-context"));
+      var routeItems = Array.prototype.slice.call(wrap.querySelectorAll(".timeline-preamble, .milestone"));
       routeItems.forEach(function (m, mi) {
         var mBox = box(m, wrapRect);
         var rects = collectRects(m, wrapRect);
@@ -529,6 +525,17 @@
           run();
         }
       });
+    }
+
+    var welcome = document.querySelector(".timeline-welcome");
+    if (welcome) {
+      if (motion) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { welcome.classList.add("is-lit"); });
+        });
+      } else {
+        welcome.classList.add("is-lit");
+      }
     }
 
     bindCountUps();

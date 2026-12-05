@@ -3171,3 +3171,270 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 .milestone .wedding-text p:not(.ab20-link-row) { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.6; color: var(--cream); }
 .milestone .exhibit:has(> .wedding-text) { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
 @media (max-width: 900px) { .milestone .wedding-text { text-align: left; padding: 0; margin-inline: 0; } .milestone .wedding-rule { margin-left: 0; } .milestone .exhibit:has(> .wedding-text) { align-items: stretch; } }
+
+
+/* ═══════════════════════════════════════════════════════════
+   Opening rework: cinematic welcome, narrative preamble,
+   closing museum plaque. No new colors or fonts.
+   ═══════════════════════════════════════════════════════════ */
+.founder-page { --site-header: 5.4rem; }
+
+.founder-page .gallery {
+  padding-top: 0;
+  border-top: 0;
+  background: var(--void);
+}
+
+/* Full-viewport welcome: nothing before the quote but the site nav. */
+.timeline-welcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100svh - var(--site-header));
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5.75rem;
+  text-align: center;
+  scroll-margin-top: var(--site-header);
+}
+.timeline-welcome .epigraph {
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  max-width: 42rem;
+  width: 100%;
+}
+.timeline-welcome .epigraph .quote-mark {
+  font-size: clamp(4.2rem, 10vw, 7.5rem);
+  margin-bottom: 0.2rem;
+  line-height: 0.7;
+}
+.timeline-welcome .epigraph p {
+  font-size: clamp(1.7rem, 4.4vw, 3.05rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.timeline-welcome .epigraph footer { margin-top: 2rem; }
+.timeline-welcome .welcome-title {
+  margin: 2.4rem 0 0;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1.3;
+}
+.timeline-welcome .timeline-origin {
+  position: absolute;
+  top: auto;
+  bottom: 1.15rem;
+  left: var(--rail);
+  z-index: 2;
+}
+
+/* Staged reveal of the opening quote. Reduced motion / no-JS: fully visible. */
+.fx .timeline-welcome .quote-mark,
+.fx .timeline-welcome .epigraph p,
+.fx .timeline-welcome .epigraph footer,
+.fx .timeline-welcome .welcome-title,
+.fx .timeline-welcome .timeline-origin {
+  opacity: 0;
+  transform: translateY(1.4rem);
+  transition: opacity 1.15s var(--ease-out), transform 1.25s var(--ease-out);
+}
+.fx .timeline-welcome .quote-mark { transform: translateY(0.6rem); }
+.fx .timeline-welcome.is-lit .quote-mark {
+  opacity: 1; transform: none; transition-delay: 0.15s;
+}
+.fx .timeline-welcome.is-lit .epigraph p {
+  opacity: 1; transform: none; transition-delay: 0.7s;
+}
+.fx .timeline-welcome.is-lit .epigraph footer {
+  opacity: 1; transform: none; transition-delay: 1.45s;
+}
+.fx .timeline-welcome.is-lit .welcome-title {
+  opacity: 1; transform: none; transition-delay: 1.95s;
+}
+.fx .timeline-welcome.is-lit .timeline-origin {
+  opacity: 1; transform: none; transition-delay: 2.25s;
+}
+
+/* Plain-text narrative preamble — no milestone cards. */
+.timeline-preamble {
+  position: relative;
+  z-index: 3;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5.5rem;
+  text-align: center;
+}
+.timeline-preamble .preamble-line {
+  margin: 0 auto;
+  max-width: 22em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.7vw, 2.05rem);
+  line-height: 1.45;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+.timeline-preamble .preamble-line + .preamble-line { margin-top: 1.55rem; }
+.timeline-preamble .preamble-beat:first-of-type {
+  margin-top: 2.8rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(196, 165, 116, 0.3);
+}
+.fx .timeline-preamble .preamble-line {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 1.1s var(--ease-out), transform 1.15s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 0.55s);
+}
+.fx .timeline-preamble.is-revealed .preamble-line {
+  opacity: 1;
+  transform: none;
+}
+
+/* No-JS straight rail starts at the origin under the welcome, not through the quote. */
+.timeline-wrap { padding-top: 0; }
+.timeline-line {
+  top: calc(100svh - var(--site-header) - (var(--origin) * 0.5));
+}
+
+/* Closing museum plaque: the old Hall I block, now after the finale. */
+.founder-page .hall-close {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 4.25rem 1.75rem 5.5rem;
+  border-top: 1px solid rgba(196, 165, 116, 0.28);
+  background:
+    radial-gradient(ellipse 50% 55% at 50% 0%, rgba(196, 165, 116, 0.1), transparent 70%),
+    var(--void);
+}
+.founder-page .hall-close .hall-inner {
+  padding: clamp(1.6rem, 3.5vw, 2.8rem) clamp(1.4rem, 3.2vw, 2.6rem);
+  background: var(--panel);
+  border: 1px solid var(--gold-line);
+  box-shadow: 0 1.8rem 3rem -1.4rem rgba(0, 0, 0, 0.7);
+}
+.founder-page .hall-close .hall-frame {
+  inset: 1rem;
+}
+/* Hold the plaque's entrance animation until it is scrolled into view. */
+.fx .hall-close .reveal-hall {
+  animation: none;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 120ms + 80ms);
+}
+.fx .hall-close.is-revealed .reveal-hall {
+  opacity: 1;
+  transform: none;
+}
+.fx .hall-close .portrait { animation: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.fx .hall-close.is-revealed .portrait { opacity: 1; }
+.fx .hall-close .hall-rule .line { animation: none; }
+.fx .hall-close.is-revealed .hall-rule .line {
+  animation: rule-draw 1.1s var(--ease-out) both;
+  animation-delay: 400ms;
+}
+
+@media (max-width: 900px) {
+  .founder-page { --site-header: 7.6rem; }
+  .timeline-welcome {
+    min-height: calc(100svh - var(--site-header));
+    padding: 2.5rem 1.15rem 5rem;
+    align-items: stretch;
+  }
+  .timeline-welcome .epigraph { text-align: left; margin-left: 0; }
+  .timeline-welcome .epigraph footer { align-items: flex-start; }
+  .timeline-welcome .welcome-title { text-align: left; }
+  .timeline-welcome .epigraph p { font-size: clamp(1.45rem, 7vw, 2rem); }
+  .timeline-preamble {
+    text-align: left;
+    padding: 2.5rem 1.1rem 4rem 3.1rem;
+    margin: 0;
+    max-width: none;
+  }
+  .timeline-preamble .preamble-line { margin-left: 0; font-size: clamp(1.22rem, 5.6vw, 1.5rem); }
+  .founder-page .hall-close { padding: 3rem 1.25rem 4rem; }
+  .founder-page .hall-close .hall-inner { padding: 1.5rem 1.2rem 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-welcome .quote-mark,
+  .timeline-welcome .epigraph p,
+  .timeline-welcome .epigraph footer,
+  .timeline-welcome .welcome-title,
+  .timeline-welcome .timeline-origin,
+  .timeline-preamble .preamble-line,
+  .hall-close .reveal-hall,
+  .hall-close .portrait {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Screenshot / staged mid-reveal helper: quote mark present, the line still arriving. */
+.fx .timeline-welcome.is-mid .quote-mark { opacity: 1; transform: none; }
+.fx .timeline-welcome.is-mid .epigraph p { opacity: 0.35; transform: translateY(0.4rem); }
+.fx .timeline-welcome.is-mid .epigraph footer,
+.fx .timeline-welcome.is-mid .welcome-title,
+.fx .timeline-welcome.is-mid .timeline-origin { opacity: 0; }
+
+/* Neutralize the old prologue-scroll reveal, which hid the whole blockquote. */
+.fx .timeline-welcome .epigraph,
+.fx .timeline-welcome.is-lit .epigraph,
+.fx .timeline-welcome.is-mid .epigraph {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Keep the origin on the rail, but sit it just under the title, not at the foot of the viewport. */
+.timeline-welcome .welcome-descent {
+  position: relative;
+  width: 100%;
+  height: var(--origin);
+  margin-top: 2.5rem;
+}
+.timeline-welcome .timeline-origin {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  left: var(--rail);
+}
+
+/* The 2002/2008 sentences follow the political context after a thin gold pause. */
+.timeline-preamble .preamble-beat:first-of-type { margin-top: 1.55rem; padding-top: 0; border-top: 0; }
+.timeline-preamble .preamble-line:not(.preamble-beat) + .preamble-beat {
+  margin-top: 2.8rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(196, 165, 116, 0.3);
+}
+
+/* Origin must be measured from the wrap/welcome edge, not from the padded quote column. */
+.timeline-welcome {
+  padding-left: 0;
+  padding-right: 0;
+}
+.timeline-welcome .epigraph,
+.timeline-welcome .welcome-title {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (max-width: 900px) {
+  .timeline-welcome { padding-left: 0; padding-right: 0; }
+  .timeline-welcome .epigraph,
+  .timeline-welcome .welcome-title {
+    padding-left: 3.1rem;
+    padding-right: 1.15rem;
+  }
+}
