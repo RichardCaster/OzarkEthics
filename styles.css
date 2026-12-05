@@ -476,12 +476,26 @@ body::before {
   border-bottom: 1px solid rgba(196, 165, 116, 0.22);
 }
 
-.exhibits article {
+.exhibits article,
+.exhibits a.exhibit {
   display: grid;
   grid-template-columns: 6.5rem 13rem minmax(0, 1fr) 7.5rem;
   gap: 1rem 1.25rem;
   align-items: baseline;
   padding: 1.7rem 0 1.6rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.exhibits a.exhibit:hover h3,
+.exhibits a.exhibit:focus-visible h3 {
+  color: var(--gold);
+}
+
+.gallery-note a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
 }
 
 .plate,
@@ -594,6 +608,8 @@ body::before {
 
 .fx .exhibits li:nth-child(2) { transition-delay: 0.08s; }
 .fx .exhibits li:nth-child(3) { transition-delay: 0.16s; }
+.fx .exhibits li:nth-child(4) { transition-delay: 0.24s; }
+.fx .exhibits li:nth-child(5) { transition-delay: 0.32s; }
 
 /* —— Responsive —— */
 @media (max-width: 900px) {
@@ -609,7 +625,8 @@ body::before {
   .standfirst { margin-left: auto; margin-right: auto; }
   .wordmark { letter-spacing: 0.02em; }
   .about-wrap,
-  .exhibits article {
+  .exhibits article,
+  .exhibits a.exhibit {
     grid-template-columns: 1fr;
     gap: 0.45rem 1rem;
   }
