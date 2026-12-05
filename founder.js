@@ -108,7 +108,6 @@
     var mapTarget = 0;
     var mapShown = 0;
     var mapLerpRaf = 0;
-    var MAP_TRAVEL_VH = 1.75;
 
     function box(el, wrapRect) {
       var r = el.getBoundingClientRect();
@@ -520,26 +519,13 @@
       return t * t * (3 - 2 * t);
     }
 
-    function sizeMapPin() {
-      if (!wavePin || !motion) {
-        if (wavePin) wavePin.style.minHeight = "";
-        return;
-      }
-      var plate = wavePin.querySelector(".plate-arkansas-wave");
-      var h = plate ? plate.offsetHeight : 0;
-      wavePin.style.minHeight = Math.round(h + MAP_TRAVEL_VH * window.innerHeight) + "px";
-    }
-
     function mapRawProgress(vh) {
       if (!waveMap) return 0;
-      var pin = wavePin || waveMap;
       var mapR = waveMap.getBoundingClientRect();
-      var pinR = pin.getBoundingClientRect();
-      var mapH = mapR.height;
-      var startTop = vh - mapH;
-      if (startTop < 96) startTop = vh * 0.92;
-      var travel = MAP_TRAVEL_VH * vh;
-      var p = (startTop - pinR.top) / Math.max(travel, 1);
+      var startTop = vh * 0.85;
+      var endTop = vh * 0.28 - mapR.height / 2;
+      var travel = startTop - endTop;
+      var p = (startTop - mapR.top) / Math.max(travel, 1);
       return Math.min(1, Math.max(0, p));
     }
 
@@ -623,7 +609,6 @@
       buildTick = requestAnimationFrame(function () {
         buildTick = 0;
         buildPath();
-        sizeMapPin();
         update();
       });
     }
@@ -720,9 +705,9 @@
       map.style.setProperty("--map-progress", "0");
       waveMap = map;
       wavePin = map.closest(".map-pin") || map;
+      if (wavePin && wavePin.style) wavePin.style.minHeight = "";
       mapTarget = 0;
       mapShown = 0;
-      sizeMapPin();
       var io = new IntersectionObserver(function (entries) {
         mapInView = entries[0] && entries[0].isIntersecting;
         if (mapInView) onScroll();
