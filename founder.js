@@ -885,14 +885,16 @@
       if (!gated || entered) return;
       entered = true;
       started = true;
-      /* Inside the click: audio.play() must be called here to count as a user gesture. */
-      if (withSound && !storedMuted()) {
+      /* Inside the click: audio.play() must be called here to count as a user gesture.
+         "Enter the Timeline" is an explicit request for sound: clear any saved mute and play.
+         Only "Enter without sound" (and later the mute toggle) leaves the visitor muted. */
+      if (withSound) {
         setMuted(false);
         if (!reduceMotion.matches) { fadeMul = 0; audio.volume = 0; }
         tryPlay();
         fadeIn(2600);   /* the music swells in as the gate dissolves */
       } else {
-        setMuted(true, !storedMuted());   /* "without sound" mutes this visit only */
+        setMuted(true, true);   /* this visit only; the toggle is what persists mute */
       }
       document.removeEventListener("keydown", onGateKey, true);
       setInert(false);
