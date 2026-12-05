@@ -75,8 +75,21 @@
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
       document.querySelectorAll(".milestone.is-chapter, .timeline-preamble, .preamble-entry, .hall-close").forEach(function (el) {
+        if (el.id === "year-2008") return;
         early.observe(el);
       });
+      var year2008 = document.getElementById("year-2008");
+      if (year2008) {
+        var earlyOpen = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              earlyOpen.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px", threshold: 0 });
+        earlyOpen.observe(year2008);
+      }
     }
 
     var nodes = milestones.map(function (m) { return m.querySelector(".node"); });
@@ -89,7 +102,12 @@
     var pathLen = 0;
     var metrics = { wrapTop: 0, originY: 0, endY: 0, galleryTop: 0, galleryBottom: 0, nodes: [], milestoneTops: [], lut: [] };
     var waveMap = null;
+    var wavePin = null;
     var mapInView = false;
+    var mapTarget = 0;
+    var mapShown = 0;
+    var mapLerpRaf = 0;
+    var MAP_TRAVEL_VH = 1.75;
 
     function box(el, wrapRect) {
       var r = el.getBoundingClientRect();
@@ -155,9 +173,13 @@
     function collectRects(m, wrapRect) {
       var list = m.querySelectorAll(OBSTACLE_SEL + ", .exhibit, .milestone-year .year-big, .preamble-entry .year-big, h3");
       var rects = [];
+      if (m.querySelector(".map-pin")) {
+        list = m.querySelectorAll(OBSTACLE_SEL + ", .story, .milestone-year .year-big, h3");
+      }
       for (var i = 0; i < list.length; i++) {
         var el = list[i];
         if (el.closest(".node")) continue;
+        if (el.classList.contains("exhibit") && el.querySelector(".map-pin")) continue;
         var r = tightBox(el, wrapRect);
         if (r.bottom - r.top < 6 || r.right - r.left < 6) continue;
         rects.push(r);
@@ -492,19 +514,55 @@
       }
     }
 
+    function easeSmoothstep(t) {
+      t = Math.min(1, Math.max(0, t));
+      return t * t * (3 - 2 * t);
+    }
+
+    function sizeMapPin() {
+      if (!wavePin || !motion) {
+        if (wavePin) wavePin.style.minHeight = "";
+        return;
+      }
+      var plate = wavePin.querySelector(".plate-arkansas-wave");
+      var h = plate ? plate.offsetHeight : 0;
+      wavePin.style.minHeight = Math.round(h + MAP_TRAVEL_VH * window.innerHeight) + "px";
+    }
+
+    function mapRawProgress(vh) {
+      if (!waveMap) return 0;
+      var pin = wavePin || waveMap;
+      var mapR = waveMap.getBoundingClientRect();
+      var pinR = pin.getBoundingClientRect();
+      var mapH = mapR.height;
+      var startTop = vh - mapH;
+      if (startTop < 96) startTop = vh * 0.92;
+      var travel = MAP_TRAVEL_VH * vh;
+      var p = (startTop - pinR.top) / Math.max(travel, 1);
+      return Math.min(1, Math.max(0, p));
+    }
+
+    function tickMapLerp() {
+      mapLerpRaf = 0;
+      if (!waveMap) return;
+      var next = mapShown + (mapTarget - mapShown) * 0.08;
+      if (Math.abs(mapTarget - next) < 0.002) next = mapTarget;
+      mapShown = next;
+      waveMap.style.setProperty("--map-progress", mapShown.toFixed(4));
+      if (next !== mapTarget) mapLerpRaf = requestAnimationFrame(tickMapLerp);
+    }
+
     function updateMapProgress(vh) {
       if (!waveMap) return;
-      var r = waveMap.getBoundingClientRect();
-      var p;
-      if (r.top >= vh) p = 0;
-      else if (r.bottom <= 0) p = 1;
-      else {
-        var start = vh;
-        var end = Math.max(vh - r.height, vh * 0.15);
-        p = (start - r.top) / Math.max(start - end, 1);
-        p = Math.min(1, Math.max(0, p));
+      if (!motion) {
+        mapTarget = 1;
+        mapShown = 1;
+        waveMap.style.setProperty("--map-progress", "1");
+        return;
       }
-      waveMap.style.setProperty("--map-progress", p.toFixed(4));
+      var raw = mapRawProgress(vh);
+      mapTarget = easeSmoothstep(raw);
+      if (!mapLerpRaf) mapLerpRaf = requestAnimationFrame(tickMapLerp);
     }
 
     function update() {
@@ -564,6 +622,7 @@
       buildTick = requestAnimationFrame(function () {
         buildTick = 0;
         buildPath();
+        sizeMapPin();
         update();
       });
     }
@@ -659,15 +718,25 @@
       if (supportsView) map.classList.add("is-view-timeline");
       map.style.setProperty("--map-progress", "0");
       waveMap = map;
+      wavePin = map.closest(".map-pin") || map;
+      mapTarget = 0;
+      mapShown = 0;
+      sizeMapPin();
       var io = new IntersectionObserver(function (entries) {
         mapInView = entries[0] && entries[0].isIntersecting;
         if (mapInView) onScroll();
-        else if (waveMap) {
-          var rr = waveMap.getBoundingClientRect();
-          waveMap.style.setProperty("--map-progress", rr.top >= 0 ? "0" : "1");
+        else if (waveMap && wavePin) {
+          var rr = wavePin.getBoundingClientRect();
+          mapTarget = rr.top >= 0 ? 0 : 1;
+          if (!motion) {
+            mapShown = mapTarget;
+            waveMap.style.setProperty("--map-progress", String(mapTarget));
+          } else if (!mapLerpRaf) {
+            mapLerpRaf = requestAnimationFrame(tickMapLerp);
+          }
         }
       }, { threshold: 0, rootMargin: "0px" });
-      io.observe(map);
+      io.observe(wavePin || map);
     }
 
     document.querySelectorAll(".milestone.is-thunderclap").forEach(function (el) {

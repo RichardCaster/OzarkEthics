@@ -2922,7 +2922,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 .has-zigzag .node-off, .has-zigzag .node-resume { opacity: 0 !important; }
 
 /* While the winding rail measures content, ignore reveal offsets. */
-.rail-measuring .milestone *, .rail-measuring .timeline-context * { transform: none !important; transition: none !important; }
+.rail-measuring .milestone *:not(.plate-bulletin), .rail-measuring .timeline-context * { transform: none !important; transition: none !important; }
 
 /* Mobile: keep every beat clear of the left rail gutter. */
 @media (max-width: 900px) {
@@ -4119,6 +4119,12 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
   transform: rotate(1.15deg);
   transform-origin: 50% 50%;
 }
+/* Keep the reveal fade, but don't ease the tilt — rail rebuilds used to untilt it for 1s. */
+.fx #baxter-bulletin-2009 .plate-bulletin {
+  transition:
+    opacity 0.9s var(--ease-out),
+    box-shadow 0.8s ease;
+}
 #baxter-bulletin-2009 .plate-bulletin img {
   width: 420px;
   max-width: 100%;
@@ -4385,3 +4391,18 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 .fx #tea-party-wave-november.is-revealed .ark-map.is-map-scroll .ark-counties-base .county-baxter { fill: #4a74a3; }
 .fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county { fill: #3d6490; }
 .fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county-baxter { fill: #4a74a3; }
+
+/* Nov 2010 map: pin while the blue-to-red fill travels ~1.75 viewport heights. */
+#tea-party-wave-november .map-pin {
+  position: relative;
+  display: block;
+}
+#tea-party-wave-november .map-pin .plate-arkansas-wave {
+  position: sticky;
+  top: calc(var(--site-header, 5.4rem) + 0.6rem);
+  z-index: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  #tea-party-wave-november .map-pin { min-height: 0 !important; }
+  #tea-party-wave-november .map-pin .plate-arkansas-wave { position: static; }
+}
