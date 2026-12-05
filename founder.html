@@ -18,6 +18,11 @@
     if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
       document.documentElement.classList.add("fx");
     }
+    /* If founder.js never runs (blocked, error, or rAF never fires), still reveal the opening. */
+    window.setTimeout(function () {
+      var w = document.querySelector(".timeline-welcome");
+      if (w) w.classList.add("is-lit");
+    }, 1500);
   </script>
   <script src="founder.js" defer onerror="document.documentElement.classList.remove('fx')"></script>
 </head>
@@ -60,26 +65,33 @@
           </blockquote>
           <h2 id="timeline-title" class="welcome-title">A lifetime of public service</h2>
           </div>
-          <div class="welcome-descent" aria-hidden="true">
+        </div>
+
+        <!-- Narrative lead-in. Wording is Richard’s; do not invent details. -->
+        <div class="timeline-preamble" id="timeline-preamble">
+          <p class="preamble-line" style="--d:0">Richard Caster is 17.</p>
+          <p class="preamble-line" style="--d:1">He had already served as president of the Baxter County Teenage Republicans, and trained under Morton Blackwell at the Leadership Institute in Washington D.C.</p>
+          <p class="preamble-line" style="--d:2">He was ready to turn the tide.</p>
+        </div>
+
+        <!-- The gold line begins at the 2008 origin, the first milestone on the rail. -->
+        <div class="timeline-run">
+          <div class="preamble-entry" id="year-2008">
+            <div class="origin-year-col">
+              <p class="year-big">2008</p>
+            </div>
             <div class="timeline-origin">
               <svg class="pine" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.5 L21 14.5 H16.5 L22.5 24.5 H13.5 V34.5 H10.5 V24.5 H1.5 L7.5 14.5 H3 Z"/></svg>
             </div>
+            <div class="preamble-entry-copy">
+              <h3 class="preamble-entry-title">The Leadership Institute</h3>
+              <p class="preamble-entry-line">Patrick Calhoun Leadership Scholarship. A week in Washington, D.C., studying under Morton Blackwell.</p>
+            </div>
           </div>
-        </div>
 
-        <!-- Narrative preamble: replaces the 2002 and 2008 milestone cards and the old Democrat-control Interlude. Wording is Richard’s; do not invent details. No photos (the old cards used placeholder illustrations only). -->
-        <div class="timeline-preamble" id="timeline-preamble">
-          <p class="preamble-line" style="--d:0">Arkansas was a Democrat-controlled blue state.</p>
-          <p class="preamble-line" style="--d:1">Richard’s home county was completely controlled by Democrats.</p>
-          <p class="preamble-line" style="--d:2">Both U.S. senators were Democrats, Blanche Lincoln and Mark Pryor.</p>
-          <p class="preamble-line preamble-beat" style="--d:3">In 2002, at 12 years old, Richard was elected president of the Baxter County Teenage Republicans.</p>
-          <p class="preamble-line preamble-beat" style="--d:4">In 2008, he was awarded the Patrick Calhoun Leadership Scholarship and sent to Washington, D.C. for a week to study under Morton Blackwell at the Leadership Institute.</p>
-        </div>
+          <div class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></div>
 
-        <!-- The line: a faint track plus a black fill that grows as you scroll. -->
-        <div class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></div>
-
-        <ol class="timeline" id="timeline">
+          <ol class="timeline" id="timeline">
           <!--
             ┌─────────────────────────────────────────────────────────────┐
             │ HOW TO ADD A MILESTONE                                       │
@@ -88,18 +100,17 @@
             │   data-year      → the year shown in the sticky indicator     │
             │   .year-big      → the year (add class "is-tbd" if unknown)   │
             │   img src / alt  → photo in assets/founder/ (4:3 works best)  │
-            │   .plate-no      → next Roman numeral                         │
             │   .topic, h3, p  → category, title, story                     │
             │ Optional: <span class="badge sample">Sample</span> in tags.  │
             │ Left/right alternation and numbering are automatic.           │
             └─────────────────────────────────────────────────────────────┘
           -->
 
-          <!-- MILESTONE 1: The Ozark Tea Party — April 15, 2009. First dramatic milestone of the timeline (2002 and 2008 now live in the narrative preamble). Richard organized and founded it. Hero photo: tea-party-2009.jpg. Companion photos (when present): tea-party-2009-crowd.jpg, tea-party-2009-flags.jpg. -->
-          <li class="milestone is-chapter" id="ozark-tea-party" data-year="2009">
+          <!-- MILESTONE 1: The Ozark Tea Party — April 15, 2009. First dramatic milestone after the 2008 origin. Richard organized and founded it. Hero photo: tea-party-2009.jpg. Companion photos (when present): tea-party-2009-crowd.jpg, tea-party-2009-flags.jpg. -->
+          <li class="milestone is-chapter is-thunderclap" id="ozark-tea-party" data-year="2009">
             <div class="milestone-year">
-              <p class="chapter-date"><span class="chapter-md">April 15,</span> <span class="year-big">2009</span></p>
-              <h3 class="chapter-title">Rallying the People</h3>
+              <p class="entry-date">April 15, 2009</p>
+              <h3 class="chapter-title">Richard founds the Ozark Tea Party.</h3>
               <p class="chapter-sub">The Ozark Tea Party</p>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -108,7 +119,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/tea-party-2009.jpg" width="528" height="352" loading="eager" alt="Richard Caster speaking to the crowd at the first Ozark Tea Party, Mountain Home town square, April 15, 2009">
                 </div>
-                <figcaption><span class="plate-no">Plate I</span> The first Ozark Tea Party — Mountain Home, April 15, 2009.</figcaption>
+                <figcaption>The first Ozark Tea Party — Mountain Home, April 15, 2009.<span class="caption-support">Nearly one in six citizens of Mountain Home, Arkansas attended the inaugural Ozark Tea Party.</span></figcaption>
               </figure>
               <div class="chapter-stat">
                 <div class="stat-callout">
@@ -147,7 +158,7 @@
                   </figure>
                 </div>
                 <div class="story story-continued">
-                  <p>Soon the Ozark Tea Party grew into one of the largest political organizations in the State of Arkansas. Richard began traveling the state, calling the people to remember the principles and ideals of the American founding.</p>
+                  <p><span class="story-emph">Soon the Ozark Tea Party grew into one of the largest political organizations in the State of Arkansas.</span> Richard began traveling the state, calling the people to remember the principles and ideals of the American founding.</p>
                 </div>
                 <figure class="plate plate-yaf">
                   <div class="plate-mat">
@@ -163,7 +174,7 @@
 
           <!-- MILESTONE 4: The Blessings of Liberty (July 2009). Hosting began on Mountain Talk 97.1 FM (“Responsible Conservative Radio”); a ten-year career in conservative talk radio. Photos: blessings-of-liberty.jpg, blessings-of-liberty-mountain-talk.jpg. -->
           <li class="milestone" id="blessings-of-liberty" data-year="July 2009">
-            <div class="milestone-year"><span class="year-big is-era">July 2009</span></div>
+            <div class="milestone-year"><p class="entry-date">July 2009</p></div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-radio">
               <div class="radio-diptych">
@@ -171,7 +182,7 @@
                   <div class="plate-mat">
                     <img src="assets/founder/blessings-of-liberty.jpg" width="550" height="366" loading="lazy" alt="Richard Caster in the radio studio, host of The Blessings of Liberty">
                   </div>
-                  <figcaption><span class="plate-no">Plate II</span></figcaption>
+                  
                 </figure>
                 <figure class="plate plate-photo plate-mountain-talk">
                   <div class="plate-mat">
@@ -181,15 +192,16 @@
               </div>
               <div class="story">
                 <p class="story-tags"><span class="topic">On the Air</span></p>
-                <h3>The Blessings of Liberty</h3>
+                <h3>The Voice of the Ozarks</h3>
+                <p class="story-sub">A Decade of Radio.</p>
                 <p>Richard soon began hosting “The Blessings of Liberty” on Mountain Talk 97.1 FM, “Responsible Conservative Radio,” and his ten-year career in conservative talk radio began in full swing.</p>
               </div>
             </article>
           </li>
 
           <!-- MILESTONE 6: Spring 2010 (title may be supplied later). Merged with the earlier "Running for Office" item. The title "The Tea Party Wave" now belongs to the November 2010 milestone. Known so far: by March 2010 the Ozark Tea Party had become one of the largest and most influential political organizations in the South; that same month he announced his candidacy for Justice of the Peace, District 2, on the Baxter County Quorum Court. Also: more than 5,000 attended the April 15, 2010 Ozark Tea Party at the Baxter County Fairgrounds. More story may follow. Photos: tea-party-wave-2010.jpg, tea-party-wave-billboard.jpg; badge: jp-district-2-logo.png. -->
-          <li class="milestone" id="tea-party-wave" data-year="2010">
-            <div class="milestone-year"><span class="year-big">2010</span></div>
+          <li class="milestone is-thunderclap" id="tea-party-wave" data-year="2010">
+            <div class="milestone-year"><p class="entry-date">2010</p></div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-wave">
               <div class="wave-diptych">
@@ -197,7 +209,7 @@
                   <div class="plate-mat">
                     <img src="assets/founder/tea-party-wave-2010.jpg" width="720" height="540" loading="lazy" alt="Supporters at an outdoor rally hold a Richard Caster for JP District 2 campaign sign, 2010">
                   </div>
-                  <figcaption><span class="plate-no">Plate III</span> Justice of the Peace, District 2, 2010.</figcaption>
+                  <figcaption>Justice of the Peace, District 2, 2010.</figcaption>
                 </figure>
                 <figure class="plate plate-photo">
                   <div class="plate-mat">
@@ -212,7 +224,7 @@
                 </figure>
                 <div class="story">
                   <p class="story-tags"><span class="topic">Public Life</span></p>
-                  <h3>Spring 2010</h3>
+                  <h3>Richard runs for office.</h3>
                   <p>By March 2010, the Ozark Tea Party had become one of the largest and most influential political organizations in the South. That same month, Richard announced his candidacy for Justice of the Peace, District 2, on the Baxter County Quorum Court.</p>
                 </div>
               </div>
@@ -262,14 +274,15 @@
           <!-- MILESTONE 7: This Is Caster Country (May 18, 2010). Won JP District 2 with 75% of the vote against an opponent backed by the entire political establishment of North Central Arkansas. Rack-card photos: jp-rack-card-front-2010.jpg / jp-rack-card-back-2010.jpg (contact lines removed from the back). -->
           <li class="milestone is-result" id="caster-country" data-year="May 18, 2010">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">May 18,</span> <span class="year-big">2010</span></p>
+              <p class="entry-date">May 18, 2010</p>
               <h3 class="result-title">This Is Caster Country</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-result">
               <div class="result-stat-row">
                 <div class="stat-callout result-stat">
-                  <p class="stat-num">75%</p>
+                  <p class="stat-kicker">Richard wins with</p>
+                  <p class="stat-num" data-count="75" data-suffix="%" data-duration="1800" aria-label="75 percent">75%</p>
                   <p class="stat-label">of the vote</p>
                 </div>
                 <div class="story">
@@ -282,7 +295,7 @@
                   <div class="plate-mat">
                     <img src="assets/founder/jp-rack-card-front-2010.jpg" width="720" height="960" loading="lazy" alt="The front of Richard Caster’s 2010 Justice of the Peace, District 2 campaign rack card, held in hand">
                   </div>
-                  <figcaption><span class="plate-no">Plate IV</span> Campaign rack card, 2010 — front.</figcaption>
+                  <figcaption>Campaign rack card, 2010 — front.</figcaption>
                 </figure>
                 <figure class="plate plate-photo">
                   <div class="plate-mat">
@@ -298,73 +311,60 @@
           <!-- MILESTONE 8: The Keynote (July 2010). Invited to give the keynote address to the Republican Party of Arkansas State Convention. Working title; Richard may change it. Video: “Freedom and Liberty” by Richard Caster — not confirmed as the keynote recording. Quotes: Chairman Doyle Webb; Jason Tolbert, journalist. -->
           <li class="milestone" id="the-keynote" data-year="July 2010">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2010</span></p>
+              <p class="entry-date">July 2010</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-keynote">
-              <div class="story">
+<div class="story">
                 <p class="story-tags"><span class="topic">Public Life</span></p>
                 <h3>The Keynote</h3>
                 <p>In July 2010, Richard was invited to give the keynote address to the Republican Party of Arkansas State Convention.</p>
               </div>
-              <figure class="quote-plaque">
-                <span class="quote-mark" aria-hidden="true">“</span>
-                <blockquote>
-                  <p>It’s time we stop, look, and listen to the future of our Party.</p>
-                  <footer>
-                    <span class="epigraph-rule" aria-hidden="true"></span>
-                    <cite>— Chairman Doyle Webb, Republican Party of Arkansas</cite>
-                  </footer>
-                </blockquote>
-              </figure>
-              <figure class="quote-clipping">
-                <blockquote>
-                  <p>Caster delivered perhaps the best speech of the convention.</p>
-                  <footer>
-                    <cite>— Jason Tolbert, journalist</cite>
-                  </footer>
-                </blockquote>
-              </figure>
-              <div class="story story-continued">
-                <p>Richard continued traveling the state heading into the election, making sure his fellow Arkansans knew the stakes of this important election.</p>
-              </div>
-              <!-- Traveling-the-state photos; years unconfirmed, placed here until Richard dates them. -->
-              <div class="travel-bridge">
-                <figure class="plate plate-photo plate-peggy">
-                  <div class="plate-mat">
-                    <img src="assets/founder/peggy-grande.jpg" width="334" height="381" loading="lazy" alt="Richard Caster and Peggy Grande, Ronald Reagan’s personal assistant, speaking together at an Ozark Tea Party in Mountain Home, Arkansas">
-                  </div>
-                  <figcaption>Richard and Peggy Grande, Ronald Reagan’s personal assistant, speaking together at an Ozark Tea Party in Mountain Home, Arkansas.</figcaption>
-                </figure>
-                <figure class="plate plate-photo plate-south-ark">
-                  <div class="plate-mat">
-                    <img src="assets/founder/southern-arkansas-speaking.jpg" width="480" height="720" loading="lazy" alt="Richard Caster speaking at a podium in southern Arkansas">
-                  </div>
-                  <figcaption>Richard speaking in southern Arkansas.</figcaption>
-                </figure>
-                <figure class="plate plate-photo plate-eldorado">
-                  <div class="plate-mat">
-                    <img src="assets/founder/podium-flag-2010.jpg" width="438" height="649" loading="lazy" alt="Richard Caster at a wooden podium beside an American flag, speaking to a group of Democrats in El Dorado, Arkansas">
-                  </div>
-                  <figcaption>Richard was invited to speak to a group of Democrats in El Dorado, Arkansas.</figcaption>
-                </figure>
-              </div>
-              <figure class="exhibit-screen">
+<figure class="exhibit-screen">
                 <a class="video-facade" href="https://www.youtube.com/watch?v=mDyT39aGAiU" data-youtube="mDyT39aGAiU">
                   <img src="assets/founder/freedom-and-liberty-thumb.jpg" width="1280" height="720" alt="Play “Freedom and Liberty” by Richard Caster">
                   <span class="play-btn" aria-hidden="true"></span>
                   <span class="visually-hidden">Play “Freedom and Liberty” by Richard Caster</span>
                 </a>
-                <figcaption><span class="plate-no">Plate V</span> “Freedom and Liberty” — Richard Caster</figcaption>
+                <figcaption>“Freedom and Liberty” — Richard Caster</figcaption>
               </figure>
-              <p class="video-fallback"><a href="https://www.youtube.com/watch?v=mDyT39aGAiU">Watch “Freedom and Liberty” on YouTube</a></p>
-            </article>
+<p class="video-fallback"><a href="https://www.youtube.com/watch?v=mDyT39aGAiU">Watch “Freedom and Liberty” on YouTube</a></p>
+<figure class="quote-plaque">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  <p>It’s time we stop, look, and listen to the future of our Party.</p>
+                  <footer>
+                    <span class="epigraph-rule" aria-hidden="true"></span>
+                    <cite>— Doyle Webb, Chairman, Republican Party of Arkansas</cite>
+                  </footer>
+                </blockquote>
+              </figure>
+<figure class="quote-clipping">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  <p>Caster delivered perhaps the best speech of the convention.</p>
+                  <footer>
+                    <span class="epigraph-rule" aria-hidden="true"></span>
+                    <cite>— Jason Tolbert, journalist</cite>
+                  </footer>
+                </blockquote>
+              </figure>
+<div class="story story-continued">
+                <p>Richard continued traveling the state heading into the election, making sure his fellow Arkansans knew the stakes of this important election.</p>
+              </div>
+<!-- Traveling-the-state photos; years unconfirmed, placed here until Richard dates them. -->
+              <div class="travel-bridge">
+                <figure class="plate plate-photo plate-peggy">
+                  <div class="plate-mat">
+                    <img src="assets/founder/peggy-grande.jpg" width="334" height="381" loading="lazy" alt="Richard Caster and Peggy Grande, Ronald Reagan’s personal assistant, speaking together at an Ozark Tea Party in Mountain Home, Arkansas">
+                  </div>
+</article>
           </li>
 
           <!-- MILESTONE 9: The Tea Party Wave (November 2010). Senator Blanche Lincoln lost her seat to John Boozman (now Sen. John Boozman). Payoff to the earlier Democrat-control interlude. Do not claim a Baxter County sweep. Map: original SVG from U.S. Census Bureau 2023 Cartographic Boundary Files (public domain), simplified. The all-red fill is symbolic of the wave, not a county-by-county election map. -->
           <li class="milestone" id="tea-party-wave-november" data-year="November 2010">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">November</span> <span class="year-big">2010</span></p>
+              <p class="entry-date">November 2010</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit">
@@ -463,7 +463,7 @@
                     </g>
                   </svg>
                 </div>
-                <figcaption><span class="plate-no">Plate VI</span> Arkansas, November 2010.</figcaption>
+                <figcaption>Arkansas, November 2010.</figcaption>
               </figure>
               <div class="story">
                 <p class="story-tags"><span class="topic">Public Life</span></p>
@@ -477,7 +477,7 @@
           <!-- MILESTONE 10: The Oath (January 2011). Took the oath of office as Justice of the Peace, Baxter County Quorum Court, District 2. Youngest elected official in the history of the state of Arkansas (Arkansas Secretary of State, 2011). Exact age held pending confirmation. Photo: oath-of-office-2011.jpg. Heading is a placeholder. -->
           <li class="milestone" id="the-oath" data-year="January 2011">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">January</span> <span class="year-big">2011</span></p>
+              <p class="entry-date">January 2011</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-oath">
@@ -485,7 +485,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/oath-of-office-2011.jpg" width="720" height="540" loading="lazy" alt="Richard Caster taking the oath of office, right hand raised, holding a Holy Bible, January 2011">
                 </div>
-                <figcaption><span class="plate-no">Plate VII</span> Richard Caster taking the oath of office, January 2011.</figcaption>
+                <figcaption>Richard Caster taking the oath of office, January 2011.</figcaption>
               </figure>
               <div class="story">
                 <p class="story-tags"><span class="topic">Public Life</span></p>
@@ -509,7 +509,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/quorum-court-jp2.jpg" width="960" height="640" loading="lazy" alt="Richard Caster at the dais of the Baxter County Quorum Court, with a nameplate reading Richard Caster, JP District #2">
                 </div>
-                <figcaption><span class="plate-no">Plate VIII</span> Richard serving on the Baxter County Quorum Court, JP District 2.</figcaption>
+                <figcaption>Richard serving on the Baxter County Quorum Court, JP District 2.</figcaption>
               </figure>
               <div class="service-lede">
                 <p>While serving on the Baxter County Quorum Court, Richard successfully defeated every tax increase brought before the court. With a Democrat county executive, he led the slim Republican majority to keep the size and scope of government from growing.</p>
@@ -521,7 +521,7 @@
           <!-- MILESTONE 12: The National Flood Insurance Program — Defeated (2012). Richard stopped Baxter County from adopting the NFIP, which would have been the largest increase in government control in the county’s history. Proponents promised cheaper flood insurance rates. Over six months of town halls and community debate, he made the case that federalizing the county’s prized waterways for cheap insurance was not worth the price of its liberties. Vote: original 10–1 in favor (Richard the lone nay) flipped to 10–1 against. -->
           <li class="milestone is-sub" id="nfip-defeated" data-year="2012">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-big">2012</span></p>
+              <p class="entry-date">2012</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-nfip">
@@ -562,7 +562,7 @@
             <circle class="seat seat-aye" cx="446" cy="186" r="9"/>
             <text class="seat-name" x="46" y="210" text-anchor="middle">Richard</text>
           </svg>
-                <figcaption id="nfip-vote-caption"><span class="plate-no">Plate IX</span> The Quorum Court vote, 2012: 10–1 in favor, with Richard the lone nay, flipped to 10–1 against.</figcaption>
+                <figcaption id="nfip-vote-caption">The Quorum Court vote, 2012: 10–1 in favor, with Richard the lone nay, flipped to 10–1 against.</figcaption>
               </figure>
             </article>
           </li>
@@ -570,7 +570,7 @@
           <!-- MILESTONE 13: Vote Against the Garbage Tax! (October 9, 2012). Richard led the campaign against what he coined "The Garbage Tax." Democrats forced a vote on a proposed 3/8-cent sales tax to buy the NABORS Landfill that would have put the county more than $20 million in debt (not $30M). Use "mismanaged," not "corrupt." On October 9, 2012, Baxter County voters rejected the tax by a 4-to-1 margin (Harrison Daily Times, October 12, 2012). Photos: garbage-tax-booth-2012.jpg, garbage-tax-yard-sign-2012.jpg. Replaces the earlier Garbage Tax placeholder. -->
           <li class="milestone is-result is-win" id="garbage-tax" data-year="October 9, 2012">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">October 9,</span> <span class="year-big">2012</span></p>
+              <p class="entry-date">October 9, 2012</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-garbage-tax exhibit-result">
@@ -591,17 +591,46 @@
                   <div class="plate-mat">
                     <img src="assets/founder/garbage-tax-booth-2012.jpg" width="1195" height="1600" loading="lazy" alt="Campaign booth against the Garbage Tax, with a banner reading Don’t Throw Your Money Away!, Vote Against the Garbage Tax signs for October 9th, patriotic bunting, and a trash can behind a red-draped table">
                   </div>
-                  <figcaption><span class="plate-no">Plate X</span> “Don’t Throw Your Money Away!” — a campaign booth against the Garbage Tax.</figcaption>
+                  <figcaption>“Don’t Throw Your Money Away!” — a campaign booth against the Garbage Tax.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-tax-sign">
                   <div class="plate-mat">
                     <img src="assets/founder/garbage-tax-yard-sign-2012.jpg" width="960" height="717" loading="lazy" alt="A red yard sign reading Vote Against the Garbage Tax, Oct. 9th, standing on a lawn beside a Romney Ryan sign">
                   </div>
-                  <figcaption><span class="plate-no">Plate XI</span> “Vote Against the Garbage Tax! Oct. 9th,” beside a Romney Ryan sign.</figcaption>
+                  <figcaption>“Vote Against the Garbage Tax! Oct. 9th,” beside a Romney Ryan sign.</figcaption>
                 </figure>
               </div>
             </article>
             <span class="node node-resume" aria-hidden="true"></span>
+          </li>
+
+          <!-- MILESTONE: 2012 — Richard heads to Iowa. Month not known. Story and photos to come; do not invent details. -->
+          <li class="milestone" id="heads-to-iowa-2012" data-year="2012">
+            <div class="milestone-year">
+              <p class="entry-date">2012</p>
+            </div>
+            <span class="node" aria-hidden="true"></span>
+            <article class="exhibit exhibit-iowa">
+              <div class="story">
+                <h3>Richard heads to Iowa.</h3>
+                <p>After originally publicly supporting Donald Trump in the 2012 Republican primary, Richard traveled to Iowa and worked on Governor Rick Perry's presidential campaign.</p>
+              </div>
+              <figure class="plate plate-photo plate-anita">
+                <div class="plate-mat">
+                  <img src="assets/founder/perry-event-handshake.jpg" width="780" height="960" loading="lazy" alt="Richard Caster with Texas First Lady Anita Perry at a Perry for President event, 2012">
+                </div>
+                <figcaption>Richard with First Lady Anita Perry, 2012.</figcaption>
+              </figure>
+              <div class="story story-continued">
+                <p>Richard traveled the state of Iowa speaking on behalf of the campaign and also served as a caucus surrogate for Governor Rick Perry.</p>
+              </div>
+              <figure class="plate plate-photo plate-gov-perry">
+                <div class="plate-mat">
+                  <img src="assets/founder/rick-perry-photo.jpg" width="720" height="480" loading="lazy" alt="Richard Caster with Texas Governor Rick Perry, 2012">
+                </div>
+                <figcaption>Richard and Texas Governor Rick Perry, 2012.</figcaption>
+              </figure>
+            </article>
           </li>
 
           <!-- MILESTONE: Along the Way. Museum-style portrait wall of notable people Richard has met. Years unconfirmed — do not invent dates. Placed after the A Time to Serve group for now. Photos: ben-carson-yaf.jpg (YAF book signing), newt-gingrich-yaf.jpg (YAF). More may follow. -->
@@ -616,13 +645,13 @@
                   <div class="plate-mat">
                     <img src="assets/founder/ben-carson-yaf.jpg" width="1400" height="931" loading="lazy" alt="Richard Caster shaking hands with Dr. Ben Carson at a Young America’s Foundation book signing">
                   </div>
-                  <figcaption><span class="plate-no">Plate XII</span> Richard with Dr. Ben Carson, Young America’s Foundation.</figcaption>
+                  <figcaption>Richard with Dr. Ben Carson, Young America’s Foundation.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-gingrich">
                   <div class="plate-mat">
                     <img src="assets/founder/newt-gingrich-yaf.jpg" width="1004" height="1146" loading="lazy" alt="Richard Caster shaking hands with Speaker Newt Gingrich at Young America’s Foundation">
                   </div>
-                  <figcaption><span class="plate-no">Plate XIII</span> Richard with Speaker Newt Gingrich, Young America’s Foundation.</figcaption>
+                  <figcaption>Richard with Speaker Newt Gingrich, Young America’s Foundation.</figcaption>
                 </figure>
               </div>
             </article>
@@ -631,7 +660,7 @@
           <!-- MILESTONE: A Time to Learn (2013). Richard is accepted to Hillsdale College and earns the personal scholarship of Hillsdale College President Dr. Larry Arnn. He transitions his radio show to The View from Hillsdale (callback to the July 2009 Blessings of Liberty / Mountain Talk 97.1 FM chapter). Photos: hillsdale-central-hall-2013.jpg, view-from-hillsdale-radio.jpg (with frequent guest host Paul Mittermier). This replaces the old 2016 "Graduated from Hillsdale College" placeholder; do not re-add a graduation beat unless Richard supplies it. -->
           <li class="milestone is-chapter is-learn" id="a-time-to-learn" data-year="2013">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-big">2013</span></p>
+              <p class="entry-date">2013</p>
               <h3 class="chapter-title">A Time to Learn</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -641,13 +670,13 @@
                   <div class="plate-mat">
                     <img src="assets/founder/hillsdale-central-hall-2013.jpg" width="643" height="960" loading="lazy" alt="Richard Caster seated in front of the clock tower of Central Hall at Hillsdale College">
                   </div>
-                  <figcaption><span class="plate-no">Plate XIV</span> Richard at Hillsdale College, Central Hall.</figcaption>
+                  <figcaption>Richard at Hillsdale College, Central Hall.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-view-hillsdale">
                   <div class="plate-mat">
                     <img src="assets/founder/view-from-hillsdale-radio.jpg" width="960" height="720" loading="lazy" alt="Richard Caster and frequent guest host Paul Mittermier behind a chrome studio microphone, on the air for The View from Hillsdale">
                   </div>
-                  <figcaption><span class="plate-no">Plate XV</span> Richard on the air for The View from Hillsdale with frequent guest host Paul Mittermier.</figcaption>
+                  <figcaption>Richard on the air for The View from Hillsdale with frequent guest host Paul Mittermier.</figcaption>
                 </figure>
               </div>
               <div class="story">
@@ -661,7 +690,7 @@
           <!-- MILESTONE: 2014 (placeholder title; Richard may supply one). Even from Hillsdale’s campus, he continued to lead the conservative movement in Arkansas, recruiting and campaigning for candidates running in the Republican primary. The general story does not list other candidates. Photo: flippo-campaign-2014.jpg — campaigning for Scott Flippo for the Arkansas Senate; Senator Flippo defeated liberal Republican John Burris. Title may still follow. -->
           <li class="milestone" id="from-hillsdale-2014" data-year="2014">
             <div class="milestone-year">
-              <span class="year-big">2014</span>
+              <p class="entry-date">2014</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-2014">
@@ -669,7 +698,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/flippo-campaign-2014.jpg" width="405" height="540" loading="lazy" alt="Richard Caster speaking from a truck stage on a town square, behind a Scott Flippo State Senate sign">
                 </div>
-                <figcaption><span class="plate-no">Plate XVI</span> Richard campaigning for insurgent candidate Scott Flippo for the Arkansas Senate. Senator Flippo went on to defeat liberal Republican John Burris.</figcaption>
+                <figcaption>Richard campaigning for insurgent candidate Scott Flippo for the Arkansas Senate. Senator Flippo went on to defeat liberal Republican John Burris.</figcaption>
               </figure>
               <div class="story">
                 <p class="story-tags"><span class="topic">Public Life</span></p>
@@ -682,7 +711,7 @@
           <!-- MILESTONE: May 2016 — The Ethics of Aristotle (working title; Richard suggested this or a placeholder). Graduated from Hillsdale College with a degree in Political Economy; studied Aristotle’s Ethics directly under Dr. Arnn; senior thesis under the late, great Dr. Mickey Craig. Photos: hillsdale-graduation-2016.jpg (with his parents Ron and Mary Ann Caster) and graduation-amy-2016.jpg (with fellow classmate and now wife Amy Brenninkmeyer Caster), shown as a diptych that foreshadows the 2017 Marriage milestone. This is the supplied graduation beat (the old undated 2016 placeholder was removed earlier). -->
           <li class="milestone" id="the-ethics-of-aristotle" data-year="May 2016">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">May</span> <span class="year-big">2016</span></p>
+              <p class="entry-date">May 2016</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-grad">
@@ -691,13 +720,13 @@
                   <div class="plate-mat">
                     <img src="assets/founder/hillsdale-graduation-2016.jpg" width="480" height="640" loading="lazy" alt="Richard Caster in cap and gown holding his Hillsdale College diploma, standing with his parents, Ron and Mary Ann Caster">
                   </div>
-                  <figcaption><span class="plate-no">Plate XVII</span> Richard with his parents, Ron and Mary Ann Caster.</figcaption>
+                  <figcaption>Richard with his parents, Ron and Mary Ann Caster.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-graduation-amy">
                   <div class="plate-mat">
                     <img src="assets/founder/graduation-amy-2016.jpg" width="840" height="840" loading="lazy" alt="Richard Caster and Amy Brenninkmeyer Caster in caps and gowns at Hillsdale College commencement">
                   </div>
-                  <figcaption><span class="plate-no">Plate XVIII</span> Richard with his fellow classmate and now wife, Amy Brenninkmeyer Caster.</figcaption>
+                  <figcaption>Richard with his fellow classmate and now wife, Amy Brenninkmeyer Caster.</figcaption>
                 </figure>
               </div>
               <div class="story">
@@ -711,7 +740,7 @@
           <!-- MILESTONE: September 2016 — Homecoming. Richard returns to Mountain Home, Arkansas, and is immediately elected Chairman of the Baxter County Republican Committee. Photo: homecoming-fnbc-sign-2016.jpg (FNBC Community Bankers sign, "Welcome Richard Caster"). -->
           <li class="milestone is-result is-homecoming" id="homecoming" data-year="September 2016">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">September</span> <span class="year-big">2016</span></p>
+              <p class="entry-date">September 2016</p>
               <h3 class="result-title">Homecoming</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -720,7 +749,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/homecoming-fnbc-sign-2016.jpg" width="720" height="960" loading="lazy" alt="An FNBC Community Bankers LED sign at dusk reading Welcome Richard Caster, beside his photograph">
                 </div>
-                <figcaption><span class="plate-no">Plate XIX</span> A hometown welcome.</figcaption>
+                <figcaption>A hometown welcome.</figcaption>
               </figure>
               <div class="homecoming-copy">
                 <div class="title-card" aria-hidden="true">
@@ -739,7 +768,7 @@
           <!-- MILESTONE: Marriage — January 7, 2017. Richard marries his college sweetheart, Amy Brenninkmeyer, at the Cathedral Basilica of St. Augustine in St. Augustine, Florida. Photo: wedding-2017.jpg. Quiet, reverent hero treatment (no stat, no count-up). -->
           <li class="milestone is-result is-reverent" id="marriage" data-year="January 7, 2017">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">January 7,</span> <span class="year-big">2017</span></p>
+              <p class="entry-date">January 7, 2017</p>
               <h3 class="result-title">A Covenant</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -748,7 +777,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/wedding-2017.jpg" width="1240" height="1241" loading="lazy" alt="Richard and Amy Caster, newly married, walking arm in arm down the aisle of the Cathedral Basilica of St. Augustine, the gold altar behind them">
                 </div>
-                <figcaption><span class="plate-no">Plate XX</span> Richard and Amy Caster, January 7, 2017.</figcaption>
+                <figcaption>Richard and Amy Caster, January 7, 2017.</figcaption>
               </figure>
               <div class="wedding-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -761,11 +790,19 @@
           <!-- MILESTONE: September 2017 — Arkansas Business 20 in Their 20s. No photo. Link to the Arkansas Business profile; no details taken from the article. Title is a working title. -->
           <li class="milestone is-result" id="arkansas-business-2017" data-year="September 2017">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">September</span> <span class="year-big">2017</span></p>
+              <p class="entry-date">September 2017</p>
               <h3 class="result-title">20 in Their 20s</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-ab20">
+              <div class="ab20-lockup">
+                <img class="ab20-wordmark" src="assets/founder/arkansas-business-logo.svg" width="280" height="27" alt="Arkansas Business">
+                <figure class="ab20-plaque">
+                  <div class="ab20-plaque-inner">
+                    <img src="assets/founder/ab-20-in-their-20s-logo.jpg" width="647" height="552" loading="lazy" alt="Arkansas Business 20 in Their 20s logo">
+                  </div>
+                </figure>
+              </div>
               <div class="wedding-text ab20-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
                 <p>Richard is inducted into Arkansas Business 20 in Their 20s.</p>
@@ -778,7 +815,7 @@
           <!-- MILESTONE: July 2018 — Independence Day at the White House (July 4, 2018, confirmed). Photo: white-house-july4.jpg. Title is a placeholder. -->
           <li class="milestone" id="white-house-2018" data-year="July 2018">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2018</span></p>
+              <p class="entry-date">July 2018</p>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-whitehouse">
@@ -786,7 +823,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/white-house-july4.jpg" width="720" height="960" loading="lazy" alt="Richard and Amy Caster on the South Lawn of the White House at an Independence Day celebration, July 4, 2018">
                 </div>
-                <figcaption><span class="plate-no">Plate XXI</span> Richard and Amy celebrating Independence Day at the White House, July 4, 2018.</figcaption>
+                <figcaption>Richard and Amy celebrating Independence Day at the White House, July 4, 2018.</figcaption>
               </figure>
             </article>
           </li>
@@ -794,7 +831,7 @@
           <!-- MILESTONE: December 13, 2018 — A Son. Birth of Richard and Amy's first son, Luke Anthony Stephen Caster. Photo: luke-birth-2018.jpg. Warm, quiet treatment. -->
           <li class="milestone is-result is-reverent is-warm" id="a-son" data-year="December 13, 2018">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">December 13,</span> <span class="year-big">2018</span></p>
+              <p class="entry-date">December 13, 2018</p>
               <h3 class="result-title">A Son</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -803,7 +840,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/luke-birth-2018.jpg" width="720" height="960" loading="lazy" alt="Richard Caster seated on a couch, holding his newborn son, Luke">
                 </div>
-                <figcaption><span class="plate-no">Plate XXII</span> Richard with his first son, Luke Anthony Stephen Caster, born December 13, 2018.</figcaption>
+                <figcaption>Richard with his first son, Luke Anthony Stephen Caster, born December 13, 2018.</figcaption>
               </figure>
               <div class="wedding-text son-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -816,23 +853,23 @@
           <!-- MILESTONE: May 30, 2020 — Trump Delegate. Elected to represent Arkansas at the RNC as a Trump Delegate; his second RNC (first in 2012). Romney wording ("loser liberal") confirmed by Richard. Replaces the old "Speaking at the Republican Convention (2012)" placeholder. -->
           <li class="milestone is-result" id="trump-delegate-2020" data-year="May 30, 2020">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">May 30,</span> <span class="year-big">2020</span></p>
+              <p class="entry-date">May 30, 2020</p>
               <h3 class="result-title">Trump Delegate</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-delegate">
               <figure class="plate plate-photo plate-delegate-card">
                 <div class="plate-mat"><img src="assets/founder/delegate-card-2020.jpg" width="960" height="960" loading="lazy" alt="Campaign card: Richard Caster holding his young son Luke above the words Richard Caster For Delegate, Trump Supporter Since 2011"></div>
-                <figcaption><span class="plate-no">Plate XXIII</span> Richard and Luke on his 2020 delegate campaign card.</figcaption>
+                <figcaption>Richard and Luke on his 2020 delegate campaign card.</figcaption>
               </figure>
               <div class="delegate-photos">
                 <figure class="plate plate-photo plate-delegate-collage">
                   <div class="plate-mat"><img src="assets/founder/delegate-collage-2020.jpg" width="960" height="960" loading="lazy" alt="Collage from the 2020 delegate race: Richard in a Make America Great Again hat and a Hail to the Chief apron serving doughnuts; Richard with a supporter; Richard with other candidates holding campaign signs, his reading Richard Caster For Delegate"></div>
-                  <figcaption><span class="plate-no">Plate XXIV</span> On the trail for the 2020 delegate race.</figcaption>
+                  <figcaption>On the trail for the 2020 delegate race.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-sanders">
                   <div class="plate-mat"><img src="assets/founder/sarah-huckabee-sanders.jpg" width="720" height="960" loading="lazy" alt="Richard Caster standing with Sarah Huckabee Sanders at an event"></div>
-                  <figcaption><span class="plate-no">Plate XXV</span> Richard with the Governor of Arkansas, Sarah Huckabee Sanders.</figcaption>
+                  <figcaption>Richard with the Governor of Arkansas, Sarah Huckabee Sanders.</figcaption>
                 </figure>
               </div>
               <div class="wedding-text delegate-text">
@@ -846,14 +883,14 @@
           <!-- MILESTONE: July 2020 — Trump Boat Parade. Richard led and spoke at the largest Trump Boat Parade in Arkansas. Photo: trump-boat-parade-2020.jpg. Title is a working title. -->
           <li class="milestone is-result" id="trump-boat-parade-2020" data-year="July 2020">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2020</span></p>
+              <p class="entry-date">July 2020</p>
               <h3 class="result-title">The Boat Parade</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-boat">
               <figure class="plate plate-photo plate-boat">
                 <div class="plate-mat"><img src="assets/founder/trump-boat-parade-2020.jpg" width="719" height="720" loading="lazy" alt="Richard Caster in a Make America Great Again hat on a pontoon boat flying an American flag and a Trump 2020 flag"></div>
-                <figcaption><span class="plate-no">Plate XXVI</span> Leading the Trump Boat Parade, July 2020.</figcaption>
+                <figcaption>Leading the Trump Boat Parade, July 2020.</figcaption>
               </figure>
               <div class="wedding-text boat-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -866,14 +903,14 @@
           <!-- MILESTONE: October 31, 2020 — Halloween rally. Richard spoke at a Trump rally on Halloween. Photo: halloween-trump-rally-2020.jpg (collage). Title is a working title. -->
           <li class="milestone is-result" id="halloween-rally-2020" data-year="October 31, 2020">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">October 31,</span> <span class="year-big">2020</span></p>
+              <p class="entry-date">October 31, 2020</p>
               <h3 class="result-title">Halloween Rally</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-halloween">
               <figure class="plate plate-photo plate-halloween">
                 <div class="plate-mat"><img src="assets/founder/halloween-trump-rally-2020.jpg" width="960" height="960" loading="lazy" alt="Collage: Richard Caster in a Woody cowboy costume speaking into a microphone beside a Trump 2020 flag; a semi-trailer painted Trump 2020, Keep America Great; a parking lot lined with trucks flying Trump flags"></div>
-                <figcaption><span class="plate-no">Plate XXVII</span> Halloween at a Trump rally, October 31, 2020.</figcaption>
+                <figcaption>Halloween at a Trump rally, October 31, 2020.</figcaption>
               </figure>
               <div class="wedding-text halloween-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -886,14 +923,14 @@
           <!-- MILESTONE: Spring 2021 — First Vice Chair, First District Republican Party of Arkansas. Photo: district-one-crawford-2021.jpg (District One event, Congressman Rick Crawford speaking). Title is a working title. -->
           <li class="milestone is-result" id="first-vice-chair-2021" data-year="Spring 2021">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">Spring</span> <span class="year-big">2021</span></p>
+              <p class="entry-date">Spring 2021</p>
               <h3 class="result-title">First Vice Chair</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-district-one">
               <figure class="plate plate-photo plate-crawford">
                 <div class="plate-mat"><img src="assets/founder/district-one-crawford-2021.jpg" width="770" height="960" loading="lazy" alt="Congressman Rick Crawford speaks into a microphone at a District One event while Richard Caster sits at the dais behind him, beneath a screen reading Rick Crawford, U.S. House of Representatives"></div>
-                <figcaption><span class="plate-no">Plate XXVIII</span> Richard seated at the dais behind Congressman Rick Crawford.</figcaption>
+                <figcaption>Richard seated at the dais behind Congressman Rick Crawford.</figcaption>
               </figure>
               <div class="wedding-text district-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -906,7 +943,7 @@
           <!-- MILESTONE: November 15, 2021 — A Second Son. Richard and Amy welcome their second son, Jacob Thomas Caster. Photo: jacob-birth-2021.jpg (source 2048x1536, downsized to 1024x768). Echoes the Luke 2018 treatment. Title is a working title. -->
           <li class="milestone is-result is-reverent is-warm" id="a-second-son" data-year="November 15, 2021">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">November 15,</span> <span class="year-big">2021</span></p>
+              <p class="entry-date">November 15, 2021</p>
               <h3 class="result-title">A Second Son</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -915,7 +952,7 @@
                 <div class="plate-mat">
                   <img src="assets/founder/jacob-birth-2021.jpg" width="1024" height="768" loading="lazy" alt="Richard Caster smiling in a recliner, holding his toddler son Luke and his newborn son Jacob">
                 </div>
-                <figcaption><span class="plate-no">Plate XXIX</span> Richard with Luke and newborn Jacob.</figcaption>
+                <figcaption>Richard with Luke and newborn Jacob.</figcaption>
               </figure>
               <div class="wedding-text son-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -928,7 +965,7 @@
           <!-- MILESTONE: December 2021 — Organizing for Life. Final copy from Richard: Dobbs amicus brief, 321 legislators / 35 states (showstopper stats, count-up like the 80%). Photo: pro-life-2021.jpg (source 1486x991, downsized to 1024x683) — a Students for Life "I Am the Pro-Life Generation" sign before the U.S. Supreme Court. Do NOT claim Richard is pictured. Caption final. Photo is Richard's own; no credit needed. -->
           <li class="milestone is-result" id="organizing-for-life-2021" data-year="December 2021">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">December</span> <span class="year-big">2021</span></p>
+              <p class="entry-date">December 2021</p>
               <h3 class="result-title">Organizing for Life</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -949,7 +986,7 @@
               </div>
               <figure class="plate plate-photo plate-life">
                 <div class="plate-mat"><img src="assets/founder/pro-life-2021.jpg" width="1024" height="683" loading="lazy" alt="A hand holds up a Students for Life sign reading I Am the Pro-Life Generation above a crowd in front of the U.S. Supreme Court building"></div>
-                <figcaption><span class="plate-no">Plate XXX</span> Before the U.S. Supreme Court.</figcaption>
+                <figcaption>Before the U.S. Supreme Court.</figcaption>
               </figure>
             </article>
             <span class="node node-resume" aria-hidden="true"></span>
@@ -958,7 +995,7 @@
           <!-- MILESTONE: May 4, 2022 — Claremont Institute. Richard becomes the Jacqueline Lombardi Lincoln Fellow at the Claremont Institute. Image: claremont-lincoln-fellow-2022.jpg (615x640, native) — Claremont logo + seal over a grid of eight portraits, Richard top-left. Do NOT name the other people pictured in the grid. Second photo: john-eastman-claremont.jpg (source 2048x1536, downsized to 1024x768) with Dr. John Eastman. Replaces the old 2022 placeholder. Title is a working title. -->
           <li class="milestone is-result" id="lincoln-fellow-2022" data-year="May 4, 2022">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">May 4,</span> <span class="year-big">2022</span></p>
+              <p class="entry-date">May 4, 2022</p>
               <h3 class="result-title">Lincoln Fellow</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -966,11 +1003,11 @@
               <div class="claremont-photos">
               <figure class="plate plate-photo plate-claremont">
                 <div class="plate-mat"><img src="assets/founder/claremont-lincoln-fellow-2022.jpg" width="615" height="640" loading="lazy" alt="The Claremont Institute logo and seal above a grid of eight portraits of Claremont Institute fellows, with Richard Caster at top left"></div>
-                <figcaption><span class="plate-no">Plate XXXI</span> Richard among notable Claremont Institute fellows.</figcaption>
+                <figcaption>Richard among notable Claremont Institute fellows.</figcaption>
               </figure>
               <figure class="plate plate-photo plate-eastman">
                 <div class="plate-mat"><img src="assets/founder/john-eastman-claremont.jpg" width="1024" height="768" loading="lazy" alt="Richard Caster seated at a long, white-clothed lunch table on a terrace with Dr. John Eastman and other guests"></div>
-                <figcaption><span class="plate-no">Plate XXXII</span> Richard with Dr. John Eastman, President Trump’s election attorney, at the Claremont Institute.</figcaption>
+                <figcaption>Richard with Dr. John Eastman, President Trump’s election attorney, at the Claremont Institute.</figcaption>
               </figure>
               </div>
               <div class="wedding-text claremont-text">
@@ -984,14 +1021,14 @@
           <!-- MILESTONE: October 2022 — Return to Hillsdale. A return visit to Hillsdale College with fellow Claremont fellows Ara Lovitt and Stephen Limbaugh, and Dr. Larry Arnn. Photo: hillsdale-visit-arnn-2022.jpg (source 1536x2048, downsized to 720x960). Copy kept short; no invented details. Title is a working title. -->
           <li class="milestone is-result" id="hillsdale-visit-2022" data-year="October 2022">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">October</span> <span class="year-big">2022</span></p>
+              <p class="entry-date">October 2022</p>
               <h3 class="result-title">Return to Hillsdale</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-hillsdale-visit">
               <figure class="plate plate-photo plate-hillsdale-visit">
                 <div class="plate-mat"><img src="assets/founder/hillsdale-visit-arnn-2022.jpg" width="720" height="960" loading="lazy" alt="Richard Caster standing with three men in a bookshelf-lined office at Hillsdale College"></div>
-                <figcaption><span class="plate-no">Plate XXXIII</span> Richard with Claremont fellows Ara Lovitt and Stephen Limbaugh and Dr. Larry Arnn, on a visit to Hillsdale College, October 2022.</figcaption>
+                <figcaption>Richard with Claremont fellows Ara Lovitt and Stephen Limbaugh and Dr. Larry Arnn, on a visit to Hillsdale College, October 2022.</figcaption>
               </figure>
               <div class="wedding-text hillsdale-visit-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -1004,7 +1041,7 @@
           <!-- MILESTONE: May 12, 2024 — 2024 delegate race. Photos: delegate-brochure-2024-front/inside.jpg. Pull quote is EXACT from Richard (matches the brochure inside panel); attributed to Dr. Larry Arnn, President of Hillsdale College. Note: the brochure reads "Trump Supporter since 2012"; the 2020 card reads "Since 2011" — page copy makes no claim either way. Title is a working title. -->
           <li class="milestone is-result" id="delegate-race-2024" data-year="May 12, 2024">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">May 12,</span> <span class="year-big">2024</span></p>
+              <p class="entry-date">May 12, 2024</p>
               <h3 class="result-title">For Our Kids, For Our Country</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -1016,11 +1053,11 @@
               <div class="brochure-photos">
                 <figure class="plate plate-photo plate-brochure-front">
                   <div class="plate-mat"><img src="assets/founder/delegate-brochure-2024-front.jpg" width="720" height="960" loading="lazy" alt="A hand holds the Richard Caster For Trump Delegate brochure, showing Richard with his family and the words For our kids, For our country"></div>
-                  <figcaption><span class="plate-no">Plate XXXIV</span> The 2024 delegate brochure: For our kids, for our country.</figcaption>
+                  <figcaption>The 2024 delegate brochure: For our kids, for our country.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-brochure-inside">
                   <div class="plate-mat"><img src="assets/founder/delegate-brochure-2024-inside.jpg" width="720" height="960" loading="lazy" alt="The opened delegate brochure, showing a photo of Richard with Dr. Larry Arnn above Arnn’s printed endorsement"></div>
-                  <figcaption><span class="plate-no">Plate XXXV</span> Inside: an endorsement from Dr. Larry Arnn.</figcaption>
+                  <figcaption>Inside: an endorsement from Dr. Larry Arnn.</figcaption>
                 </figure>
               </div>
               <figure class="quote-plaque quote-museum">
@@ -1040,14 +1077,14 @@
           <!-- MILESTONE: July 2024 — Republican National Convention, Milwaukee. Hero: rnc-2024-floor-arkansas-sign.jpg. Gallery: Clint Brown, Megan Basham (source 2048x1536, downsized to 1024x768), Fox News. Title is a working title. -->
           <li class="milestone is-result" id="rnc-2024" data-year="July 2024">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">July</span> <span class="year-big">2024</span></p>
+              <p class="entry-date">July 2024</p>
               <h3 class="result-title">Milwaukee</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-rnc-2024">
               <figure class="plate plate-photo plate-rnc-hero">
                 <div class="plate-mat"><img src="assets/founder/rnc-2024-floor-arkansas-sign.jpg" width="720" height="960" loading="lazy" alt="Richard Caster smiling on the convention floor, holding a tall signed Arkansas delegation sign marked RNC 2024 Milwaukee"></div>
-                <figcaption><span class="plate-no">Plate XXXVI</span> Richard on the floor of the 2024 Republican National Convention with the Arkansas delegation sign.</figcaption>
+                <figcaption>Richard on the floor of the 2024 Republican National Convention with the Arkansas delegation sign.</figcaption>
               </figure>
               <div class="wedding-text rnc-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -1056,15 +1093,15 @@
               <div class="rnc-gallery">
                 <figure class="plate plate-photo plate-rnc-brown">
                   <div class="plate-mat"><img src="assets/founder/rnc-2024-clint-brown.jpg" width="720" height="960" loading="lazy" alt="Richard Caster and Clint Brown standing outside Fiserv Forum beneath a 2024 Republican National Convention banner"></div>
-                  <figcaption><span class="plate-no">Plate XXXVII</span> Richard with fellow Claremont fellow Clint Brown at the 2024 Republican National Convention.</figcaption>
+                  <figcaption>Richard with fellow Claremont fellow Clint Brown at the 2024 Republican National Convention.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-rnc-basham">
                   <div class="plate-mat"><img src="assets/founder/rnc-2024-megan-basham.jpg" width="1024" height="768" loading="lazy" alt="Richard Caster and Megan Basham smiling under a red canopy at the 2024 Republican National Convention"></div>
-                  <figcaption><span class="plate-no">Plate XXXVIII</span> Richard with Megan Basham of The Daily Wire, a fellow Claremont fellow, at the 2024 RNC.</figcaption>
+                  <figcaption>Richard with Megan Basham of The Daily Wire, a fellow Claremont fellow, at the 2024 RNC.</figcaption>
                 </figure>
                 <figure class="plate plate-photo plate-rnc-fox">
                   <div class="plate-mat"><img src="assets/founder/rnc-2024-fox-news.jpg" width="1024" height="628" loading="lazy" alt="A television still from Fox News showing Richard Caster applauding on the convention floor, with the banner Now: Trump headlines final day of RNC"></div>
-                  <figcaption><span class="plate-no">Plate XXXIX</span> Richard on Fox News coverage of the final night of the 2024 RNC.</figcaption>
+                  <figcaption>Richard on Fox News coverage of the final night of the 2024 RNC.</figcaption>
                 </figure>
               </div>
             </article>
@@ -1074,14 +1111,14 @@
           <!-- MILESTONE: December 10, 2024 — CFP® designation. Photo: cfp-celebration-2024.jpg. Title is a working title. -->
           <li class="milestone is-result is-warm" id="cfp-2024" data-year="December 10, 2024">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">December 10,</span> <span class="year-big">2024</span></p>
+              <p class="entry-date">December 10, 2024</p>
               <h3 class="result-title">CFP®</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-cfp">
               <figure class="plate plate-photo plate-cfp">
                 <div class="plate-mat"><img src="assets/founder/cfp-celebration-2024.jpg" width="960" height="957" loading="lazy" alt="Richard Caster in a Hillsdale College sweatshirt lifting his sons Luke and Jacob in front of a window decorated with gold CFP balloons"></div>
-                <figcaption><span class="plate-no">Plate XL</span> Celebrating the CFP® designation with Luke and Jacob.</figcaption>
+                <figcaption>Celebrating the CFP® designation with Luke and Jacob.</figcaption>
               </figure>
               <div class="wedding-text cfp-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -1094,14 +1131,14 @@
           <!-- MILESTONE: January 2025 — Inauguration. Photo: inauguration-liberty-ball-2025.jpg (source 1536x2048, downsized to 720x960) with Dominic Esposito outside the Liberty Ball. Title is a working title. -->
           <li class="milestone is-result" id="inauguration-2025" data-year="January 2025">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">January</span> <span class="year-big">2025</span></p>
+              <p class="entry-date">January 2025</p>
               <h3 class="result-title">The Inauguration</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-inauguration">
               <figure class="plate plate-photo plate-liberty-ball">
                 <div class="plate-mat"><img src="assets/founder/inauguration-liberty-ball-2025.jpg" width="720" height="960" loading="lazy" alt="Richard Caster and Dominic Esposito in tuxedos outside the entrance beneath a sign reading Welcome to the Liberty Ball"></div>
-                <figcaption><span class="plate-no">Plate XLI</span> Richard with Dominic Esposito at the Liberty Ball, January 2025.</figcaption>
+                <figcaption>Richard with Dominic Esposito at the Liberty Ball, January 2025.</figcaption>
               </figure>
               <div class="wedding-text inauguration-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -1114,7 +1151,7 @@
           <!-- MILESTONE: June 2025 — First 5K. Showstopper stat 150+ pounds (count-up, same drama as 80% / 321). Photo: first-5k-2025.jpg (source 1536x2048, compressed hard to 600x800). Do NOT name the friend pictured. Title is a working title. -->
           <li class="milestone is-result is-win" id="first-5k-2025" data-year="June 2025">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">June</span> <span class="year-big">2025</span></p>
+              <p class="entry-date">June 2025</p>
               <h3 class="result-title">The First 5K</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
@@ -1129,7 +1166,7 @@
               </div>
               <figure class="plate plate-photo plate-5k">
                 <div class="plate-mat"><img src="assets/founder/first-5k-2025.jpg" width="600" height="800" loading="lazy" alt="Richard Caster, wearing race bib 387, gives a thumbs-up beside a friend on the grass near the finish arch after a 5K"></div>
-                <figcaption><span class="plate-no">Plate XLII</span> Richard after his first 5K, June 2025.</figcaption>
+                <figcaption>Richard after his first 5K, June 2025.</figcaption>
               </figure>
             </article>
             <span class="node node-resume" aria-hidden="true"></span>
@@ -1138,14 +1175,14 @@
           <!-- MILESTONE: November 2025 — Claremont fundraiser with Dr. Larry Arnn. Photo: claremont-fundraiser-arnn-2025.jpg (source 1536x2048, downsized to 720x960). Title is a working title. -->
           <li class="milestone is-result" id="claremont-fundraiser-2025" data-year="November 2025">
             <div class="milestone-year">
-              <p class="date-lockup"><span class="year-month">November</span> <span class="year-big">2025</span></p>
+              <p class="entry-date">November 2025</p>
               <h3 class="result-title">With Dr. Arnn</h3>
             </div>
             <span class="node" aria-hidden="true"></span>
             <article class="exhibit exhibit-fundraiser">
               <figure class="plate plate-photo plate-fundraiser">
                 <div class="plate-mat"><img src="assets/founder/claremont-fundraiser-arnn-2025.jpg" width="720" height="960" loading="lazy" alt="Richard Caster and Dr. Larry Arnn in black tie in a marble hall"></div>
-                <figcaption><span class="plate-no">Plate XLIII</span> Richard with Dr. Larry Arnn, President of Hillsdale College, at a Claremont Institute fundraiser, November 2025.</figcaption>
+                <figcaption>Richard with Dr. Larry Arnn, President of Hillsdale College, at a Claremont Institute fundraiser, November 2025.</figcaption>
               </figure>
               <div class="wedding-text fundraiser-text">
                 <span class="wedding-rule" aria-hidden="true"></span>
@@ -1164,6 +1201,7 @@
             <a class="end-link finale-cta" href="index.html#articles">Read the Journal</a>
           </li>
         </ol>
+        </div>
       </div>
 
       <!-- Sticky exhibit indicator (decorative, filled in by founder.js) -->
@@ -1193,10 +1231,8 @@
               </div>
             </div>
           </div>
-          <figcaption class="museum-label">
-            <span class="label-title">Richard Caster</span>
-            <span class="label-sub">Founder &amp; Editor · Portrait to come</span>
-          </figcaption>
+          <figcaption class="museum-label"><span class="label-title">Richard Caster</span>
+            <span class="label-sub">Founder &amp; Editor · Portrait to come</span></figcaption>
         </figure>
 
         <div class="hall-text">
