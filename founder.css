@@ -562,14 +562,12 @@
 
 .founder-page .plate img {
   width: 100%;
-  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 .founder-page .plate-photo img {
   width: 100%;
   max-width: 100%;
-  aspect-ratio: auto;
   height: auto;
   object-fit: contain;
   margin-inline: auto;
@@ -1235,7 +1233,6 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
   width: auto;
   max-width: 100%;
   height: auto;
-  aspect-ratio: auto;
   max-height: none;
   object-fit: contain;
   background: #0a0a0a;
@@ -2923,6 +2920,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 
 /* While the winding rail measures content, ignore reveal offsets. */
 .rail-measuring .milestone *:not(.plate-bulletin), .rail-measuring .timeline-context * { transform: none !important; transition: none !important; }
+.rail-restoring .milestone *, .rail-restoring .timeline-context * { transition: none !important; }
 
 /* Mobile: keep every beat clear of the left rail gutter. */
 @media (max-width: 900px) {
@@ -4412,6 +4410,19 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 .fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county-baxter { fill: #4a74a3; }
 
 /* Nov 2010 map: fill is scroll-linked from the map's natural position; no pin. */
+
+/* Lazy photos: reserve each plate's final width up front (these shrink-wrapped
+   to the not-yet-loaded image), so nothing below them jumps when the photo arrives. */
+#halloween-rally-2020 .plate-halloween,
+#organizing-for-life-2021 .plate-life,
+#cfp-2024 .plate-cfp,
+#first-5k-2025 .plate-5k,
+#inauguration-2025 .plate-liberty-ball { width: 100%; }
+@media (max-width: 900px) {
+  .milestone.is-chapter .plate-travel img,
+  .milestone.is-chapter .plate-capitol img,
+  .milestone.is-chapter .plate-yaf img { width: 100%; }
+}
 
 /* Founder soundtrack toggle — small, fixed, out of the way of the year chip. */
 .audio-toggle {
