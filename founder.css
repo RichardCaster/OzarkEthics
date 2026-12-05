@@ -3438,3 +3438,181 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
     padding-right: 1.15rem;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   Opening welcome photo — Richard at the podium, grayscale.
+   Desktop: cinematic presence on the right; quote on a dark
+   veil at left. Face never covered. Reduced motion: static.
+   ═══════════════════════════════════════════════════════════ */
+.welcome-photo {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--origin) + 3.8rem);
+  left: 34%;
+  right: 0;
+  z-index: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.welcome-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 42%;
+  filter: grayscale(1);
+  transform-origin: 86% 44%;
+}
+/* Soft dissolve from the void (crowd side) into Richard on the right. */
+.welcome-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    var(--void) 0%,
+    rgba(11, 14, 12, 0.96) 14%,
+    rgba(11, 14, 12, 0.72) 30%,
+    rgba(11, 14, 12, 0.32) 48%,
+    rgba(11, 14, 12, 0.08) 64%,
+    transparent 78%
+  );
+}
+/* Solid void under the quote so cream text stays at WCAG AAA on #0b0e0c. */
+.timeline-welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(46%, 38rem);
+  background: linear-gradient(to right, var(--void) 78%, rgba(11, 14, 12, 0.85) 90%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+@media (min-width: 901px) {
+  .timeline-welcome {
+    align-items: flex-start;
+  }
+  .timeline-welcome .epigraph,
+  .timeline-welcome .welcome-title,
+  .timeline-welcome .welcome-descent {
+    position: relative;
+    z-index: 2;
+  }
+  .timeline-welcome .epigraph {
+    text-align: left;
+    max-width: min(36rem, 44%);
+    width: min(36rem, 44%);
+    margin: 0;
+  }
+  .timeline-welcome .epigraph footer { align-items: flex-start; }
+  .timeline-welcome .welcome-title { text-align: left; }
+}
+
+/* Slow fade-in + subtle Ken Burns push-in. */
+.fx .welcome-photo img {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 2.6s var(--ease-out), transform 16s cubic-bezier(0.15, 0.35, 0.25, 1);
+}
+.fx .timeline-welcome.is-lit .welcome-photo img,
+.fx .timeline-welcome.is-mid .welcome-photo img {
+  opacity: 1;
+  transform: scale(1);
+}
+.fx .timeline-welcome.is-mid .welcome-photo img {
+  opacity: 0.55;
+  transform: scale(1.05);
+  transition-duration: 0s, 0s;
+}
+
+@media (max-width: 900px) {
+  .timeline-welcome::before { display: none; }
+  .welcome-photo {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1.75rem;
+    order: -1;
+    z-index: 0;
+    pointer-events: auto;
+  }
+  .welcome-photo img {
+    object-position: 86% 40%;
+  }
+  .welcome-photo::after {
+    background: linear-gradient(to top, var(--void) 0%, rgba(11, 14, 12, 0.35) 22%, transparent 48%);
+  }
+  .timeline-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-photo img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Photo lives in .welcome-stage so the gold origin sits fully below it. */
+.timeline-welcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.timeline-welcome .welcome-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 0;
+}
+.welcome-photo {
+  top: 0;
+  bottom: 0;
+  left: 34%;
+  right: 0;
+}
+@media (min-width: 901px) {
+  .timeline-welcome .welcome-stage .epigraph,
+  .timeline-welcome .welcome-stage .welcome-title {
+    position: relative;
+    z-index: 2;
+  }
+}
+@media (max-width: 900px) {
+  .timeline-welcome .welcome-stage { align-items: stretch; flex: 0 0 auto; }
+}
+
+/* Mobile must win over the later desktop photo offsets. */
+@media (max-width: 900px) {
+  .welcome-photo {
+    position: relative !important;
+    top: auto;
+    bottom: auto;
+    left: auto !important;
+    right: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1.75rem;
+  }
+  .welcome-photo img {
+    object-position: 92% 40%;
+  }
+}

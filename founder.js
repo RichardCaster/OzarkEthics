@@ -123,7 +123,7 @@
       ".chapter-title", ".chapter-sub", ".chapter-date", ".chapter-kicker", ".wall-text",
       ".rack-diptych", ".exhibit-screen", ".video-frame", ".quote-plaque",
       ".quote-clipping", ".campaign-badge", ".wave-stat-row", ".chapter-stat",
-      ".result-stat", ".travel-bridge", ".vote-flip", ".service-lede", ".plate-map", ".tax-win", ".portrait-wall", ".title-card", ".homecoming-copy", ".wedding-text", ".preamble-line", ".epigraph", ".welcome-title"
+      ".result-stat", ".travel-bridge", ".vote-flip", ".service-lede", ".plate-map", ".tax-win", ".portrait-wall", ".title-card", ".homecoming-copy", ".wedding-text", ".preamble-line", ".epigraph", ".welcome-title", ".welcome-photo"
     ].join(", ");
 
     function tightBox(el, wrapRect) {
