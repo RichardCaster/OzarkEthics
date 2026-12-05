@@ -262,6 +262,13 @@
     }
 
     var sideSign = 1;
+    var lastSig = "";
+    /* offset* ignores transforms, so this only changes when the layout really moves. */
+    function layoutSig() {
+      var s = wrap.offsetWidth + "x" + wrap.offsetHeight;
+      for (var i = 0; i < milestones.length; i++) s += "," + milestones[i].offsetTop + ":" + milestones[i].offsetHeight;
+      return s;
+    }
 
     function buildPath() {
       ensureSvg();
@@ -415,7 +422,13 @@
         }
       }
       wrap.classList.add("has-zigzag");
+      /* Put transforms back with transitions suspended; otherwise every visible
+         dot, tilt and year label re-animates from flat after each rebuild. */
+      wrap.classList.add("rail-restoring");
       wrap.classList.remove("rail-measuring");
+      void wrap.offsetHeight;
+      wrap.classList.remove("rail-restoring");
+      lastSig = layoutSig();
       cacheMetrics();
     }
 
@@ -622,6 +635,7 @@
       if (lazyBuildTimer) clearTimeout(lazyBuildTimer);
       lazyBuildTimer = setTimeout(function () {
         lazyBuildTimer = 0;
+        if (layoutSig() === lastSig) return;
         scheduleBuild();
       }, 150);
     }
