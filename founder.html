@@ -20,13 +20,44 @@
     }
     /* If founder.js never runs (blocked, error, or rAF never fires), still reveal the opening. */
     window.setTimeout(function () {
+      if (document.documentElement.classList.contains("gate-locked")) return;
       var w = document.querySelector(".timeline-welcome");
       if (w) w.classList.add("is-lit");
     }, 1500);
   </script>
+  <script>
+    /* Entry gate: lock scroll before first paint. Without JS the gate never shows.
+       If founder.js has not taken over within 8s, open the page rather than trap the visitor. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("gate-locked");
+      window.setTimeout(function () {
+        if (window.__founderGate || !root.classList.contains("gate-locked")) return;
+        root.classList.remove("gate-locked");
+        var w = document.querySelector(".timeline-welcome");
+        if (w) w.classList.add("is-lit");
+      }, 8000);
+    }());
+  </script>
   <script src="founder.js" defer onerror="document.documentElement.classList.remove('fx')"></script>
 </head>
 <body id="top" class="founder-page">
+  <div class="entry-gate" id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title">
+    <div class="entry-gate-grain" aria-hidden="true"></div>
+    <div class="entry-gate-inner">
+      <div class="entry-gate-seal-wrap"><img class="entry-gate-seal" src="assets/seal-bluff.png" width="384" height="376" alt=""></div>
+      <p class="entry-gate-kicker">Ozark Ethics</p>
+      <h2 class="entry-gate-title" id="entry-gate-title">Our Founder</h2>
+      <p class="entry-gate-name">Richard Caster</p>
+      <span class="entry-gate-rule" aria-hidden="true"></span>
+      <button type="button" class="entry-gate-enter" id="entry-gate-enter">Enter the Timeline</button>
+      <p class="entry-gate-sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10v4h3l4 3.5V6.5L6.5 10h-3z"/><path d="M15 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M17.4 7a7 7 0 0 1 0 10"/></svg>
+        <span>Best experienced with sound on</span>
+      </p>
+      <button type="button" class="entry-gate-mute" id="entry-gate-mute">Enter without sound</button>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -1272,7 +1303,7 @@
     <p class="footer-copy">© 2026 Ozark Ethics</p>
     <p class="footer-music">“Americana” Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>). Licensed under Creative Commons: By Attribution 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>.</p>
   </footer>
-  <audio id="founder-audio" src="assets/founder/audio/americana.mp3" preload="metadata" loop playsinline></audio>
+  <audio id="founder-audio" src="assets/founder/audio/founder-theme.mp3" preload="metadata" playsinline></audio>
   <button type="button" class="audio-toggle" id="audio-toggle" aria-label="Mute background music" aria-pressed="false">
     <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3.5 10v4h3l4 3.5V6.5L6.5 10h-3z"/>
