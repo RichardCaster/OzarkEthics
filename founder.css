@@ -3690,7 +3690,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 }
 .fx .preamble-entry .year-big { transition-delay: 0s; }
 .fx .preamble-entry .timeline-origin { transition-delay: 0.15s; }
-.fx .preamble-entry .preamble-entry-copy { transition-delay: calc(var(--d, 4) * 0.55s); }
+.fx .preamble-entry .preamble-entry-copy { transition-delay: calc(var(--d, 6) * 0.55s); }
 .fx .preamble-entry.is-revealed .year-big,
 .fx .preamble-entry.is-revealed .timeline-origin,
 .fx .preamble-entry.is-revealed .preamble-entry-copy {
@@ -4002,7 +4002,7 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
 .fx .ark-map.is-map-scroll .ark-counties-red .county {
   fill: #7a1c28;
   stroke: #14090b;
-  opacity: clamp(0, (var(--map-progress) - var(--stagger, 0) * 0.8) / 0.22, 1);
+  opacity: clamp(0, (var(--map-progress) - var(--stagger, 0) * 0.4) / 0.6, 1);
   pointer-events: none;
 }
 .fx .ark-map.is-map-scroll .ark-counties-red .county-baxter {
@@ -4024,9 +4024,8 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
     to   { --map-progress: 1; }
   }
   .fx .ark-map.is-map-scroll.is-view-timeline {
-    animation: ark-map-progress linear both;
-    animation-timeline: view();
-    animation-range: contain 12% contain 88%;
+    /* JS drives --map-progress; view() was finishing before the map entered. */
+    animation: none;
   }
 }
 
@@ -4168,3 +4167,221 @@ li.milestone.is-chapter:nth-child(even of .milestone) > .exhibit {
     font-size: clamp(1.7rem, 7.2vw, 2.15rem);
   }
 }
+
+/* === v9: opening rebuild, Tea Party date, 2010 story-first === */
+
+/* 2008 origin is the head of the opening; "is 17" uses preamble-line type. */
+#year-2008 .preamble-entry-copy { display: flex; align-items: center; }
+#year-2008 .preamble-line {
+  margin: 0;
+  max-width: 22em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.7vw, 2.05rem);
+  line-height: 1.45;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+#year-2008.preamble-entry { padding-bottom: 0; }
+
+/* Preamble sits on the rail after 2008, so keep lines off the gold line. */
+.timeline-run > .timeline-preamble {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 4.25rem 0 3.5rem;
+  text-align: left;
+}
+.timeline-run > .timeline-preamble .preamble-line {
+  grid-column: 3;
+  margin: 0;
+  padding: 0 1.5rem 0 0.15rem;
+  max-width: 22em;
+  text-align: left;
+}
+.timeline-run > .timeline-preamble .preamble-line + .preamble-line {
+  margin-top: 2.15rem;
+}
+
+/* Large date in the Tea Party date slot. */
+#ozark-tea-party .entry-date {
+  margin: 0.35rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.8vw, 3.1rem);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1.15;
+  color: var(--gold);
+}
+#ozark-tea-party .chapter-title { margin-top: 0.7rem; }
+#ozark-tea-party .chapter-stat .stat-line {
+  max-width: 18rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  line-height: 1.4;
+}
+
+/* 2010: story first, then photos and badge. */
+#tea-party-wave .exhibit-wave .story {
+  margin: 0 0 1.25rem;
+  flex: none;
+}
+#tea-party-wave .wave-diptych { margin-top: 0; }
+#tea-party-wave .wave-ephemera {
+  display: block;
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .timeline-run > .timeline-preamble {
+    display: block;
+    padding: 3.25rem 1.1rem 2.75rem calc(var(--rail) + 2.15rem);
+  }
+  .timeline-run > .timeline-preamble .preamble-line {
+    padding: 0;
+    max-width: none;
+  }
+  #year-2008 .preamble-line { font-size: clamp(1.22rem, 5.6vw, 1.5rem); }
+  #ozark-tea-party .entry-date { font-size: clamp(1.45rem, 7vw, 2.1rem); }
+  #ozark-tea-party .chapter-stat .stat-line { max-width: 22rem; margin-left: auto; margin-right: auto; }
+  #tea-party-wave .exhibit-wave .story { margin: 0 0 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #year-2008 .preamble-line,
+  .timeline-run > .timeline-preamble .preamble-line {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* === v9: dates beside the rail, long dates unclipped, 2014 stack === */
+
+/* Long date labels were tracking so wide they clipped in the year column
+   or sat centered on the gold line. Allow wrapping and slightly tighter tracking. */
+.entry-date {
+  overflow: visible;
+  white-space: normal;
+  max-width: 100%;
+  letter-spacing: 0.12em;
+  text-wrap: balance;
+  hyphens: none;
+}
+
+/* Homecoming used a full-width centered year, so the rail cut through SEPTEMBER 2016. */
+#homecoming > .milestone-year,
+.milestone.is-reverent > .milestone-year,
+#marriage > .milestone-year,
+#a-son > .milestone-year,
+#a-second-son > .milestone-year {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: stretch;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 4.25rem 0 0.75rem;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#homecoming .result-title,
+#marriage .result-title,
+#a-son .result-title,
+#a-second-son .result-title {
+  align-self: stretch;
+  min-width: 0;
+  width: 100%;
+  text-align: right;
+  max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* 2014: story (with new headline) stacked above the Flippo plate. */
+#from-hillsdale-2014 .exhibit-2014 {
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 36rem;
+}
+#from-hillsdale-2014 .story {
+  flex: none;
+  width: 100%;
+  margin: 0 0 1.15rem;
+}
+#from-hillsdale-2014 .story h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  line-height: 1.18;
+  color: var(--cream);
+  margin: 0 0 0.45rem;
+}
+
+#the-ethics-of-aristotle .story h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  line-height: 1.18;
+  color: var(--cream);
+  margin: 0 0 0.45rem;
+}
+
+#a-time-to-learn .chapter-sub {
+  margin: 0.35rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  text-transform: none;
+}
+
+@media (max-width: 900px) {
+  #homecoming > .milestone-year,
+  .milestone.is-reverent > .milestone-year,
+  #marriage > .milestone-year,
+  #a-son > .milestone-year,
+  #a-second-son > .milestone-year {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+  }
+  #homecoming .result-title,
+  #marriage .result-title,
+  #a-son .result-title,
+  #a-second-son .result-title { text-align: left; }
+}
+
+/* === v9: closing plaque marks, vocation wrap, map base fill === */
+.placard-list .mark-super {
+  font-size: 0.58em;
+  font-weight: 500;
+  line-height: 0;
+  position: relative;
+  top: -0.55em;
+  letter-spacing: 0;
+  padding-left: 0.04em;
+}
+.placard-list dd {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+@media (max-width: 900px) {
+  .placard-list dd { font-size: 1.02rem; line-height: 1.4; }
+}
+
+/* Old one-shot fill on .is-revealed was painting the BASE layer red, so the
+   scroll-linked blue state never showed. Keep the base clearly blue. */
+.fx #tea-party-wave-november.is-revealed .ark-map.is-map-scroll .ark-counties-base .county { fill: #3d6490; }
+.fx #tea-party-wave-november.is-revealed .ark-map.is-map-scroll .ark-counties-base .county-baxter { fill: #4a74a3; }
+.fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county { fill: #3d6490; }
+.fx #tea-party-wave-november:not(.is-revealed) .ark-map.is-map-scroll .ark-counties-base .county-baxter { fill: #4a74a3; }

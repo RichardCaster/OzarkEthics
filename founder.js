@@ -170,9 +170,17 @@
       if (!rects.length) return [];
       var centered = m.classList.contains("is-chapter") || m.classList.contains("is-result") || m.classList.contains("is-gallery") || m.classList.contains("timeline-preamble") || m.classList.contains("timeline-welcome");
       if (centered || isMobile) {
-        var u = rects[0];
-        for (var j = 1; j < rects.length; j++) u = union(u, rects[j]);
-        return [u];
+        var main = [];
+        var rest = [];
+        var j;
+        for (j = 0; j < rects.length; j++) {
+          if (crossesRail(rects[j], railX, (isMobile ? 16 : 24) - 2)) main.push(rects[j]);
+          else rest.push(rects[j]);
+        }
+        if (!main.length) return rects;
+        var u = main[0];
+        for (j = 1; j < main.length; j++) u = union(u, main[j]);
+        return rest.concat([u]);
       }
       return rects;
     }
@@ -485,13 +493,17 @@
     }
 
     function updateMapProgress(vh) {
-      if (!waveMap || !mapInView) return;
+      if (!waveMap) return;
       var r = waveMap.getBoundingClientRect();
-      var mid = (r.top + r.bottom) / 2;
-      var start = vh * 0.78;
-      var end = vh * 0.22;
-      var p = (start - mid) / Math.max(start - end, 1);
-      p = Math.min(1, Math.max(0, p));
+      var p;
+      if (r.top >= vh) p = 0;
+      else if (r.bottom <= 0) p = 1;
+      else {
+        var start = vh;
+        var end = Math.max(vh - r.height, vh * 0.15);
+        p = (start - r.top) / Math.max(start - end, 1);
+        p = Math.min(1, Math.max(0, p));
+      }
       waveMap.style.setProperty("--map-progress", p.toFixed(4));
     }
 
@@ -536,7 +548,7 @@
         indicator.style.setProperty("--progress", progress.toFixed(4));
       }
 
-      if (mapInView) updateMapProgress(vh);
+      if (waveMap) updateMapProgress(vh);
     }
 
     function onScroll() {
@@ -644,16 +656,17 @@
       try {
         supportsView = window.CSS && CSS.supports("animation-timeline", "view()");
       } catch (err) {}
-      if (supportsView) {
-        map.classList.add("is-view-timeline");
-        map.style.setProperty("--map-progress", "0");
-        return;
-      }
+      if (supportsView) map.classList.add("is-view-timeline");
+      map.style.setProperty("--map-progress", "0");
       waveMap = map;
       var io = new IntersectionObserver(function (entries) {
         mapInView = entries[0] && entries[0].isIntersecting;
         if (mapInView) onScroll();
-      }, { threshold: 0, rootMargin: "20% 0px 20% 0px" });
+        else if (waveMap) {
+          var rr = waveMap.getBoundingClientRect();
+          waveMap.style.setProperty("--map-progress", rr.top >= 0 ? "0" : "1");
+        }
+      }, { threshold: 0, rootMargin: "0px" });
       io.observe(map);
     }
 
