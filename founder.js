@@ -111,10 +111,18 @@
     var active = -1;
     var ticking = false;
     var rail = null;
-    var drawPath = null;
+    var drawGroup = null;
+    var drawChunks = [];
     var trackPath = null;
     var head = null;
     var pathLen = 0;
+    var headTarget = 0;
+    var headShown = -1;
+    var headRaf = 0;
+    var headLastT = 0;
+    var lastW = window.innerWidth;
+    var vh = window.innerHeight;
+    var coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     var metrics = { wrapTop: 0, originY: 0, endY: 0, galleryTop: 0, galleryBottom: 0, nodes: [], milestoneTops: [], lut: [] };
     var waveMap = null;
     var wavePin = null;
@@ -221,15 +229,19 @@
       return rects;
     }
 
-    function polylineToPath(pts, radius) {
-      if (pts.length < 2) return "";
-      var d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+    function fmt(x, y) { return x.toFixed(1) + " " + y.toFixed(1); }
+
+    /* Rounded polyline as a list of drawing commands, each knowing where it ends,
+       so the path can be cut into pieces without losing any corner. */
+    function polylineToSegments(pts, radius) {
+      var segs = [];
+      if (pts.length < 2) return segs;
       for (var i = 1; i < pts.length; i++) {
         var prev = pts[i - 1];
         var curr = pts[i];
         var next = pts[i + 1];
         if (!next) {
-          d += " L " + curr.x.toFixed(1) + " " + curr.y.toFixed(1);
+          segs.push({ d: " L " + fmt(curr.x, curr.y), x: curr.x, y: curr.y });
           break;
         }
         var v1x = curr.x - prev.x, v1y = curr.y - prev.y;
@@ -238,16 +250,22 @@
         var l2 = Math.hypot(v2x, v2y) || 1;
         var r = Math.min(radius, l1 / 2, l2 / 2);
         if (r < 2) {
-          d += " L " + curr.x.toFixed(1) + " " + curr.y.toFixed(1);
+          segs.push({ d: " L " + fmt(curr.x, curr.y), x: curr.x, y: curr.y });
           continue;
         }
         var ax = curr.x - (v1x / l1) * r;
         var ay = curr.y - (v1y / l1) * r;
         var bx = curr.x + (v2x / l2) * r;
         var by = curr.y + (v2y / l2) * r;
-        d += " L " + ax.toFixed(1) + " " + ay.toFixed(1);
-        d += " Q " + curr.x.toFixed(1) + " " + curr.y.toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1);
+        segs.push({ d: " L " + fmt(ax, ay), x: ax, y: ay });
+        segs.push({ d: " Q " + fmt(curr.x, curr.y) + " " + fmt(bx, by), x: bx, y: by });
       }
+      return segs;
+    }
+
+    function segmentsToPath(start, segs) {
+      var d = "M " + fmt(start.x, start.y);
+      for (var i = 0; i < segs.length; i++) d += segs[i].d;
       return d;
     }
 
@@ -259,20 +277,56 @@
         rail.setAttribute("aria-hidden", "true");
         trackPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
         trackPath.setAttribute("class", "rail-track");
-        drawPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        drawPath.setAttribute("class", "rail-draw");
+        drawGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        drawGroup.setAttribute("class", "rail-draw-group");
         head = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         head.setAttribute("class", "rail-head");
         head.setAttribute("r", "5.5");
         rail.appendChild(trackPath);
-        rail.appendChild(drawPath);
+        rail.appendChild(drawGroup);
         rail.appendChild(head);
         wrap.insertBefore(rail, wrap.firstChild);
       } else {
         trackPath = rail.querySelector(".rail-track");
-        drawPath = rail.querySelector(".rail-draw");
+        drawGroup = rail.querySelector(".rail-draw-group");
         head = rail.querySelector(".rail-head");
       }
+    }
+
+    /* The gold line is split into short pieces. Scrolling then only repaints the
+       piece under the head instead of the whole page-tall path, which is what
+       made the head stutter on phones. */
+    var CHUNK_SPAN = 600;
+    function buildChunks(points, corner) {
+      var segs = polylineToSegments(points, corner);
+      var groups = [];
+      var cur = null;
+      var at = points[0];
+      for (var i = 0; i < segs.length; i++) {
+        if (!cur || segs[i].y - cur.top > CHUNK_SPAN) {
+          cur = { start: { x: at.x, y: at.y }, top: at.y, segs: [] };
+          groups.push(cur);
+        }
+        cur.segs.push(segs[i]);
+        at = segs[i];
+      }
+      while (drawGroup.firstChild) drawGroup.removeChild(drawGroup.firstChild);
+      drawChunks = [];
+      var offset = 0;
+      groups.forEach(function (g) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        el.setAttribute("class", "rail-draw");
+        el.setAttribute("d", segmentsToPath(g.start, g.segs));
+        drawGroup.appendChild(el);
+        var len = 0;
+        try { len = el.getTotalLength(); } catch (err) {}
+        el.style.strokeDasharray = len + " " + (len + 8);
+        el.style.strokeDashoffset = String(len);
+        el.style.visibility = "hidden";
+        drawChunks.push({ el: el, start: offset, len: len, shown: -1 });
+        offset += len;
+      });
+      return segmentsToPath(points[0], segs);
     }
 
     var sideSign = 1;
@@ -419,22 +473,12 @@
         push(isMobile ? railX : en.x, en.y);
       }
 
-      var d = polylineToPath(points, corner);
+      if (points.length < 2) return;
+      var d = buildChunks(points, corner);
       trackPath.setAttribute("d", d);
-      drawPath.setAttribute("d", d);
-      try {
-        pathLen = drawPath.getTotalLength();
-      } catch (err) {
-        pathLen = 0;
-      }
-      if (pathLen > 1) {
-        drawPath.style.strokeDasharray = String(pathLen);
-        if (motion) drawPath.style.willChange = "stroke-dashoffset";
-        if (!motion) {
-          drawPath.style.strokeDashoffset = "0";
-          if (head) head.setAttribute("opacity", "0");
-        }
-      }
+      pathLen = 0;
+      drawChunks.forEach(function (c) { pathLen += c.len; });
+      headShown = -1;
       wrap.classList.add("has-zigzag");
       /* Put transforms back with transitions suspended; otherwise every visible
          dot, tilt and year label re-animates from flat after each rebuild. */
@@ -470,14 +514,18 @@
       metrics.milestoneTops = milestones.map(function (m) {
         return m.getBoundingClientRect().top + scrollY;
       });
-      if (drawPath && pathLen > 1) {
-        var n = Math.min(120, Math.max(64, Math.ceil(pathLen / 400)));
+      if (drawChunks.length && pathLen > 1) {
+        /* Dense samples (every few px) so the head follows corners exactly
+           instead of cutting across them at an uneven speed. */
         var lut = [];
-        for (var k = 0; k <= n; k++) {
-          var len = (pathLen * k) / n;
-          var pt = drawPath.getPointAtLength(len);
-          lut.push({ len: len, y: pt.y, x: pt.x });
-        }
+        drawChunks.forEach(function (c) {
+          var n = Math.max(2, Math.ceil(c.len / 6));
+          for (var k = lut.length ? 1 : 0; k <= n; k++) {
+            var local = (c.len * k) / n;
+            var pt = c.el.getPointAtLength(local);
+            lut.push({ len: c.start + local, y: pt.y, x: pt.x });
+          }
+        });
         metrics.lut = lut;
       } else {
         metrics.lut = [];
@@ -518,26 +566,67 @@
       return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
     }
 
+    function renderAt(at) {
+      for (var i = 0; i < drawChunks.length; i++) {
+        var c = drawChunks[i];
+        var shown = Math.max(0, Math.min(c.len, at - c.start));
+        shown = Math.round(shown * 4) / 4;
+        if (shown === c.shown) continue;
+        if (shown <= 0) c.el.style.visibility = "hidden";
+        else if (c.shown <= 0) c.el.style.visibility = "";
+        c.el.style.strokeDashoffset = String(c.len - shown);
+        c.shown = shown;
+      }
+      if (head) {
+        var pt = pointAtLengthCached(at);
+        head.setAttribute("cx", pt.x.toFixed(2));
+        head.setAttribute("cy", pt.y.toFixed(2));
+        var t = pathLen ? at / pathLen : 0;
+        var op = t > 0.01 && t < 0.995 ? "1" : "0";
+        if (head.getAttribute("opacity") !== op) head.setAttribute("opacity", op);
+      }
+    }
+
+    /* Ease the head toward the scroll position. Phones deliver scroll in uneven
+       steps (momentum, toolbar resizes), so painting the raw value looks jumpy. */
+    var HEAD_TAU = 55;
+    function tickHead(now) {
+      headRaf = 0;
+      var dt = now - headLastT;
+      if (!(dt > 0) || dt > 100) dt = 16;
+      headLastT = now;
+      var diff = headTarget - headShown;
+      headShown = Math.abs(diff) < 0.3 ? headTarget : headShown + diff * (1 - Math.exp(-dt / HEAD_TAU));
+      renderAt(headShown);
+      if (headShown !== headTarget) headRaf = requestAnimationFrame(tickHead);
+    }
+
+    function moveHead(at, snap) {
+      headTarget = at;
+      if (snap || headShown < 0 || Math.abs(at - headShown) > vh * 3) {
+        if (headRaf) cancelAnimationFrame(headRaf);
+        headRaf = 0;
+        headShown = at;
+        renderAt(at);
+        return;
+      }
+      if (!headRaf && headShown !== at) {
+        headLastT = performance.now();
+        headRaf = requestAnimationFrame(tickHead);
+      }
+    }
+
     function paintProgress(progress, focusDoc) {
-      if (!drawPath || pathLen < 1) return;
+      if (!drawChunks.length || pathLen < 1) return;
       if (!motion) {
-        drawPath.style.strokeDashoffset = "0";
+        moveHead(pathLen, true);
         if (head) head.setAttribute("opacity", "0");
         return;
       }
-      var at;
       if (typeof focusDoc === "number") {
-        at = Math.max(0, Math.min(pathLen, lengthAtY(focusDoc - metrics.wrapTop)));
+        moveHead(Math.max(0, Math.min(pathLen, lengthAtY(focusDoc - metrics.wrapTop))), false);
       } else {
-        at = Math.max(0, Math.min(pathLen, pathLen * progress));
-      }
-      drawPath.style.strokeDashoffset = String(Math.max(0, pathLen - at));
-      if (head) {
-        var pt = pointAtLengthCached(at);
-        head.setAttribute("cx", pt.x);
-        head.setAttribute("cy", pt.y);
-        var t = pathLen ? at / pathLen : 0;
-        head.setAttribute("opacity", t > 0.01 && t < 0.995 ? "1" : "0");
+        moveHead(Math.max(0, Math.min(pathLen, pathLen * progress)), true);
       }
     }
 
@@ -581,7 +670,6 @@
 
     function update() {
       ticking = false;
-      var vh = window.innerHeight;
       var scrollY = window.scrollY || window.pageYOffset;
       var focus = scrollY + vh * 0.55;
       var progress = (focus - metrics.originY) / Math.max(metrics.endY - metrics.originY, 1);
@@ -640,8 +728,27 @@
       });
     }
 
+    /* Mobile browsers fire resize whenever the address bar slides in or out
+       mid-scroll. Rebuilding the rail (and moving the focus line with
+       innerHeight) on each of those is what made the head jump, so only a width
+       change rebuilds right away; height-only changes rebuild just if layout moved. */
+    function onResize() {
+      var w = window.innerWidth;
+      if (w !== lastW) {
+        lastW = w;
+        vh = window.innerHeight;
+        scheduleBuild();
+        return;
+      }
+      if (!coarsePointer) {
+        vh = window.innerHeight;
+        onScroll();
+      }
+      scheduleBuildLazy();
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", scheduleBuild);
+    window.addEventListener("resize", onResize);
     window.addEventListener("load", scheduleBuild);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleBuild);
     var lazyBuildTimer = 0;
