@@ -123,6 +123,7 @@
 .series-copy h2,
 .essay h2,
 .notes h2,
+.bib h2,
 .thanks h2 {
   font-family: var(--serif);
   font-weight: 600;
@@ -279,6 +280,43 @@
   text-transform: uppercase;
 }
 
+/* —— Standalone essay, above the series —— */
+.standalone {
+  padding: 2.5rem 0 1.45rem;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.38);
+}
+
+.essay-card {
+  display: grid;
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  gap: 0.85rem 1.35rem;
+  align-items: center;
+  margin-top: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.essay-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #0a0606;
+}
+
+.essay-card-copy { display: block; min-width: 0; }
+
+.essay-card .toc-title { font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
+
+.essay-card:hover .toc-title,
+.essay-card:focus-visible .toc-title { color: var(--accent); }
+
+.toc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.75rem;
+}
+
 /* —— Essay hero —— */
 .hero {
   margin: 0;
@@ -358,6 +396,30 @@
 }
 
 .essay em { font-style: italic; }
+
+.essay a,
+.notes a:not(.noteback),
+.bib a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.8);
+}
+
+.essay a:hover,
+.essay a:focus-visible,
+.notes a:not(.noteback):hover,
+.notes a:not(.noteback):focus-visible,
+.bib a:hover,
+.bib a:focus-visible { color: var(--accent); }
+
+.signoff {
+  margin: 1.7rem 0 0;
+  font-family: "EB Garamond", var(--serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--cream);
+}
 
 .essay h2 {
   margin: 0.2rem 0 1rem;
@@ -440,6 +502,7 @@ a.noteref:focus-visible { color: var(--cream); }
 }
 
 .notes h2,
+.bib h2,
 .thanks h2 {
   margin: 1rem 0 1.1rem;
   text-align: center;
@@ -488,6 +551,31 @@ a.noteref:focus-visible { color: var(--cream); }
 }
 
 .noteback:hover { color: var(--cream); }
+
+.bib {
+  margin-top: 2.2rem;
+  padding-top: 0.2rem;
+}
+
+.bib ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bib li {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+  text-indent: -1.25rem;
+  font-family: "EB Garamond", var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+
+.notes a,
+.bib a { overflow-wrap: anywhere; }
 
 .thanks {
   margin-top: 2.4rem;
@@ -657,6 +745,7 @@ h2, .essay-head, .notes li, .toc a { scroll-margin-top: 5.5rem; }
   .hero img, .banner img { height: auto; }
   .toc a { grid-template-columns: 2.3rem minmax(0, 1fr); }
   .toc-time { grid-column: 2; margin-top: 0.15rem; }
+  .essay-card { grid-template-columns: 1fr; }
   .pull { margin-left: 0; margin-right: 0; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { text-align: left; }
@@ -671,7 +760,7 @@ h2, .essay-head, .notes li, .toc a { scroll-margin-top: 5.5rem; }
   .pager,
   .series-box { display: none !important; }
   .essay, .essay p, .dek, .journal-page h1, .journal-page h2,
-  .notes li, .author p, .subtitle, .series-desc p, .dedication, .colophon, .thanks p {
+  .notes li, .bib li, .signoff, .author p, .subtitle, .series-desc p, .dedication, .colophon, .thanks p {
     color: #1a1a1a !important;
   }
   a.noteref, .notes li::before, .kicker { color: #5a4520 !important; }
