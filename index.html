@@ -52,9 +52,8 @@
           <img
             src="assets/seal-bluff.png"
             width="384"
-            height="376"
+            height="384"
             alt="Ozark Ethics seal: an oak on a limestone bluff above a river valley, ringed with the words Virtue, Wisdom, Liberty">
-          <figcaption>The Ozark Ethics Seal</figcaption>
         </figure>
         <div class="hall-copy">
           <p class="kicker rise" style="--d:280ms">Virtue · Wisdom · Liberty</p>
@@ -73,6 +72,21 @@
         <div class="prose">
           <p>Ozark Ethics is devoted to the questions that shape a human life: virtue, practical wisdom, and the common good. We read Aristotle as a living teacher, and we do so from a particular place — the hills and small towns of the Arkansas Ozarks.</p>
           <p>The journal is independent and scholarly in spirit. It is concerned with what is enduring in moral and political philosophy, and with how the American founding tradition still speaks to <em>the good life</em> in a restless age.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="founder-band" id="founder" aria-labelledby="founder-title">
+      <div class="founder-band-inner">
+        <a class="founder-portrait" href="founder.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/founder/richard-caster.jpg" width="800" height="1000" loading="lazy" alt="">
+        </a>
+        <div class="founder-copy">
+          <p class="about-kicker">Our Founder</p>
+          <h2 id="founder-title">Richard Caster</h2>
+          <p class="founder-lede">At seventeen, in a county where every elected official was a Democrat, he set out to turn the tide.</p>
+          <p class="founder-note">Founder and editor of Ozark Ethics. His story runs from the Tea Party rallies of 2009 to the floor of the 2024 Republican National Convention.</p>
+          <a class="enter" href="founder.html">Walk the timeline</a>
         </div>
       </div>
     </section>
@@ -141,7 +155,7 @@
           </a>
         </li>
       </ol>
-      <p class="exhibits-complete"><a href="/articles/the-choice-of-a-generation.html">Read the complete essay</a> <span>35 min read</span></p>
+      <p class="exhibits-complete"><a href="/articles/the-choice-of-a-generation.html">Read the complete essay</a> <span>35 min read</span> <a class="exhibits-all" href="/articles/">All articles</a></p>
     </section>
   </main>
 
@@ -150,10 +164,17 @@
       class="footer-seal"
       src="assets/seal-bluff.png"
       width="384"
-      height="376"
+      height="384"
       alt="Ozark Ethics seal: an oak on a limestone bluff above a river valley, ringed with the words Virtue, Wisdom, Liberty">
     <p class="footer-name">Ozark Ethics</p>
     <p class="footer-place">Mountain Home, Arkansas</p>
+    <nav class="footer-nav" aria-label="Site">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/founder.html">Our Founder</a></li>
+      </ul>
+    </nav>
     <p><a href="mailto:editor@ozarkethics.com">editor@ozarkethics.com</a></p>
     <p class="footer-copy">© 2026 Ozark Ethics</p>
   </footer>
@@ -161,7 +182,7 @@
   <script>
     (function () {
       if (!document.documentElement.classList.contains("fx") || !("IntersectionObserver" in window)) return;
-      var items = document.querySelectorAll(".exhibits li, .about-wrap");
+      var items = document.querySelectorAll(".exhibits li, .about-wrap, .founder-band-inner");
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {

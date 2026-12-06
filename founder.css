@@ -4520,7 +4520,7 @@ html.gate-leaving .entry-gate {
 .entry-gate-seal-wrap {
   position: relative;
   width: clamp(6rem, 17vh, 9.5rem);
-  aspect-ratio: 384 / 376;
+  aspect-ratio: 1;
   margin: 0 0 1.9rem;
   border-radius: 50%;
   overflow: hidden;
