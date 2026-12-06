@@ -74,7 +74,10 @@
             revealer.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px -18% 0px", threshold: 0.12 });
+      /* Reveal as soon as a milestone's top edge is well inside the viewport. A
+         visible-fraction threshold made tall milestones wait until a large share
+         was on screen, leaving half the phone screen blank while scrolling. */
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
 
       milestones.forEach(function (m) {
         if (!m.classList.contains("is-chapter")) revealer.observe(m);
@@ -668,6 +671,47 @@
       if (!mapLerpRaf) mapLerpRaf = requestAnimationFrame(tickMapLerp);
     }
 
+    var MONTHS = { January: "Jan", February: "Feb", March: "Mar", April: "Apr", May: "May", June: "June", July: "July", August: "Aug", September: "Sept", October: "Oct", November: "Nov", December: "Dec" };
+    /* The phone pill sits on one line, so long dates use short month names. */
+    function shortYear(year) {
+      return year.replace(/^([A-Z][a-z]+)\b/, function (m) { return MONTHS[m] || m; });
+    }
+
+    var shownYearKey = "";
+    function paintIndicatorYear() {
+      if (!indicator || !yiYear || active < 0) return;
+      var year = milestones[active].getAttribute("data-year") || "";
+      var compact = lastW <= 900;
+      var key = active + (compact ? "c" : "w");
+      if (key === shownYearKey) return;
+      shownYearKey = key;
+      var label = compact ? shortYear(year) : year;
+      yiYear.textContent = label;
+      yiYear.classList.toggle("is-tbd", !/\d{4}/.test(year) || /^year\b/i.test(year));
+      yiYear.classList.toggle("is-long", label.length > 7);
+      yiNow.textContent = padNum(active + 1);
+      indicator.setAttribute("aria-label", "Jump to a year. Now showing " + year + ", milestone " + (active + 1) + " of " + milestones.length + ".");
+    }
+
+    /* Phones: tuck the two-row header away while reading down, bring it back on any scroll up. */
+    var header = document.querySelector(".site-header");
+    var headerLastY = window.scrollY || window.pageYOffset || 0;
+    var headerTucked = false;
+    function updateHeader(scrollY) {
+      if (!header) return;
+      var want;
+      var dy = scrollY - headerLastY;
+      if (lastW > 900 || scrollY < header.offsetHeight + 40) want = false;
+      else if (dy > 8) want = !header.contains(document.activeElement);
+      else if (dy < -8) want = false;
+      else return;
+      headerLastY = scrollY;
+      if (want !== headerTucked) {
+        headerTucked = want;
+        header.classList.toggle("is-tucked", want);
+      }
+    }
+
     function update() {
       ticking = false;
       var scrollY = window.scrollY || window.pageYOffset;
@@ -691,22 +735,20 @@
         if (active > -1) milestones[active].classList.remove("is-active");
         if (current > -1) milestones[current].classList.add("is-active");
         active = current;
-        if (indicator && current > -1) {
-          var year = milestones[current].getAttribute("data-year") || "";
-          yiYear.textContent = year;
-          yiYear.classList.toggle("is-tbd", !/\d{4}/.test(year) || /^year\b/i.test(year));
-          yiYear.classList.toggle("is-long", year.length > 7);
-          yiNow.textContent = padNum(current + 1);
-        }
       }
+      paintIndicatorYear();
 
       if (indicator && motion) {
         var visible = current > -1 && metrics.galleryBottom > scrollY + vh * 0.6 && metrics.endY > focus - vh * 0.1;
         if (indicator.classList.contains("is-visible") !== visible) {
           indicator.classList.toggle("is-visible", visible);
+          indicator.tabIndex = visible ? 0 : -1;
+          if (!visible && document.activeElement === indicator) indicator.blur();
         }
         indicator.style.setProperty("--progress", progress.toFixed(4));
       }
+
+      updateHeader(scrollY);
 
       if (waveMap) updateMapProgress(vh);
     }
@@ -869,8 +911,70 @@
       });
     });
 
+    function milestoneTitle(m) {
+      var h = m.querySelector(".chapter-title, .result-title, .story h3, h3");
+      var t = h ? h.textContent : "";
+      if (!t.trim()) {
+        var c = m.querySelector("figcaption, .story p");
+        t = c ? c.textContent : "";
+      }
+      t = t.replace(/\s+/g, " ").trim();
+      if (t.length > 72) t = t.slice(0, 70).replace(/\s+\S*$/, "") + "…";
+      return t;
+    }
+
+    function setupYearJump() {
+      var dialog = document.getElementById("year-jump");
+      if (!indicator || !dialog || typeof dialog.showModal !== "function") return;
+      var list = dialog.querySelector(".year-jump-list");
+      var items = milestones.map(function (m, i) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "year-jump-item";
+        var date = document.createElement("span");
+        date.className = "yj-date";
+        date.textContent = m.getAttribute("data-year") || "";
+        var title = document.createElement("span");
+        title.className = "yj-title";
+        title.textContent = milestoneTitle(m);
+        btn.appendChild(date);
+        btn.appendChild(title);
+        btn.addEventListener("click", function () {
+          dialog.close();
+          m.setAttribute("tabindex", "-1");
+          m.scrollIntoView({ behavior: "instant", block: "start" });
+          try { m.focus({ preventScroll: true }); } catch (err) {}
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+        return btn;
+      });
+
+      indicator.addEventListener("click", function () {
+        items.forEach(function (b, i) {
+          var cur = i === active;
+          b.classList.toggle("is-current", cur);
+          if (cur) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+        });
+        root.classList.add("jump-open");
+        dialog.showModal();
+        var target = items[Math.max(0, active)];
+        if (target) {
+          target.scrollIntoView({ block: "center" });
+          try { target.focus({ preventScroll: true }); } catch (err) {}
+        }
+      });
+      dialog.querySelector(".year-jump-close").addEventListener("click", function () { dialog.close(); });
+      /* The dialog box has no padding, so a click whose target is the dialog itself landed on the backdrop. */
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener("close", function () { root.classList.remove("jump-open"); });
+    }
+
     bindCountUps();
     setupWaveMap();
+    setupYearJump();
     buildPath();
     update();
 

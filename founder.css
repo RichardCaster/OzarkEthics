@@ -4739,3 +4739,281 @@ html.gate-leaving .entry-gate-grain { opacity: 0; transition: opacity 0.9s ease;
   html.gate-leaving .entry-gate-seal-wrap,
   html.gate-leaving .entry-gate-inner > * { transition: none; }
 }
+
+/* === v19: design refresh — headlines, captions, year pill + jump list, header, sound toggle, gate pacing === */
+
+/* Milestone headlines: chapter titles keep their serif capitals; every other
+   headline uses one serif title style, with an italic gold variant for family moments.
+   (Result titles otherwise inherit the small sans capitals of the date label.)
+   The Baxter Bulletin headline is a quoted newspaper headline and keeps its own look. */
+.milestone .result-title { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+#main .milestone .result-title,
+#main .milestone:not(#baxter-bulletin-2009) .story h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0.005em;
+  line-height: 1.12;
+  color: var(--cream);
+  text-wrap: balance;
+}
+#main .story .story-emph {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.005em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+#main .milestone.is-reverent .result-title {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* Photo captions: a quiet line under the photo instead of a bold label above it. */
+#main .plate figcaption {
+  order: 0;
+  display: block;
+  margin: 0;
+  padding: 0.6rem 0.15rem 0.1rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: none;
+  text-align: left;
+  color: var(--cream-dim);
+}
+#main .plate figcaption .caption-support {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+/* Year pill is a button that opens the jump list. */
+.fx .year-indicator {
+  margin: 0;
+  font: inherit;
+  letter-spacing: 0.2em;
+  text-align: left;
+  color: var(--cream);
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fx .year-indicator.is-visible { pointer-events: auto; cursor: pointer; }
+.fx .year-indicator.is-visible:hover { border-color: var(--gold); }
+.fx .year-indicator:focus-visible { outline: var(--focus); outline-offset: 3px; }
+.yi-chev {
+  position: absolute;
+  bottom: 1.55rem;
+  right: 0.7rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.milestone { scroll-margin-top: 5rem; }
+.milestone:focus { outline: none; }
+
+/* Jump-to-year list */
+html.jump-open { overflow: hidden; }
+.year-jump {
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: min(38rem, calc(100vh - 4rem));
+  max-height: min(38rem, calc(100dvh - 4rem));
+  padding: 0;
+  border: 1px solid var(--gold-line);
+  background: var(--panel);
+  color: var(--cream);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.year-jump[open] { animation: jump-in 0.32s var(--ease-out); }
+.year-jump::backdrop {
+  background: rgba(5, 7, 6, 0.72);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.year-jump-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.year-jump-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.9rem 0.8rem 1.25rem;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.3);
+}
+.year-jump-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.year-jump-close {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid rgba(196, 165, 116, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+}
+.year-jump-close svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.year-jump-close:hover,
+.year-jump-close:focus-visible { color: var(--cream); border-color: var(--gold); outline: none; }
+.year-jump-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.year-jump-item {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.7rem 1.25rem 0.75rem 1.15rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.year-jump-item:hover,
+.year-jump-item:focus-visible {
+  outline: none;
+  background: rgba(212, 180, 131, 0.07);
+  border-left-color: rgba(212, 180, 131, 0.5);
+}
+.year-jump-item.is-current {
+  background: rgba(212, 180, 131, 0.11);
+  border-left-color: var(--gold);
+}
+.yj-date {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.yj-title {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cream);
+}
+@keyframes jump-in { from { opacity: 0; transform: translateY(0.75rem); } }
+
+/* Opening gate: same choreography, quicker — the buttons are usable in about a second. */
+.entry-gate-seal-wrap { animation-duration: 1.4s; }
+.entry-gate-kicker,
+.entry-gate-title,
+.entry-gate-name,
+.entry-gate-sound,
+.entry-gate-mute { animation-duration: 1.1s; }
+.entry-gate-kicker { animation-delay: 0.25s; }
+.entry-gate-title { animation-delay: 0.4s; }
+.entry-gate-name { animation-delay: 0.55s; }
+.entry-gate-rule { animation: gate-rule 1.1s cubic-bezier(0.16, 0.8, 0.2, 1) 0.65s backwards; }
+.entry-gate-enter { animation: gate-rise 1.1s cubic-bezier(0.16, 0.8, 0.2, 1) 0.75s backwards, gate-breathe 4.8s ease-in-out 2.2s infinite; }
+.entry-gate-sound { animation-delay: 0.9s; }
+.entry-gate-mute { animation-delay: 1s; }
+
+@media (max-width: 900px) {
+  /* Header slides away while reading down and returns on scroll up (founder.js). */
+  .founder-page .site-header { transition: transform 0.4s var(--ease-out); }
+  .founder-page .site-header.is-tucked { transform: translateY(calc(-100% - 2px)); }
+
+  /* One-line pill: short date + count, no label. */
+  .fx .year-indicator {
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    align-items: center;
+    gap: 0.6rem;
+    max-width: calc(100vw - 7.5rem);
+    padding: 0.42rem 0.85rem 0.4rem 1rem;
+    white-space: nowrap;
+  }
+  .yi-label { display: none; }
+  .yi-year,
+  .yi-year.is-long {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.08rem;
+    line-height: 1.15;
+  }
+  .yi-year.is-tbd { font-size: 0.98rem; }
+  .yi-chev { position: static; flex: none; margin-left: -0.1rem; }
+
+  /* Sound toggle lives in the rail's left gutter instead of over the content. */
+  .audio-toggle {
+    left: 0.5rem;
+    right: auto;
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  /* The 2010 election dot was laid out in the flow and got squeezed off the rail; pin it like the others. */
+  #caster-country > .node:not(.node-resume) {
+    position: absolute;
+    left: var(--rail);
+    top: calc(2.75rem + 0.6rem);
+    flex: none;
+  }
+
+  /* Tighter rhythm between milestones. */
+  .milestone,
+  .milestone:nth-child(odd of .milestone),
+  .milestone:nth-child(even of .milestone) { padding-bottom: 1.1rem; }
+  li.milestone.is-chapter,
+  li.milestone.is-chapter:nth-child(odd of .milestone),
+  li.milestone.is-chapter:nth-child(even of .milestone) { padding-top: 3rem; padding-bottom: 2.25rem; }
+  .milestone { scroll-margin-top: 7.25rem; }
+
+  /* Jump list rises as a bottom sheet. */
+  .year-jump {
+    width: 100%;
+    max-width: 100%;
+    max-height: 80vh;
+    max-height: 80dvh;
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-jump[open] { animation: none; }
+  .founder-page .site-header { transition: none; }
+}
