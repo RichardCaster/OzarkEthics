@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Link-preview card for founder.html. Render at 1200×630 (any headless browser screenshot) to assets/share/founder.jpg. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: CG; src: url("../../assets/fonts/cormorant-garamond-normal-600-latin.woff2"); font-weight: 600; }
+@font-face { font-family: Plex; src: url("../../assets/fonts/ibm-plex-sans-normal-500-latin.woff2"); font-weight: 500; }
+html, body { margin: 0; }
+.card {
+  position: relative; width: 1200px; height: 630px; overflow: hidden; color: #e7dcc8;
+  background: #0b0e0c url("../../assets/founder/opening-podium-bw.jpg") right center / auto 100% no-repeat;
+}
+.card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0e0c 0%, rgba(11,14,12,.94) 34%, rgba(11,14,12,.35) 62%, rgba(11,14,12,.1) 100%); }
+.card::after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(196,165,116,.55); }
+.copy { position: absolute; left: 96px; top: 50%; transform: translateY(-50%); max-width: 560px; }
+.kicker { font-family: Plex; font-weight: 500; font-size: 20px; letter-spacing: .3em; text-transform: uppercase; color: #d4b483; margin: 0 0 20px; }
+h1 { font-family: CG; font-weight: 600; font-size: 96px; line-height: .98; margin: 0 0 24px; }
+.rule { width: 96px; height: 2px; background: #d4b483; margin: 0 0 24px; }
+p.sub { font-family: Plex; font-weight: 500; font-size: 22px; letter-spacing: .22em; text-transform: uppercase; color: #cfc3ad; margin: 0; }
+</style></head><body>
+<div class="card">
+  <div class="copy">
+    <p class="kicker">Ozark Ethics · Our Founder</p>
+    <h1>Richard Caster</h1>
+    <div class="rule"></div>
+    <p class="sub">A lifetime of public service</p>
+  </div>
+</div>
+</body></html>

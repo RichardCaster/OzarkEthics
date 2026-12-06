@@ -678,3 +678,30 @@ h2, .essay-head, .notes li, .toc a { scroll-margin-top: 5.5rem; }
   a.noteref, .notes li::before, .kicker { color: #5c1a1a !important; }
   .hero img, .banner img { height: auto; max-height: 4.5in; object-fit: contain; }
 }
+
+/* —— Reading aids (journal.js) —— */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--oxblood);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .journal-page .site-header { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .journal-page .site-header.is-tucked { transform: translateY(calc(-100% - 2px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journal-page .site-header { transition: none; }
+}
+
+@media print {
+  .read-progress { display: none !important; }
+}

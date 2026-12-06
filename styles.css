@@ -510,7 +510,7 @@ body::before {
 
 .exhibits .plate { color: var(--gold); }
 .exhibits .topic { color: var(--cream-dim); }
-.exhibits .meta { text-align: right; color: var(--cream-dim); }
+.exhibits .meta { text-align: right; color: var(--cream-dim); white-space: nowrap; }
 
 .exhibits h3 {
   margin: 0;
@@ -519,6 +519,45 @@ body::before {
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
   line-height: 1.2;
   color: var(--cream);
+}
+
+.exhibits .dek {
+  margin: 0.45rem 0 0;
+  max-width: 34rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: var(--cream-dim);
+}
+
+.exhibits-complete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  max-width: 56rem;
+  margin: 1.9rem auto 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+.exhibits-complete a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+}
+
+.exhibits-complete a:hover,
+.exhibits-complete a:focus-visible { color: var(--gold); }
+
+.exhibits-complete span {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
 }
 
 /* —— Footer (shared) —— */
