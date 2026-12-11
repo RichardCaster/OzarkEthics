@@ -303,6 +303,12 @@
   background: #0a0606;
 }
 
+.essay-card + .essay-card {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(196, 165, 116, 0.28);
+}
+
 .essay-card-copy { display: block; min-width: 0; }
 
 .essay-card .toc-title { font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
@@ -329,6 +335,11 @@
   object-fit: cover;
   object-position: center;
   background: #0a0606;
+}
+
+/* This sketch is nearly square. A 3:2 crop cuts a portrait or the tie. */
+.hero img.plate-natural {
+  aspect-ratio: auto;
 }
 
 .essay-head {
