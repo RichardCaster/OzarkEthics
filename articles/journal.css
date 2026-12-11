@@ -337,11 +337,6 @@
   background: #0a0606;
 }
 
-/* This sketch is nearly square. A 3:2 crop cuts a portrait or the tie. */
-.hero img.plate-natural {
-  aspect-ratio: auto;
-}
-
 .essay-head {
   padding-top: 2.6rem;
   text-align: center;
