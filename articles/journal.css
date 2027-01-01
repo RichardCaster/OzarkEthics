@@ -403,6 +403,41 @@
 
 .essay em { font-style: italic; }
 
+.essay-figure {
+  margin: 1.7rem 0 1.45rem;
+}
+
+.essay-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.essay-figure > a {
+  display: block;
+  border-bottom: 0;
+}
+
+.essay-figure figcaption {
+  margin: 0.7rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--cream-dim);
+}
+
+.essay-figure figcaption a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.8);
+}
+
+.essay-figure figcaption a:hover,
+.essay-figure figcaption a:focus-visible { color: var(--accent); }
+
+.essay > .essay-figure + p { text-indent: 0; }
+
 .essay a,
 .notes a:not(.noteback),
 .bib a {
@@ -771,6 +806,7 @@ h2, .essay-head, .notes li, .toc a { scroll-margin-top: 5.5rem; }
   }
   a.noteref, .notes li::before, .kicker { color: #5a4520 !important; }
   .hero img, .banner img { height: auto; max-height: 4.5in; object-fit: contain; }
+  .essay-figure img { max-height: 4.2in; object-fit: contain; }
 }
 
 /* —— Reading aids (journal.js) —— */
